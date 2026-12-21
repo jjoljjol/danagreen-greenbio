@@ -1,0 +1,533 @@
+{
+  "schema": "ai-drylab.uq_mc_inputs.v1",
+  "created_utc": "2026-12-17T09:36:42+00:00",
+  "sources": {
+    "drylab_e2e_mc_uq.py": {
+      "path": "shared-services/libs/drylab_e2e_mc_uq.py",
+      "sha256": "b7721d9ec1bbc1e969faa07047c47053e134f828cbe81b94b09cd27a4798e1fd"
+    },
+    "drylab_ensemble_uq.py": {
+      "path": "shared-services/libs/drylab_ensemble_uq.py",
+      "sha256": "d5f7857a56de1562256786d5e4c4ee6e3653aa3f5a7056d531af98a2901c4c85"
+    },
+    "run_e2e_mc_uq_pipeline.py": {
+      "path": "shared-services/runners/run_e2e_mc_uq_pipeline.py",
+      "sha256": "9a05baaf7bd38d426e6e79a2eed82cac1d27f54505cc7ca03881e63aa14985cd"
+    },
+    "run_qsp_ode_pipeline.py": {
+      "path": "shared-services/runners/run_qsp_ode_pipeline.py",
+      "sha256": "2c5fe8d27f624274e29a9f7c0c61e9a19cfd12409978a42fcff8faf17fd1fcfa"
+    },
+    "EXP-MMPBSA-FREE-ENERGY-01.json": {
+      "path": "evidence/EXP-MMPBSA-FREE-ENERGY-01.json",
+      "sha256": "38740c46bec79c7fea7b65d6083862d04116fe7cdcf8538fd3e2e6b15133eee0"
+    },
+    "EXP-E2E-MC-UQ-01.json": {
+      "path": "evidence/EXP-E2E-MC-UQ-01.json",
+      "sha256": "407b1e58d3a0aabb2ee277bbf229c030b85e462d68ea700f42aafdbd08ae97f7"
+    }
+  },
+  "constants": {
+    "RT_KCAL_MOL": 0.592484902415,
+    "RS_GEOMETRIC_SIGMA": 1.15,
+    "KACT_REL_SIGMA": 0.1,
+    "DT_HOURS": 0.05,
+    "T_MAX_HOURS": 24.0,
+    "LOOP_STEPS": 480,
+    "K_NOMINAL": {
+      "BKN-VIAGA-C8": 0.45,
+      "BKN-VIAGA-V1": 0.38,
+      "BKN-IGF-M": 0.55,
+      "BKN-FGF-M": 0.62
+    },
+    "BASELINE_CURVES": {
+      "BKN-VIAGA-V1": [
+        0.0628,
+        0.15,
+        1.8,
+        8.0
+      ],
+      "BKN-VIAGA-C8": [
+        0.2031,
+        0.08,
+        1.4,
+        8.0
+      ],
+      "BKN-IGF-M": [
+        0.0632,
+        0.12,
+        1.5,
+        7.5
+      ],
+      "BKN-FGF-M": [
+        0.0715,
+        0.1,
+        1.4,
+        7.5
+      ]
+    },
+    "VIAGA": [
+      "BKN-VIAGA-V1",
+      "BKN-VIAGA-C8"
+    ],
+    "CANDIDATES": [
+      "BKN-VIAGA-V1",
+      "BKN-VIAGA-C8",
+      "BKN-IGF-M",
+      "BKN-FGF-M"
+    ],
+    "RS_PARAMS": [
+      "PS_s_L_h_kg",
+      "sigma_s",
+      "Jv_L_h_kg"
+    ],
+    "SEED_SALT": "F40"
+  },
+  "sensitivities": {
+    "PS_s_L_h_kg": 2.63896766981792e-10,
+    "sigma_s": 6.916458880951448e-12,
+    "Jv_L_h_kg": -1.3031085911699495e-10
+  },
+  "candidates": {
+    "BKN-VIAGA-V1": {
+      "candidate_id": "BKN-VIAGA-V1",
+      "dg_mean": -10.42,
+      "dg_sigma": 0.3526,
+      "kd_ref_uM": 0.02301899652574451,
+      "k_nom": 0.38,
+      "is_viaga": true,
+      "baseline_curve": [
+        0.0628,
+        0.15,
+        1.8,
+        8.0
+      ]
+    },
+    "BKN-VIAGA-C8": {
+      "candidate_id": "BKN-VIAGA-C8",
+      "dg_mean": -12.55,
+      "dg_sigma": 0.3526,
+      "kd_ref_uM": 0.0006320994728914713,
+      "k_nom": 0.45,
+      "is_viaga": true,
+      "baseline_curve": [
+        0.2031,
+        0.08,
+        1.4,
+        8.0
+      ]
+    },
+    "BKN-IGF-M": {
+      "candidate_id": "BKN-IGF-M",
+      "dg_mean": -9.45,
+      "dg_sigma": 0.3526,
+      "kd_ref_uM": 0.11833177475901956,
+      "k_nom": 0.55,
+      "is_viaga": false,
+      "baseline_curve": [
+        0.0632,
+        0.12,
+        1.5,
+        7.5
+      ]
+    },
+    "BKN-FGF-M": {
+      "candidate_id": "BKN-FGF-M",
+      "dg_mean": -10.65,
+      "dg_sigma": 0.3526,
+      "kd_ref_uM": 0.015613317957214252,
+      "k_nom": 0.62,
+      "is_viaga": false,
+      "baseline_curve": [
+        0.0715,
+        0.1,
+        1.4,
+        7.5
+      ]
+    }
+  },
+  "existing_e2e_evidence": {
+    "id": "EXP-E2E-MC-UQ-01",
+    "timestamp": "2026-10-12T01:49:35+00:00",
+    "method": "monte_carlo_first_order_rs",
+    "worker_origin": "simulated",
+    "n_per_candidate": 10000,
+    "overall_status": "PASS",
+    "candidates": {
+      "BKN-VIAGA-V1": {
+        "response_bands": {
+          "n": 10000,
+          "mean": 0.7928,
+          "sd": 0.0139,
+          "p5": 0.7689,
+          "p25": 0.7901,
+          "p50": 0.797,
+          "p75": 0.8007,
+          "p95": 0.8033,
+          "ci90": [
+            0.7689,
+            0.8033
+          ],
+          "metric": "peak_icp_map"
+        },
+        "kd_bands_uM": {
+          "n": 10000,
+          "mean": 0.0277,
+          "sd": 0.0184,
+          "p5": 0.0086,
+          "p25": 0.0153,
+          "p50": 0.0232,
+          "p75": 0.035,
+          "p95": 0.062,
+          "ci90": [
+            0.0086,
+            0.062
+          ]
+        },
+        "gates": {
+          "M1_reproducibility": true,
+          "M2_convergence": true,
+          "M3_monotonicity": true,
+          "M4_phys_range": true
+        },
+        "gate_detail": {
+          "M2": {
+            "pass": true,
+            "gap": 0.0001,
+            "tol": 0.00172
+          },
+          "M3": {
+            "pass": true,
+            "spearman_rho": 1.0
+          },
+          "M4": {
+            "pass": true,
+            "detail": "range [0.5275, 0.805] ⊂ [0.20, 1.00]"
+          }
+        },
+        "decision": "PROMOTE"
+      },
+      "BKN-VIAGA-C8": {
+        "response_bands": {
+          "n": 10000,
+          "mean": 0.8043,
+          "sd": 0.0012,
+          "p5": 0.8023,
+          "p25": 0.804,
+          "p50": 0.8047,
+          "p75": 0.8051,
+          "p95": 0.8054,
+          "ci90": [
+            0.8023,
+            0.8054
+          ],
+          "metric": "peak_icp_map"
+        },
+        "kd_bands_uM": {
+          "n": 10000,
+          "mean": 0.0007,
+          "sd": 0.0005,
+          "p5": 0.0002,
+          "p25": 0.0004,
+          "p50": 0.0006,
+          "p75": 0.0009,
+          "p95": 0.0017,
+          "ci90": [
+            0.0002,
+            0.0017
+          ]
+        },
+        "gates": {
+          "M1_reproducibility": true,
+          "M2_convergence": true,
+          "M3_monotonicity": true,
+          "M4_phys_range": true
+        },
+        "gate_detail": {
+          "M2": {
+            "pass": true,
+            "gap": 0.0,
+            "tol": 0.000155
+          },
+          "M3": {
+            "pass": true,
+            "spearman_rho": 1.0
+          },
+          "M4": {
+            "pass": true,
+            "detail": "range [0.7863, 0.8058] ⊂ [0.20, 1.00]"
+          }
+        },
+        "decision": "PROMOTE"
+      },
+      "BKN-IGF-M": {
+        "response_bands": {
+          "n": 10000,
+          "mean": 209.5541,
+          "sd": 3.1478,
+          "p5": 203.97,
+          "p25": 207.67,
+          "p50": 209.95,
+          "p75": 211.79,
+          "p95": 214.02,
+          "ci90": [
+            203.97,
+            214.02
+          ],
+          "metric": "hypertrophy_fold"
+        },
+        "kd_bands_uM": {
+          "n": 10000,
+          "mean": 0.1408,
+          "sd": 0.0918,
+          "p5": 0.0447,
+          "p25": 0.0795,
+          "p50": 0.1181,
+          "p75": 0.1754,
+          "p95": 0.3115,
+          "ci90": [
+            0.0447,
+            0.3115
+          ]
+        },
+        "gates": {
+          "M1_reproducibility": true,
+          "M2_convergence": true,
+          "M3_monotonicity": true,
+          "M4_phys_range": true
+        },
+        "gate_detail": {
+          "M2": {
+            "pass": true,
+            "gap": 0.04,
+            "tol": 0.5025
+          },
+          "M3": {
+            "pass": true,
+            "spearman_rho": 1.0
+          },
+          "M4": {
+            "pass": true,
+            "detail": "min 186.81 > 0"
+          }
+        },
+        "decision": "PROMOTE"
+      },
+      "BKN-FGF-M": {
+        "response_bands": {
+          "n": 10000,
+          "mean": 210.7327,
+          "sd": 2.8205,
+          "p5": 205.61,
+          "p25": 209.06,
+          "p50": 211.02,
+          "p75": 212.73,
+          "p95": 214.8,
+          "ci90": [
+            205.61,
+            214.8
+          ],
+          "metric": "hypertrophy_fold"
+        },
+        "kd_bands_uM": {
+          "n": 10000,
+          "mean": 0.0187,
+          "sd": 0.0121,
+          "p5": 0.0059,
+          "p25": 0.0106,
+          "p50": 0.0157,
+          "p75": 0.0234,
+          "p95": 0.0418,
+          "ci90": [
+            0.0059,
+            0.0418
+          ]
+        },
+        "gates": {
+          "M1_reproducibility": true,
+          "M2_convergence": true,
+          "M3_monotonicity": true,
+          "M4_phys_range": true
+        },
+        "gate_detail": {
+          "M2": {
+            "pass": true,
+            "gap": 0.0,
+            "tol": 0.4595
+          },
+          "M3": {
+            "pass": true,
+            "spearman_rho": 1.0
+          },
+          "M4": {
+            "pass": true,
+            "detail": "min 194.22 > 0"
+          }
+        },
+        "decision": "PROMOTE"
+      }
+    }
+  },
+  "peptide_digital_twin_uq_evidence": {
+    "EXP-PEPTIDE-DIGITAL-TWIN-UQ-01": {
+      "path": "evidence/EXP-PEPTIDE-DIGITAL-TWIN-UQ-01.json",
+      "sha256": "ac965ed8e600f76a811d8d6186ca6fee9800e3d60614d23540ed9121c28da3ba",
+      "timestamp_utc": "2026-10-09T05:44:10.455354+00:00",
+      "pipeline": "PeptideDigitalTwin",
+      "config": {
+        "conformal_calibration": "phase4_pending",
+        "conformal_coverage": 0.9,
+        "max_spread": 0.35,
+        "min_channels": 2,
+        "min_reliability": 0.5
+      },
+      "n_candidates": 3,
+      "candidate_ids": [
+        "BKN-OB-H6",
+        "BKN-OB-DALA6",
+        "BKN-OB-D9"
+      ]
+    },
+    "EXP-PEPTIDE-DIGITAL-TWIN-UQ-02": {
+      "path": "evidence/EXP-PEPTIDE-DIGITAL-TWIN-UQ-02.json",
+      "sha256": "c802f39d2d23ab0c1dcc1111d38413b1470dacfed87b830582312c6fff62ec82",
+      "timestamp_utc": "2026-10-09T06:11:45.198063+00:00",
+      "pipeline": "PeptideDigitalTwin",
+      "config": {
+        "conformal_calibration": "phase4_pending",
+        "conformal_coverage": 0.9,
+        "max_spread": 0.35,
+        "min_channels": 2,
+        "min_reliability": 0.5
+      },
+      "n_candidates": 3,
+      "candidate_ids": [
+        "BKN-OB-H6",
+        "BKN-OB-DALA6",
+        "BKN-OB-D9"
+      ]
+    },
+    "EXP-PEPTIDE-DIGITAL-TWIN-UQ-03": {
+      "path": "evidence/EXP-PEPTIDE-DIGITAL-TWIN-UQ-03.json",
+      "sha256": "3d560293308e9e881b03cf51f3f0f671c2fe9068e6a3cfbc8c84c9137fd6003b",
+      "timestamp_utc": "2026-10-09T06:25:02.385050+00:00",
+      "pipeline": "PeptideDigitalTwin",
+      "config": {
+        "conformal_calibration": "phase4_pending",
+        "conformal_coverage": 0.9,
+        "max_spread": 0.35,
+        "min_channels": 2,
+        "min_reliability": 0.5
+      },
+      "n_candidates": 3,
+      "candidate_ids": [
+        "BKN-OB-H6",
+        "BKN-OB-DALA6",
+        "BKN-OB-D9"
+      ]
+    },
+    "EXP-PEPTIDE-DIGITAL-TWIN-UQ-04": {
+      "path": "evidence/EXP-PEPTIDE-DIGITAL-TWIN-UQ-04.json",
+      "sha256": "c635209c22add7be8160ec79ec6d1ef824efc975b2005ade4f2f50ac6787929a",
+      "timestamp_utc": "2026-10-09T06:56:12.567264+00:00",
+      "pipeline": "PeptideDigitalTwin",
+      "config": {
+        "conformal_calibration": "phase4_pending",
+        "conformal_coverage": 0.9,
+        "max_spread": 0.35,
+        "min_channels": 2,
+        "min_reliability": 0.5
+      },
+      "n_candidates": 3,
+      "candidate_ids": [
+        "BKN-OB-H6",
+        "BKN-OB-DALA6",
+        "BKN-OB-D9"
+      ]
+    },
+    "EXP-PEPTIDE-DIGITAL-TWIN-UQ-05": {
+      "path": "evidence/EXP-PEPTIDE-DIGITAL-TWIN-UQ-05.json",
+      "sha256": "2829bf2cfdc67b45e79ee727dfcf66382b2b1957be43473e3febfe9bc93108e0",
+      "timestamp_utc": "2026-10-09T07:17:59.501081+00:00",
+      "pipeline": "PeptideDigitalTwin",
+      "config": {
+        "conformal_calibration": "phase4_pending",
+        "conformal_coverage": 0.9,
+        "max_spread": 0.35,
+        "min_channels": 2,
+        "min_reliability": 0.5
+      },
+      "n_candidates": 3,
+      "candidate_ids": [
+        "BKN-OB-H6",
+        "BKN-OB-DALA6",
+        "BKN-OB-D9"
+      ]
+    },
+    "EXP-PEPTIDE-DIGITAL-TWIN-UQ-06": {
+      "path": "evidence/EXP-PEPTIDE-DIGITAL-TWIN-UQ-06.json",
+      "sha256": "264d6af7783b7ba3e818bf76dc853a6acb8f2da31689b61f235b29cafa3ff0ff",
+      "timestamp_utc": "2026-10-09T07:52:21.345325+00:00",
+      "pipeline": "PeptideDigitalTwin",
+      "config": {
+        "conformal_calibration": "phase4_pending",
+        "conformal_coverage": 0.9,
+        "max_spread": 0.35,
+        "min_channels": 2,
+        "min_reliability": 0.5
+      },
+      "n_candidates": 3,
+      "candidate_ids": [
+        "BKN-OB-H6",
+        "BKN-OB-DALA6",
+        "BKN-OB-D9"
+      ]
+    },
+    "EXP-PEPTIDE-DIGITAL-TWIN-UQ-07": {
+      "path": "evidence/EXP-PEPTIDE-DIGITAL-TWIN-UQ-07.json",
+      "sha256": "f2d56be1edd4b73240736fee7c53ba79e6505edd2502f084ab598b376d8ff642",
+      "timestamp_utc": "2026-10-09T18:15:31.602034+00:00",
+      "pipeline": "PeptideDigitalTwin",
+      "config": {
+        "calibration": null,
+        "conformal_calibration": "phase4_pending",
+        "conformal_coverage": 0.9,
+        "max_spread": 0.35,
+        "min_channels": 2,
+        "min_reliability": 0.5
+      },
+      "n_candidates": 9,
+      "candidate_ids": [
+        "BKN-OB-H6",
+        "BKN-OB-DALA6",
+        "BKN-OB-D9",
+        "D9-H1A",
+        "D9-G4A",
+        "D9-F6A",
+        "D9-E3K",
+        "BKN-IGF-M",
+        "BKN-FGF-M"
+      ]
+    },
+    "EXP-PEPTIDE-DIGITAL-TWIN-UQ-08": {
+      "path": "evidence/EXP-PEPTIDE-DIGITAL-TWIN-UQ-08.json",
+      "sha256": "4e12b404606440937994088edbc902b54e6b745933fe011d939172d5b48e3f7f",
+      "timestamp_utc": "2026-10-10T05:11:32.707145+00:00",
+      "pipeline": "PeptideDigitalTwin",
+      "config": {
+        "calibration": null,
+        "conformal_calibration": "phase4_pending",
+        "conformal_coverage": 0.9,
+        "max_spread": 0.35,
+        "min_channels": 2,
+        "min_reliability": 0.5
+      },
+      "n_candidates": 3,
+      "candidate_ids": [
+        "REF-FRAG-EXEN10",
+        "REF-FRAG-GLP1N10",
+        "REF-FRAG-GIPN10"
+      ]
+    }
+  }
+}

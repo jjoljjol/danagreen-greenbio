@@ -1,0 +1,34 @@
+{
+  "schema": "drylab.candidate_gate.models.v1",
+  "models": [
+    {
+      "id": "m_apache",
+      "name": "Apache model",
+      "repo_id": "test/apache",
+      "license": "Apache-2.0",
+      "upstream_models": []
+    },
+    {
+      "id": "m_agpl",
+      "name": "AGPL model",
+      "repo_id": "test/agpl",
+      "license": "AGPL-3.0",
+      "upstream_models": []
+    },
+    {
+      "id": "m_unknown",
+      "name": "Unknown model",
+      "repo_id": "test/unknown",
+      "upstream_models": []
+    },
+    {
+      "id": "m_upstream",
+      "name": "Apache with unknown upstream",
+      "repo_id": "test/up",
+      "license": "MIT",
+      "upstream_models": [
+        "m_unknown"
+      ]
+    }
+  ]
+}

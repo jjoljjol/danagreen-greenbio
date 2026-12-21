@@ -1,0 +1,254 @@
+{
+  "script": "surrogate_v1.py",
+  "timestamp_utc": "2026-12-17T11:52:48Z",
+  "dataset_path": "results/datasets/surrogate_dataset.json",
+  "dataset_sha256": "0454fc415d26d1272f0f944ea6ec5555315cabd270e438527cb806193f441ce3",
+  "features": [
+    "ph_setpoint",
+    "ph_control_on",
+    "temperature_c",
+    "initial_do_pct",
+    "initial_glucose_g_l",
+    "perfusion_rate_vvd",
+    "power_density_w_m3",
+    "scaffold_loading_g_l",
+    "media_growth_factor_pct",
+    "media_amino_acid_pct",
+    "media_vitamin_pct",
+    "media_hydrolysate_pct",
+    "media_doubling_time_h",
+    "duration_h"
+  ],
+  "targets": [
+    "final_vcd_cells_ml",
+    "peak_vcd_cells_ml",
+    "final_lactate_g_l",
+    "final_ammonia_g_l",
+    "media_cost_usd_l",
+    "media_cost_per_1e9_cells_usd"
+  ],
+  "log_transformed_targets": [
+    "final_vcd_cells_ml",
+    "media_cost_per_1e9_cells_usd",
+    "peak_vcd_cells_ml"
+  ],
+  "model": {
+    "type": "sklearn.ensemble.HistGradientBoostingRegressor",
+    "params": {
+      "max_iter": 300,
+      "learning_rate": 0.06,
+      "max_depth": 8,
+      "min_samples_leaf": 10,
+      "l2_regularization": 0.1,
+      "early_stopping": false,
+      "random_state": 42
+    },
+    "one_model_per_target": true
+  },
+  "split": {
+    "train_total": 1203,
+    "test_total": 301,
+    "train_simulation": 1200,
+    "test_simulation": 300,
+    "train_evidence": [
+      "beefy_9_early",
+      "autocrine_stout_2024",
+      "drylab_beefy_eco"
+    ],
+    "test_evidence": [
+      "beefy_r_stout"
+    ],
+    "random_state": 42,
+    "test_size": 0.2
+  },
+  "metrics": {
+    "simulation_test": {
+      "n": 300,
+      "targets": {
+        "final_vcd_cells_ml": {
+          "r2": 0.985061,
+          "mae": 313288.206583,
+          "mape_pct": 3.296,
+          "n": 300
+        },
+        "peak_vcd_cells_ml": {
+          "r2": 0.985061,
+          "mae": 313288.206583,
+          "mape_pct": 3.296,
+          "n": 300
+        },
+        "final_lactate_g_l": {
+          "r2": 0.951824,
+          "mae": 0.001164,
+          "mape_pct": 7.5456,
+          "n": 300
+        },
+        "final_ammonia_g_l": {
+          "r2": 0.984907,
+          "mae": 5e-05,
+          "mape_pct": 7.8764,
+          "n": 300
+        },
+        "media_cost_usd_l": {
+          "r2": 0.932888,
+          "mae": 0.087112,
+          "mape_pct": 0.803,
+          "n": 300
+        },
+        "media_cost_per_1e9_cells_usd": {
+          "r2": 0.995592,
+          "mae": 58.364794,
+          "mape_pct": 3.3828,
+          "n": 300
+        }
+      }
+    },
+    "evidence_holdout": {
+      "n": 1,
+      "targets": {
+        "final_vcd_cells_ml": {
+          "r2": NaN,
+          "mae": 428216.799125,
+          "mape_pct": 8.9537,
+          "n": 1
+        },
+        "peak_vcd_cells_ml": {
+          "r2": NaN,
+          "mae": 428216.799125,
+          "mape_pct": 8.9537,
+          "n": 1
+        },
+        "final_lactate_g_l": {
+          "r2": NaN,
+          "mae": 0.00144,
+          "mape_pct": 22.3236,
+          "n": 1
+        },
+        "final_ammonia_g_l": {
+          "r2": NaN,
+          "mae": 3e-06,
+          "mape_pct": 1.3749,
+          "n": 1
+        },
+        "media_cost_usd_l": {
+          "r2": NaN,
+          "mae": 1.808937,
+          "mape_pct": 14.4715,
+          "n": 1
+        },
+        "media_cost_per_1e9_cells_usd": {
+          "r2": NaN,
+          "mae": 76.472183,
+          "mape_pct": 2.9259,
+          "n": 1
+        }
+      },
+      "rows": [
+        {
+          "formulation": "beefy_r_stout",
+          "targets": {
+            "final_vcd_cells_ml": {
+              "actual": 4782577.66392493,
+              "predicted": 4354360.86479972
+            },
+            "peak_vcd_cells_ml": {
+              "actual": 4782577.66392493,
+              "predicted": 4354360.86479972
+            },
+            "final_lactate_g_l": {
+              "actual": 0.006451468610133785,
+              "predicted": 0.005011267350668283
+            },
+            "final_ammonia_g_l": {
+              "actual": 0.00022325345303436176,
+              "predicted": 0.0002201839739571647
+            },
+            "media_cost_usd_l": {
+              "actual": 12.5,
+              "predicted": 14.308937354707236
+            },
+            "media_cost_per_1e9_cells_usd": {
+              "actual": 2613.653322200647,
+              "predicted": 2690.1255055832116
+            }
+          }
+        }
+      ]
+    },
+    "combined_test": {
+      "n": 301,
+      "targets": {
+        "final_vcd_cells_ml": {
+          "r2": 0.98507,
+          "mae": 313670.02915,
+          "mape_pct": 3.3148,
+          "n": 301
+        },
+        "peak_vcd_cells_ml": {
+          "r2": 0.98507,
+          "mae": 313670.02915,
+          "mape_pct": 3.3148,
+          "n": 301
+        },
+        "final_lactate_g_l": {
+          "r2": 0.951892,
+          "mae": 0.001165,
+          "mape_pct": 7.5947,
+          "n": 301
+        },
+        "final_ammonia_g_l": {
+          "r2": 0.984937,
+          "mae": 5e-05,
+          "mape_pct": 7.8548,
+          "n": 301
+        },
+        "media_cost_usd_l": {
+          "r2": 0.925186,
+          "mae": 0.092832,
+          "mape_pct": 0.8485,
+          "n": 301
+        },
+        "media_cost_per_1e9_cells_usd": {
+          "r2": 0.995585,
+          "mae": 58.424952,
+          "mape_pct": 3.3812,
+          "n": 301
+        }
+      },
+      "rows": [
+        {
+          "formulation": "beefy_r_stout",
+          "targets": {
+            "final_vcd_cells_ml": {
+              "actual": 4782577.66392493,
+              "predicted": 4354360.86479972
+            },
+            "peak_vcd_cells_ml": {
+              "actual": 4782577.66392493,
+              "predicted": 4354360.86479972
+            },
+            "final_lactate_g_l": {
+              "actual": 0.006451468610133785,
+              "predicted": 0.005011267350668283
+            },
+            "final_ammonia_g_l": {
+              "actual": 0.00022325345303436176,
+              "predicted": 0.0002201839739571647
+            },
+            "media_cost_usd_l": {
+              "actual": 12.5,
+              "predicted": 14.308937354707236
+            },
+            "media_cost_per_1e9_cells_usd": {
+              "actual": 2613.653322200647,
+              "predicted": 2690.1255055832116
+            }
+          }
+        }
+      ]
+    }
+  },
+  "training_sec": 1.2679,
+  "model_path": "results/surrogate/surrogate_v1.pkl",
+  "model_sha256": "8edf4f7fa0fe57d2255fc1e1ddb98671525c028643dd67e4992af1e63bc39cf2"
+}

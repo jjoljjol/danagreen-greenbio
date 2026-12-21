@@ -1,0 +1,121 @@
+{
+  "schema_version": "1.0",
+  "profile": "plan_b_tier2_denovo_shallow_example",
+  "description": "Plan B tier 2 runnable example: no annotation GTF/DB and no empirical junction DB. In reuse_existing mode it accepts existing seeding-based aligner junction TSVs and applies the canonical GT-AG + support>=3 shallow filter. In full mode the aligner runs in seeding mode with an empty GTF scaffold and no junction/exon cache guide. Results are reference-unverifiable exploratory candidates; public novel-junction claims are prohibited. verification.skip=true -> external comparison SKIPPED, with local self-validation checks.",
+  "species": {
+    "common_name": "striped catfish",
+    "scientific_name": "Pangasianodon hypophthalmus",
+    "taxid": 310915
+  },
+  "assembly": {
+    "name": "fPanHyp1.pri",
+    "refseq_accession": "GCF_027358585.1",
+    "genbank_accession": "GCA_027358585.1",
+    "fasta_path": "data/ref_genome/GCF_027358585.1_fPanHyp1.pri_genomic.fna",
+    "fasta_note": "Same reference as standard config; test fixture for annotation-only fallback."
+  },
+  "annotation_sources": [],
+  "databases": [],
+  "panel_chroms": [],
+  "thresholds": {
+    "high_support": 3,
+    "low_support_max": 2,
+    "canonical_motif": "GT-AG",
+    "low_support_label": "support_1_2",
+    "high_support_label": "support_ge3"
+  },
+  "alignment": {
+    "aligner_binary": "out/hybrid_align",
+    "aligner_binary_sha256": "089504bb8b4ec77e86db1268f61a3d67f1229c7d09dfd6fbab82d1c108a894fd",
+    "ref_fasta": "data/ref_genome/GCF_027358585.1_fPanHyp1.pri_genomic.fna",
+    "gtf": "",
+    "minimizer_index": "index/hybrid_k15_w10.idx",
+    "junction_cache": "",
+    "exon_cache": "",
+    "k": 15,
+    "w": 10,
+    "passes": 2,
+    "seed_mode": "gpu",
+    "go_capture": true,
+    "go_capture_min_qgap": 30,
+    "go_capture_max_span": 200000,
+    "max_cands": 6,
+    "max_chain_cands": 10,
+    "splice_window": 5,
+    "max_split_plans": 4,
+    "stream": true,
+    "chunk_reads": 50000,
+    "max_read_len": 101,
+    "thermal_limit_c": 88,
+    "thermal_abort_c": 95,
+    "thermal_sleep_s": 10,
+    "taskset_cpus": "0",
+    "sequential_samples": true,
+    "guide_policy": "seeding_only_empty_gtf_no_junction_exon_cache_when_gtf_absent"
+  },
+  "fastp": {
+    "version": "0.23.4",
+    "docker_image": "rnaseq-tools:local",
+    "docker_image_tag": "rnaseq-tools:local",
+    "detect_adapter_for_pe": true,
+    "threads": 8,
+    "thermal_guard": {
+      "limit_c": 75,
+      "resume_c": 70,
+      "abort_c": 95
+    }
+  },
+  "bam_processing": {
+    "docker_image": "rnaseq-tools:local",
+    "docker_image_tag": "rnaseq-tools:local",
+    "samtools_version": "1.20",
+    "sort_threads": 4,
+    "sort_memory": "2G",
+    "thermal_guard": {
+      "limit_c": 82,
+      "resume_c": 76,
+      "abort_c": 95
+    },
+    "cpuset_cpus": "0"
+  },
+  "execution": {
+    "mode": "reuse_existing",
+    "sequential": true,
+    "max_workers": 1,
+    "taskset_cpus": "0",
+    "monitor_host_py": "logs/monitor_host.py",
+    "thermal_guard_py": "scripts/thermal_guard_run.py",
+    "note": "reuse_existing uses existing seeding-based junction TSV for the validation fixture; set --mode full for new samples (aligner seeding with no annotation/junction guide)."
+  },
+  "sample_sheet": "pipeline/sample_sheets/catfish_6_samples.tsv",
+  "output_dir": "out/standard_check/planb_tier2_denovo_shallow",
+  "verification": {
+    "skip": true,
+    "reason": "No reference annotation/DB baseline exists for de novo shallow mode; external comparison SKIPPED with local self-validation checks."
+  },
+  "environment": {
+    "python_required": "3.11+ (standard library only for JSON config path)",
+    "python_tested": "3.14.10",
+    "download_policy": "No new downloads; validation reuses existing catfish junction TSVs."
+  },
+  "plan_b": {
+    "tier": 2,
+    "tier_name": "denovo_shallow_seeding",
+    "implemented_in_code": true,
+    "status": "implemented",
+    "reference_baseline_required": false,
+    "verification_skip_expected": true,
+    "reference_status": "참조 대비 검증 불가",
+    "candidate_policy": {
+      "source": "aligner seeding/seed-chain output without annotation or empirical junction DB gate",
+      "canonical_motif": "GT-AG",
+      "min_support": 3,
+      "support_rule": "support >= 3",
+      "exploratory_only": true,
+      "public_novel_claim": false,
+      "requires_orthogonal_validation_before_public_claim": true
+    },
+    "report_notice": "참조 대비 검증 불가: de novo shallow mode(seeding 기반, canonical GT-AG + support≥3) 결과이며, 신규 junction 공개 주장에 사용하지 않습니다.",
+    "note": "No annotation or junction DBs. Do not fabricate DBs. Full alignment uses empty GTF scaffold (no annotation/junction guide); reuse_existing is the validated path."
+  }
+}

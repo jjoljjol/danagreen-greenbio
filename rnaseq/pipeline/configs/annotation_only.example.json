@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "profile": "annotation_only_fallback_example",
+  "description": "Example config for a species with annotation only (no filtered/unfiltered measurement DB). Only the databases list and output_dir differ from catfish_fPanHyp1.pri.json. The pipeline must run the shallow 2-stage annotation-only path and print: DB 없는 종: annotation 기준만 적용, truly novel 판정 불가",
+  "species": {
+    "common_name": "striped catfish",
+    "scientific_name": "Pangasianodon hypophthalmus",
+    "taxid": 310915
+  },
+  "assembly": {
+    "name": "fPanHyp1.pri",
+    "refseq_accession": "GCF_027358585.1",
+    "genbank_accession": "GCA_027358585.1",
+    "fasta_path": "data/ref_genome/GCF_027358585.1_fPanHyp1.pri_genomic.fna",
+    "fasta_note": "Same reference as standard config; test fixture for annotation-only fallback."
+  },
+  "annotation_sources": [
+    {
+      "name": "refseq",
+      "database_name": "refseq",
+      "version": "GCF_027358585.1-RS_2023_02",
+      "release_date": "2023-02-28",
+      "gtf_path": "data/ref_genome/GCF_027358585.1_fPanHyp1.pri_genomic.gtf",
+      "gtf_sha256": "a7017b422788ee347779b02bf87377acded874cde37baa6860bc91d959c74af2",
+      "gtf_md5": "d819a971ff786d4eefab78bc8fbba374",
+      "source_url": "NCBI RefSeq annotation release GCF_027358585.1-RS_2023_02 (existing project GTF)",
+      "license": "NCBI public data; NCBI data use policy applies. No separate license file."
+    },
+    {
+      "name": "ensembl",
+      "database_name": "ensembl",
+      "version": "Ensembl Rapid Release 2023_04",
+      "release_date": "2023-04",
+      "gtf_path": "out/junctiondb/db/ensembl/Pangasianodon_hypophthalmus-GCA_027358585.1-2023_04-genes.gtf.gz",
+      "gtf_sha256": "14239096059e96a518a1906ca7d37501ed1269d459be2eea79f0f812ac25c870",
+      "gtf_md5": "88aadf28b27f1ddb2d37304192b98b26",
+      "source_url": "https://ftp.ensembl.org/pub/rapid-release/species/Pangasianodon_hypophthalmus/GCA_027358585.1/ensembl/geneset/2023_04/Pangasianodon_hypophthalmus-GCA_027358585.1-2023_04-genes.gtf.gz",
+      "license": "Ensembl Rapid Release public FTP data; Ensembl data use/citation policy applies. No separate license file bundled."
+    }
+  ],
+  "databases": [
+    {
+      "name": "refseq",
+      "kind": "annotation",
+      "has_strand": true,
+      "scope": "genome",
+      "path": "out/junctiondb/db/annotation/refseq_introns.tsv",
+      "sha256": "80d0c6e17d27014d320c8ac357ef4b5e9f7454a19b69b5f62af8fdac9a1b50d2",
+      "version": "GCF_027358585.1-RS_2023_02",
+      "license": "NCBI public data; NCBI data use policy",
+      "source": "Strand-aware introns derived from RefSeq GTF exon pairs",
+      "gtf_source": "refseq"
+    },
+    {
+      "name": "ensembl",
+      "kind": "annotation",
+      "has_strand": true,
+      "scope": "genome",
+      "path": "out/junctiondb/db/annotation/ensembl_introns.tsv",
+      "sha256": "0dc736e674051ce0bd80e94631fb290b53b79f5bf37098c7ad0eae2e9af66277",
+      "version": "Ensembl Rapid Release 2023_04",
+      "license": "Ensembl Rapid Release public FTP data; Ensembl data use/citation policy",
+      "source": "Strand-aware introns derived from Ensembl GTF exon pairs after chromosome mapping",
+      "gtf_source": "ensembl"
+    }
+  ],
+  "panel_chroms": ["NC_069711.1", "NC_069713.1", "NC_069710.1", "NC_069712.1", "NC_069714.1"],
+  "thresholds": {
+    "high_support": 3,
+    "low_support_max": 2,
+    "canonical_motif": "GT-AG",
+    "low_support_label": "support_1_2",
+    "high_support_label": "support_ge3"
+  },
+  "alignment": {
+    "aligner_binary": "out/hybrid_align",
+    "aligner_binary_sha256": "089504bb8b4ec77e86db1268f61a3d67f1229c7d09dfd6fbab82d1c108a894fd",
+    "ref_fasta": "data/ref_genome/GCF_027358585.1_fPanHyp1.pri_genomic.fna",
+    "gtf": "data/ref_genome/GCF_027358585.1_fPanHyp1.pri_genomic.gtf",
+    "minimizer_index": "index/hybrid_k15_w10.idx",
+    "junction_cache": "index/junctions.bin",
+    "exon_cache": "index/exons.bin",
+    "k": 15,
+    "w": 10,
+    "passes": 2,
+    "seed_mode": "gpu",
+    "go_capture": true,
+    "go_capture_min_qgap": 30,
+    "go_capture_max_span": 200000,
+    "max_cands": 6,
+    "max_chain_cands": 10,
+    "splice_window": 5,
+    "max_split_plans": 4,
+    "stream": true,
+    "chunk_reads": 50000,
+    "max_read_len": 101,
+    "thermal_limit_c": 88,
+    "thermal_abort_c": 95,
+    "thermal_sleep_s": 10,
+    "taskset_cpus": "0",
+    "sequential_samples": true
+  },
+  "fastp": {
+    "version": "0.23.4",
+    "docker_image": "rnaseq-tools:local",
+    "docker_image_tag": "rnaseq-tools:local",
+    "detect_adapter_for_pe": true,
+    "threads": 8,
+    "thermal_guard": {"limit_c": 75, "resume_c": 70, "abort_c": 95}
+  },
+  "bam_processing": {
+    "docker_image": "rnaseq-tools:local",
+    "docker_image_tag": "rnaseq-tools:local",
+    "samtools_version": "1.20",
+    "sort_threads": 4,
+    "sort_memory": "2G",
+    "thermal_guard": {"limit_c": 82, "resume_c": 76, "abort_c": 95},
+    "cpuset_cpus": "0"
+  },
+  "execution": {
+    "mode": "reuse_existing",
+    "sequential": true,
+    "max_workers": 1,
+    "taskset_cpus": "0",
+    "monitor_host_py": "logs/monitor_host.py",
+    "thermal_guard_py": "scripts/thermal_guard_run.py"
+  },
+  "sample_sheet": "pipeline/sample_sheets/catfish_6_samples.tsv",
+  "output_dir": "out/standard_check/annotation_only",
+  "verification": {
+    "skip": false,
+    "baseline_results_dir": "out/junctiondb/results",
+    "sensitivity_results_dir": "out/junctiondb/sensitivity/results",
+    "summary_table": "out/full_samples/SUMMARY_TABLE.md",
+    "status_json": "out/full_samples/status.json",
+    "baseline_priority_tsv": "out/junctiondb/results/priority_candidates_truly_novel_canonical_GT-AG_support_ge3.tsv",
+    "baseline_per_sample_tsv": "out/junctiondb/results/per_sample_summary.tsv",
+    "baseline_db_alias_tsv": "out/junctiondb/results/db_alias_summary.tsv",
+    "baseline_db_overlap_tsv": "out/junctiondb/results/db_overlap_summary.tsv",
+    "panel5_summary_tsv": "out/junctiondb/sensitivity/results/panel5_summary.tsv",
+    "panel5_db_alias_tsv": "out/junctiondb/sensitivity/results/panel5_db_alias_summary.tsv",
+    "panel5_transition_tsv": "out/junctiondb/sensitivity/results/panel5_transition_matrix.tsv",
+    "sensitivity_priority_summary_tsv": "out/junctiondb/sensitivity/results/priority_absorption_summary.tsv",
+    "sensitivity_priority_by_sample_tsv": "out/junctiondb/sensitivity/results/priority_absorption_by_sample.tsv"
+  },
+  "environment": {
+    "python_required": "3.11+ (standard library only for JSON config path)",
+    "python_tested": "3.14.10",
+    "download_policy": "No new downloads. Annotation-only fallback test uses existing RefSeq/Ensembl normalized intron TSVs."
+  }
+}

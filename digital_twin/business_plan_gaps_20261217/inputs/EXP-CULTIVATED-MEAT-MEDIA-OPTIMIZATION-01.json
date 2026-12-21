@@ -1,0 +1,68 @@
+{
+  "id": "EXP-CULTIVATED-MEAT-MEDIA-OPTIMIZATION-01",
+  "timestamp_utc": "2026-09-20T09:38:50.000000+00:00",
+  "pipeline": "Paper2Review-MediaOptimization",
+  "spec_version": "1.0.0",
+  "spec_path": "control/media_optimization_papers_spec.json",
+  "grade": "A",
+  "pass_rate": 1.0,
+  "report": "papers/reviewed/REVIEW-CULTIVATED-MEAT-MEDIA-OPTIMIZATION-01.md",
+  "report_sha256": "10a2e07195ae847110abca32d3290f4774b44772b50152b73578bc4fa2c520a9",
+  "target_papers": [
+    "Stout et al., Cell Reports Sustainability, 2024",
+    "Stout et al., Biomaterials, 2023",
+    "Bi et al., PLoS ONE, 2025",
+    "Cairns et al., Current Research in Food Science, 2024",
+    "Gaffoor et al., Applied Biochemistry and Biotechnology, 2025"
+  ],
+  "formulations_evaluated": {
+    "fbs_standard": {
+      "cost_per_liter_usd": 120.0,
+      "doubling_time_h": 15.0,
+      "fusion_index": 0.55
+    },
+    "beefy_9_early": {
+      "cost_per_liter_usd": 65.0,
+      "doubling_time_h": 39.0,
+      "fusion_index": 0.42
+    },
+    "beefy_r_stout": {
+      "cost_per_liter_usd": 12.5,
+      "doubling_time_h": 26.6,
+      "fusion_index": 0.48,
+      "cost_reduction_pct": 89.6
+    },
+    "autocrine_stout_2024": {
+      "cost_per_liter_usd": 8.0,
+      "doubling_time_h": 22.0,
+      "fusion_index": 0.32,
+      "cost_reduction_pct": 93.3
+    },
+    "drylab_beefy_eco": {
+      "cost_per_liter_usd": 2.8,
+      "doubling_time_h": 20.5,
+      "fusion_index": 0.50,
+      "cost_reduction_pct": 97.6
+    }
+  },
+  "sandbox_provenance": {
+    "job_id": "job-20260920-183800-media-optimization",
+    "engine": "sovereign-local",
+    "exit_code": 0,
+    "success": true,
+    "duration_s": 0.05,
+    "command": "pytest tests/test_media_optimization.py -v",
+    "stage": "reproduction",
+    "network": "none",
+    "egress_whitelist": null,
+    "docker_image": null,
+    "isolation_contract": {
+      "inputs_mount": "read_only",
+      "zero_host_contamination": true,
+      "ephemeral": true
+    },
+    "artifacts_sha256": {
+      "drylab_media_optimization.py": "calculated_by_engine"
+    }
+  }
+}

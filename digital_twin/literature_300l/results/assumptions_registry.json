@@ -1,0 +1,1451 @@
+{
+  "schema": "literature_digital_twin.assumptions.v1",
+  "generated_utc": "2026-12-17T12:39:24Z",
+  "count": 39,
+  "assumptions": [
+    {
+      "id": "dbl_beefy_eco",
+      "parameter": "Beefy-Eco candidate doubling time",
+      "value": 20.5,
+      "unit": "h",
+      "rationale": "repo evidence FORMULATIONS drylab_beefy_eco",
+      "confidence": "low",
+      "plausible_range": [
+        16.0,
+        26.6
+      ],
+      "sensitivity": {
+        "param_id": "mu_max_beefy_r",
+        "config_key": "mu_max_h1",
+        "low": 0.017773004629742187,
+        "high": 0.03381205758829001,
+        "yield_low_cells_ml": 10379611.56717345,
+        "yield_high_cells_ml": 39146491.45001571,
+        "yield_relative_change_low_pct": -61.02,
+        "yield_relative_change_high_pct": 47.014,
+        "yield_span_pct_of_baseline": 108.033,
+        "cost_per_1e9_span_usd": 12.8321,
+        "ph_min_low": 7.179629147797651,
+        "ph_max_high": 7.229371753208833,
+        "min_do_pct_low": 95.0,
+        "min_do_pct_high": 33.94870455292669,
+        "hypoxia_low": false,
+        "hypoxia_high": false,
+        "tested_range_doubling_time_h": [
+          20.5,
+          39.0
+        ],
+        "source": "OAT from sensitivity_300l.json (GPU 300L kernel, baseline +/- plausible range)",
+        "status": "measured_OAT",
+        "monte_carlo_spearman_r2_yield": 0.2426,
+        "share_of_explained_yield_variance": 0.2388
+      },
+      "sensitivity_note": "computed by run_300l_scenarios.py (OAT +/- and 64-sample Monte Carlo)"
+    },
+    {
+      "id": "kd_h1",
+      "parameter": "Natural cell death rate",
+      "value": 0.0015,
+      "unit": "h^-1",
+      "rationale": "drylab_bioreactor_digital_twin.py BioreactorConfig default (uncalibrated example)",
+      "confidence": "low",
+      "plausible_range": [
+        0.0005,
+        0.005
+      ],
+      "sensitivity": {
+        "status": "measured_OAT_batch2",
+        "config_key": "kd_h1",
+        "low": 0.0005,
+        "high": 0.005,
+        "yield_low_cells_ml": 30382263.713818055,
+        "yield_high_cells_ml": 15965755.729725637,
+        "yield_relative_change_low_pct": 14.077,
+        "yield_relative_change_high_pct": -40.053,
+        "yield_span_pct_of_baseline": 54.13,
+        "cost_per_1e9_span_usd": 5.3868,
+        "ph_min_low": 7.177894738050456,
+        "ph_max_high": 7.2296159511521285,
+        "min_do_pct_low": 95.0,
+        "min_do_pct_high": 95.0,
+        "max_lactate_high": 1.7567772355129891,
+        "max_ammonia_high": 0.05489931168446841,
+        "max_co2_high": 0.8877684662346483,
+        "hypoxia_low": false,
+        "hypoxia_high": false,
+        "source": "OAT batch2 GPU (extend_assumption_sensitivity.py, 240 h, max_substep 0.25 h)"
+      },
+      "sensitivity_note": "computed by run_300l_scenarios.py (OAT +/- and 64-sample Monte Carlo)"
+    },
+    {
+      "id": "ks_glucose",
+      "parameter": "Glucose half-saturation constant",
+      "value": 0.5,
+      "unit": "g/L",
+      "rationale": "drylab_bioreactor_digital_twin.py default",
+      "confidence": "low",
+      "plausible_range": [
+        0.1,
+        1.0
+      ],
+      "sensitivity": {
+        "status": "measured_OAT_batch2",
+        "config_key": "ks_glucose_g_l",
+        "low": 0.1,
+        "high": 1.0,
+        "yield_low_cells_ml": 32273791.410178132,
+        "yield_high_cells_ml": 21095973.339493375,
+        "yield_relative_change_low_pct": 21.179,
+        "yield_relative_change_high_pct": -20.79,
+        "yield_span_pct_of_baseline": 41.97,
+        "cost_per_1e9_span_usd": 2.9757,
+        "ph_min_low": 7.17615185307774,
+        "ph_max_high": 7.229326379378828,
+        "min_do_pct_low": 95.0,
+        "min_do_pct_high": 95.0,
+        "max_lactate_high": 1.9415711741296406,
+        "max_ammonia_high": 0.060674122266238806,
+        "max_co2_high": 0.9418938083956774,
+        "hypoxia_low": false,
+        "hypoxia_high": false,
+        "source": "OAT batch2 GPU (extend_assumption_sensitivity.py, 240 h, max_substep 0.25 h)"
+      },
+      "sensitivity_note": "computed by run_300l_scenarios.py (OAT +/- and 64-sample Monte Carlo)"
+    },
+    {
+      "id": "ko_oxygen",
+      "parameter": "Oxygen half-saturation constant",
+      "value": 0.05,
+      "unit": "mmol/L",
+      "rationale": "drylab_bioreactor_digital_twin.py default",
+      "confidence": "low",
+      "plausible_range": [
+        0.01,
+        0.1
+      ],
+      "sensitivity": {
+        "status": "measured_OAT_batch2",
+        "config_key": "ko_oxygen_mmol_l",
+        "low": 0.01,
+        "high": 0.1,
+        "yield_low_cells_ml": 29204569.76924276,
+        "yield_high_cells_ml": 23843894.033289805,
+        "yield_relative_change_low_pct": 9.655,
+        "yield_relative_change_high_pct": -10.473,
+        "yield_span_pct_of_baseline": 20.128,
+        "cost_per_1e9_span_usd": 1.3953,
+        "ph_min_low": 7.175806308264457,
+        "ph_max_high": 7.229122229009995,
+        "min_do_pct_low": 95.0,
+        "min_do_pct_high": 95.0,
+        "max_lactate_high": 1.8462658608198954,
+        "max_ammonia_high": 0.05769583122530921,
+        "max_co2_high": 0.8541182534467132,
+        "hypoxia_low": false,
+        "hypoxia_high": false,
+        "source": "OAT batch2 GPU (extend_assumption_sensitivity.py, 240 h, max_substep 0.25 h)"
+      },
+      "sensitivity_note": "computed by run_300l_scenarios.py (OAT +/- and 64-sample Monte Carlo)"
+    },
+    {
+      "id": "kl_lactate",
+      "parameter": "Lactate inhibition constant",
+      "value": 3.5,
+      "unit": "g/L",
+      "rationale": "drylab_bioreactor_digital_twin.py default",
+      "confidence": "low",
+      "plausible_range": [
+        2.0,
+        5.0
+      ],
+      "sensitivity": {
+        "status": "measured_OAT_batch2",
+        "config_key": "kl_lactate_g_l",
+        "low": 2.0,
+        "high": 5.0,
+        "yield_low_cells_ml": 23065862.34998382,
+        "yield_high_cells_ml": 28102778.259250544,
+        "yield_relative_change_low_pct": -13.394,
+        "yield_relative_change_high_pct": 5.518,
+        "yield_span_pct_of_baseline": 18.912,
+        "cost_per_1e9_span_usd": 1.4084,
+        "ph_min_low": 7.178482106752174,
+        "ph_max_high": 7.229565447165084,
+        "min_do_pct_low": 95.0,
+        "min_do_pct_high": 95.0,
+        "max_lactate_high": 1.8398717895534724,
+        "max_ammonia_high": 0.05749601649823355,
+        "max_co2_high": 0.8226057323431474,
+        "hypoxia_low": false,
+        "hypoxia_high": false,
+        "source": "OAT batch2 GPU (extend_assumption_sensitivity.py, 240 h, max_substep 0.25 h)"
+      },
+      "sensitivity_note": "computed by run_300l_scenarios.py (OAT +/- and 64-sample Monte Carlo)"
+    },
+    {
+      "id": "ka_ammonia",
+      "parameter": "Ammonia inhibition constant",
+      "value": 0.25,
+      "unit": "g/L",
+      "rationale": "drylab_bioreactor_digital_twin.py default",
+      "confidence": "low",
+      "plausible_range": [
+        0.1,
+        0.5
+      ],
+      "sensitivity": {
+        "status": "measured_OAT_batch2",
+        "config_key": "ka_ammonia_g_l",
+        "low": 0.1,
+        "high": 0.5,
+        "yield_low_cells_ml": 21619496.797210295,
+        "yield_high_cells_ml": 28949962.90378862,
+        "yield_relative_change_low_pct": -18.825,
+        "yield_relative_change_high_pct": 8.699,
+        "yield_span_pct_of_baseline": 27.524,
+        "cost_per_1e9_span_usd": 2.1228,
+        "ph_min_low": 7.178606058420634,
+        "ph_max_high": 7.2295178416301065,
+        "min_do_pct_low": 95.0,
+        "min_do_pct_high": 95.0,
+        "max_lactate_high": 1.8389244713021322,
+        "max_ammonia_high": 0.05746641280287916,
+        "max_co2_high": 0.8468498618971942,
+        "hypoxia_low": false,
+        "hypoxia_high": false,
+        "source": "OAT batch2 GPU (extend_assumption_sensitivity.py, 240 h, max_substep 0.25 h)"
+      },
+      "sensitivity_note": "computed by run_300l_scenarios.py (OAT +/- and 64-sample Monte Carlo)"
+    },
+    {
+      "id": "y_xs_cells_g",
+      "parameter": "Cell yield on glucose",
+      "value": 2000000000.0,
+      "unit": "cells/g glucose",
+      "rationale": "assumption derived from cell dry weight (0.3-0.5 ng/cell) and 0.2-0.5 g/g biomass yield; legacy base value 2.5e8",
+      "confidence": "low",
+      "plausible_range": [
+        500000000.0,
+        3000000000.0
+      ],
+      "sensitivity": {
+        "param_id": "y_xs_cells_g",
+        "config_key": "y_xs_cells_g",
+        "low": 1600000000.0,
+        "high": 2400000000.0,
+        "yield_low_cells_ml": 24244476.66261203,
+        "yield_high_cells_ml": 28500446.9364336,
+        "yield_relative_change_low_pct": -8.95,
+        "yield_relative_change_high_pct": 7.033,
+        "yield_span_pct_of_baseline": 15.983,
+        "cost_per_1e9_span_usd": 1.1164,
+        "ph_min_low": 7.177065793555982,
+        "ph_max_high": 7.229591638085125,
+        "min_do_pct_low": 95.0,
+        "min_do_pct_high": 95.0,
+        "hypoxia_low": false,
+        "hypoxia_high": false,
+        "tested_range_in_assumption_units": [
+          1600000000.0,
+          2400000000.0
+        ],
+        "source": "OAT from sensitivity_300l.json (GPU 300L kernel, baseline +/- plausible range)",
+        "status": "measured_OAT",
+        "monte_carlo_spearman_r2_yield": 0.0899,
+        "share_of_explained_yield_variance": 0.0885
+      },
+      "sensitivity_note": "computed by run_300l_scenarios.py (OAT +/- and 64-sample Monte Carlo)",
+      "impact_note": "Scales glucose demand and lactate/ammonia accumulation; not measured for bSC in 300 L."
+    },
+    {
+      "id": "y_ls_lactate_g",
+      "parameter": "Lactate yield on glucose",
+      "value": 0.8,
+      "unit": "g/g",
+      "rationale": "assumption:GROW-02; corrects legacy 1.25 g/g which exceeds stoichiometry",
+      "confidence": "low",
+      "plausible_range": [
+        0.4,
+        1.0
+      ],
+      "sensitivity": {
+        "param_id": "y_ls_lactate_g",
+        "config_key": "y_ls_lactate_g",
+        "low": 0.64,
+        "high": 0.96,
+        "yield_low_cells_ml": 27618330.908080917,
+        "yield_high_cells_ml": 25633674.3929755,
+        "yield_relative_change_low_pct": 3.72,
+        "yield_relative_change_high_pct": -3.733,
+        "yield_span_pct_of_baseline": 7.453,
+        "cost_per_1e9_span_usd": 0.5081,
+        "ph_min_low": 7.177537144714001,
+        "ph_max_high": 7.228750121168803,
+        "min_do_pct_low": 95.0,
+        "min_do_pct_high": 95.0,
+        "hypoxia_low": false,
+        "hypoxia_high": false,
+        "tested_range_in_assumption_units": [
+          0.64,
+          0.96
+        ],
+        "source": "OAT from sensitivity_300l.json (GPU 300L kernel, baseline +/- plausible range)",
+        "status": "measured_OAT",
+        "monte_carlo_spearman_r2_yield": 0.0449,
+        "share_of_explained_yield_variance": 0.0442
+      },
+      "sensitivity_note": "computed by run_300l_scenarios.py (OAT +/- and 64-sample Monte Carlo)"
+    },
+    {
+      "id": "y_as_ammonia_g",
+      "parameter": "Ammonia yield on glucose",
+      "value": 0.025,
+      "unit": "g/g",
+      "rationale": "assumption:GROW-03 (legacy base 0.035)",
+      "confidence": "low",
+      "plausible_range": [
+        0.015,
+        0.05
+      ],
+      "sensitivity": {
+        "param_id": "y_as_ammonia_g",
+        "config_key": "y_as_ammonia_g",
+        "low": 0.02,
+        "high": 0.03,
+        "yield_low_cells_ml": 27368203.89919936,
+        "yield_high_cells_ml": 25937363.75110628,
+        "yield_relative_change_low_pct": 2.781,
+        "yield_relative_change_high_pct": -2.593,
+        "yield_span_pct_of_baseline": 5.373,
+        "cost_per_1e9_span_usd": 0.3653,
+        "ph_min_low": 7.176536032621571,
+        "ph_max_high": 7.229133030064858,
+        "min_do_pct_low": 95.0,
+        "min_do_pct_high": 95.0,
+        "hypoxia_low": false,
+        "hypoxia_high": false,
+        "tested_range_in_assumption_units": [
+          0.02,
+          0.03
+        ],
+        "source": "OAT from sensitivity_300l.json (GPU 300L kernel, baseline +/- plausible range)",
+        "status": "measured_OAT",
+        "monte_carlo_spearman_r2_yield": 0.003,
+        "share_of_explained_yield_variance": 0.003
+      },
+      "sensitivity_note": "computed by run_300l_scenarios.py (OAT +/- and 64-sample Monte Carlo)"
+    },
+    {
+      "id": "aa_per_glucose",
+      "parameter": "Lumped amino-acid consumption per glucose",
+      "value": 0.1,
+      "unit": "g AA/g glucose",
+      "rationale": "assumption derived from biomass composition (0.4-0.5 g AA/g biomass) and Yxs",
+      "confidence": "low",
+      "plausible_range": [
+        0.05,
+        0.2
+      ],
+      "sensitivity": {
+        "param_id": "aa_per_glucose",
+        "config_key": "aa_per_glucose_g_g",
+        "low": 0.08,
+        "high": 0.12,
+        "yield_low_cells_ml": 26627749.74132863,
+        "yield_high_cells_ml": 26627749.74132863,
+        "yield_relative_change_low_pct": 0.0,
+        "yield_relative_change_high_pct": 0.0,
+        "yield_span_pct_of_baseline": 0.0,
+        "cost_per_1e9_span_usd": 0.0,
+        "ph_min_low": 7.17721406917087,
+        "ph_max_high": 7.229595121100759,
+        "min_do_pct_low": 95.0,
+        "min_do_pct_high": 95.0,
+        "hypoxia_low": false,
+        "hypoxia_high": false,
+        "tested_range_in_assumption_units": [
+          0.08,
+          0.12
+        ],
+        "source": "OAT from sensitivity_300l.json (GPU 300L kernel, baseline +/- plausible range)",
+        "status": "measured_OAT",
+        "monte_carlo_spearman_r2_yield": 0.0777,
+        "share_of_explained_yield_variance": 0.0765
+      },
+      "sensitivity_note": "computed by run_300l_scenarios.py (OAT +/- and 64-sample Monte Carlo)",
+      "impact_note": "Lumped nutrient demand; no species-specific amino-acid uptake profile available in repo/public data."
+    },
+    {
+      "id": "qo2_legacy_model",
+      "parameter": "Legacy base-twin qO2",
+      "value": 2e-18,
+      "unit": "mol/cell/s",
+      "rationale": "drylab_bioreactor_digital_twin.py default",
+      "confidence": "medium",
+      "plausible_range": [
+        1e-18,
+        1e-17
+      ],
+      "sensitivity": {
+        "status": "not_varied_in_300L_core",
+        "scope": "used only in legacy CPU/GPU cross-validation",
+        "note": "Literature qO2 (5.5 pmol/cell/day) OAT +/-20% span = 2.543% of baseline yield; legacy 2e-18 mol/cell/s is not used by the corrected 300L twin.",
+        "yield_span_pct_of_baseline": 2.543
+      },
+      "sensitivity_note": "computed by run_300l_scenarios.py (OAT +/- and 64-sample Monte Carlo)"
+    },
+    {
+      "id": "acid_gain",
+      "parameter": "pH drop per lactate produced",
+      "value": 0.15,
+      "unit": "pH/(g/L)",
+      "rationale": "assumption:PH-01; replaces legacy 7.0 pH/(g/L) fitted to unit-inconsistent substrate consumption",
+      "confidence": "low",
+      "plausible_range": [
+        0.05,
+        0.5
+      ],
+      "sensitivity": {
+        "param_id": "acid_gain",
+        "config_key": "acid_gain",
+        "low": 0.12,
+        "high": 0.18,
+        "yield_low_cells_ml": 26627527.048353564,
+        "yield_high_cells_ml": 26627962.85053592,
+        "yield_relative_change_low_pct": -0.001,
+        "yield_relative_change_high_pct": 0.001,
+        "yield_span_pct_of_baseline": 0.002,
+        "cost_per_1e9_span_usd": 0.0001,
+        "ph_min_low": 7.178041438712631,
+        "ph_max_high": 7.228741208361563,
+        "min_do_pct_low": 95.0,
+        "min_do_pct_high": 95.0,
+        "hypoxia_low": false,
+        "hypoxia_high": false,
+        "tested_range_in_assumption_units": [
+          0.12,
+          0.18
+        ],
+        "source": "OAT from sensitivity_300l.json (GPU 300L kernel, baseline +/- plausible range)",
+        "status": "measured_OAT",
+        "monte_carlo_spearman_r2_yield": 0.0034,
+        "share_of_explained_yield_variance": 0.0033
+      },
+      "sensitivity_note": "computed by run_300l_scenarios.py (OAT +/- and 64-sample Monte Carlo)",
+      "impact_note": "Controls pH drift and how much base is required; calibrated only in a prior in-silico model."
+    },
+    {
+      "id": "base_gain",
+      "parameter": "Base pump pH correction rate (full pump)",
+      "value": 0.2,
+      "unit": "pH/h",
+      "rationale": "assumption:PH-02; legacy 0.03 pH/h could not counter corrected lactate flux",
+      "confidence": "low",
+      "plausible_range": [
+        0.05,
+        0.5
+      ],
+      "sensitivity": {
+        "param_id": "base_gain",
+        "config_key": "base_gain",
+        "low": 0.16,
+        "high": 0.24,
+        "yield_low_cells_ml": 26591033.66389764,
+        "yield_high_cells_ml": 26618709.32081413,
+        "yield_relative_change_low_pct": -0.138,
+        "yield_relative_change_high_pct": -0.034,
+        "yield_span_pct_of_baseline": 0.104,
+        "cost_per_1e9_span_usd": 0.0071,
+        "ph_min_low": 7.177241766699589,
+        "ph_max_high": 7.2395951674751,
+        "min_do_pct_low": 95.0,
+        "min_do_pct_high": 95.0,
+        "hypoxia_low": false,
+        "hypoxia_high": false,
+        "tested_range_in_assumption_units": [
+          0.16,
+          0.24
+        ],
+        "source": "OAT from sensitivity_300l.json (GPU 300L kernel, baseline +/- plausible range)",
+        "status": "measured_OAT",
+        "monte_carlo_spearman_r2_yield": 0.0,
+        "share_of_explained_yield_variance": 0.0
+      },
+      "sensitivity_note": "computed by run_300l_scenarios.py (OAT +/- and 64-sample Monte Carlo)",
+      "impact_note": "Controls base pump authority; pH remains within deadband for 0.01-0.05 pH/h."
+    },
+    {
+      "id": "ph_sigma",
+      "parameter": "pH growth-factor width",
+      "value": 0.65,
+      "unit": "pH",
+      "rationale": "pH-extended model assumption",
+      "confidence": "low",
+      "plausible_range": [
+        0.3,
+        1.0
+      ],
+      "sensitivity": {
+        "status": "measured_OAT_batch2",
+        "config_key": "ph_sigma",
+        "low": 0.3,
+        "high": 1.0,
+        "yield_low_cells_ml": 26580992.600842137,
+        "yield_high_cells_ml": 26635052.05724139,
+        "yield_relative_change_low_pct": -0.195,
+        "yield_relative_change_high_pct": 0.007,
+        "yield_span_pct_of_baseline": 0.203,
+        "cost_per_1e9_span_usd": 0.0138,
+        "ph_min_low": 7.17654531717168,
+        "ph_max_high": 7.229592987757507,
+        "min_do_pct_low": 95.0,
+        "min_do_pct_high": 95.0,
+        "max_lactate_high": 1.7022736371154175,
+        "max_ammonia_high": 0.053196074234544324,
+        "max_co2_high": 0.7807009856971726,
+        "hypoxia_low": false,
+        "hypoxia_high": false,
+        "source": "OAT batch2 GPU (extend_assumption_sensitivity.py, 240 h, max_substep 0.25 h)"
+      },
+      "sensitivity_note": "computed by run_300l_scenarios.py (OAT +/- and 64-sample Monte Carlo)"
+    },
+    {
+      "id": "membrane_ox_q_vvd",
+      "parameter": "External membrane oxygenator recirculation",
+      "value": 8.0,
+      "unit": "VVD",
+      "rationale": "drylab_bioreactor_digital_twin.py default",
+      "confidence": "low",
+      "plausible_range": [
+        4.0,
+        12.0
+      ],
+      "sensitivity": {
+        "param_id": "membrane_ox_q_vvd",
+        "config_key": "membrane_oxygenator_q_vvd",
+        "low": 6.4,
+        "high": 9.6,
+        "yield_low_cells_ml": 26614945.857417863,
+        "yield_high_cells_ml": 26640081.951334845,
+        "yield_relative_change_low_pct": -0.048,
+        "yield_relative_change_high_pct": 0.046,
+        "yield_span_pct_of_baseline": 0.094,
+        "cost_per_1e9_span_usd": 0.0064,
+        "ph_min_low": 7.1775342196763425,
+        "ph_max_high": 7.229596810148067,
+        "min_do_pct_low": 95.0,
+        "min_do_pct_high": 95.0,
+        "hypoxia_low": false,
+        "hypoxia_high": false,
+        "tested_range_in_assumption_units": [
+          6.4,
+          9.6
+        ],
+        "source": "OAT from sensitivity_300l.json (GPU 300L kernel, baseline +/- plausible range)",
+        "status": "measured_OAT"
+      },
+      "sensitivity_note": "computed by run_300l_scenarios.py (OAT +/- and 64-sample Monte Carlo)"
+    },
+    {
+      "id": "membrane_ox_do_mg_l",
+      "parameter": "Membrane oxygenator outlet DO",
+      "value": 38.0,
+      "unit": "mg/L",
+      "rationale": "drylab_bioreactor_digital_twin.py default",
+      "confidence": "low",
+      "plausible_range": [
+        30.0,
+        45.0
+      ],
+      "sensitivity": {
+        "status": "measured_OAT_batch2",
+        "config_key": "membrane_oxygenator_do_mg_l",
+        "low": 30.0,
+        "high": 45.0,
+        "yield_low_cells_ml": 26593984.572119463,
+        "yield_high_cells_ml": 26659458.736255616,
+        "yield_relative_change_low_pct": -0.147,
+        "yield_relative_change_high_pct": 0.099,
+        "yield_span_pct_of_baseline": 0.246,
+        "cost_per_1e9_span_usd": 0.0167,
+        "ph_min_low": 7.176543780737474,
+        "ph_max_high": 7.229586643345394,
+        "min_do_pct_low": 95.0,
+        "min_do_pct_high": 95.0,
+        "max_lactate_high": 1.7044824303655741,
+        "max_ammonia_high": 0.0532650990236117,
+        "max_co2_high": 0.7813974173822645,
+        "hypoxia_low": false,
+        "hypoxia_high": false,
+        "source": "OAT batch2 GPU (extend_assumption_sensitivity.py, 240 h, max_substep 0.25 h)"
+      },
+      "sensitivity_note": "computed by run_300l_scenarios.py (OAT +/- and 64-sample Monte Carlo)"
+    },
+    {
+      "id": "co2_kla_ratio",
+      "parameter": "kLa(CO2)/kLa(O2) ratio",
+      "value": 0.9,
+      "unit": "-",
+      "rationale": "assumption:CO2-01",
+      "confidence": "low",
+      "plausible_range": [
+        0.7,
+        1.2
+      ],
+      "sensitivity": {
+        "status": "measured_OAT_batch2",
+        "config_key": "co2_kla_ratio",
+        "low": 0.7,
+        "high": 1.2,
+        "yield_low_cells_ml": 26502423.541284997,
+        "yield_high_cells_ml": 26714970.06094503,
+        "yield_relative_change_low_pct": -0.49,
+        "yield_relative_change_high_pct": 0.308,
+        "yield_span_pct_of_baseline": 0.798,
+        "cost_per_1e9_span_usd": 0.0544,
+        "ph_min_low": 7.177854322627482,
+        "ph_max_high": 7.229594784859904,
+        "min_do_pct_low": 95.0,
+        "min_do_pct_high": 95.0,
+        "max_lactate_high": 1.7123585055372312,
+        "max_ammonia_high": 0.05351122637272601,
+        "max_co2_high": 0.9907135236590985,
+        "hypoxia_low": false,
+        "hypoxia_high": false,
+        "source": "OAT batch2 GPU (extend_assumption_sensitivity.py, 240 h, max_substep 0.25 h)"
+      },
+      "sensitivity_note": "computed by run_300l_scenarios.py (OAT +/- and 64-sample Monte Carlo)"
+    },
+    {
+      "id": "co2_star",
+      "parameter": "Dissolved CO2 at gas equilibrium",
+      "value": 0.02,
+      "unit": "mmol/L",
+      "rationale": "assumption:CO2-02",
+      "confidence": "low",
+      "plausible_range": [
+        0.01,
+        0.05
+      ],
+      "sensitivity": {
+        "status": "measured_OAT_batch2",
+        "config_key": "co2_star_mmol_l",
+        "low": 0.01,
+        "high": 0.05,
+        "yield_low_cells_ml": 26637079.23638151,
+        "yield_high_cells_ml": 26597359.799388286,
+        "yield_relative_change_low_pct": 0.015,
+        "yield_relative_change_high_pct": -0.134,
+        "yield_span_pct_of_baseline": 0.149,
+        "cost_per_1e9_span_usd": 0.0102,
+        "ph_min_low": 7.176760647936537,
+        "ph_max_high": 7.229598380666484,
+        "min_do_pct_low": 95.0,
+        "min_do_pct_high": 95.0,
+        "max_lactate_high": 1.7027337313063384,
+        "max_ammonia_high": 0.05321045217801059,
+        "max_co2_high": 0.8093902595689867,
+        "hypoxia_low": false,
+        "hypoxia_high": false,
+        "source": "OAT batch2 GPU (extend_assumption_sensitivity.py, 240 h, max_substep 0.25 h)"
+      },
+      "sensitivity_note": "computed by run_300l_scenarios.py (OAT +/- and 64-sample Monte Carlo)"
+    },
+    {
+      "id": "co2_inhib",
+      "parameter": "pCO2 growth inhibition midpoint",
+      "value": 5.0,
+      "unit": "mmol/L",
+      "rationale": "assumption:CO2-03",
+      "confidence": "low",
+      "plausible_range": [
+        2.5,
+        10.0
+      ],
+      "sensitivity": {
+        "status": "measured_OAT_batch2",
+        "config_key": "co2_inhib_mmol_l",
+        "low": 2.5,
+        "high": 10.0,
+        "yield_low_cells_ml": 26037203.920525633,
+        "yield_high_cells_ml": 26785425.15057485,
+        "yield_relative_change_low_pct": -2.237,
+        "yield_relative_change_high_pct": 0.572,
+        "yield_span_pct_of_baseline": 2.809,
+        "cost_per_1e9_span_usd": 0.1945,
+        "ph_min_low": 7.17651804985003,
+        "ph_max_high": 7.229593988001181,
+        "min_do_pct_low": 95.0,
+        "min_do_pct_high": 95.0,
+        "max_lactate_high": 1.7205082186769824,
+        "max_ammonia_high": 0.05376590490834323,
+        "max_co2_high": 0.7849895874224513,
+        "hypoxia_low": false,
+        "hypoxia_high": false,
+        "source": "OAT batch2 GPU (extend_assumption_sensitivity.py, 240 h, max_substep 0.25 h)"
+      },
+      "sensitivity_note": "computed by run_300l_scenarios.py (OAT +/- and 64-sample Monte Carlo)"
+    },
+    {
+      "id": "vessel_volume",
+      "parameter": "Vessel volume (300 L working)",
+      "value": 350.0,
+      "unit": "L",
+      "rationale": "assumption:GEOM-01 (fill 80-90% typical)",
+      "confidence": "medium",
+      "plausible_range": [
+        340.0,
+        400.0
+      ],
+      "sensitivity": {
+        "status": "measured_OAT_batch2",
+        "config_key": "vessel_volume_l",
+        "low": 340.0,
+        "high": 400.0,
+        "yield_low_cells_ml": 26627749.74132863,
+        "yield_high_cells_ml": 26627749.74132863,
+        "yield_relative_change_low_pct": -0.02,
+        "yield_relative_change_high_pct": -0.02,
+        "yield_span_pct_of_baseline": 0.0,
+        "cost_per_1e9_span_usd": 0.0,
+        "ph_min_low": 7.17721406917087,
+        "ph_max_high": 7.229595121100759,
+        "min_do_pct_low": 95.0,
+        "min_do_pct_high": 95.0,
+        "max_lactate_high": 1.7019942048860905,
+        "max_ammonia_high": 0.05318734197737785,
+        "max_co2_high": 0.7804921570487706,
+        "hypoxia_low": false,
+        "hypoxia_high": false,
+        "source": "OAT batch2 GPU (extend_assumption_sensitivity.py, 240 h, max_substep 0.25 h)"
+      },
+      "sensitivity_note": "computed by run_300l_scenarios.py (OAT +/- and 64-sample Monte Carlo)"
+    },
+    {
+      "id": "aspect_ratio",
+      "parameter": "Tank height/diameter ratio",
+      "value": 2.0,
+      "unit": "-",
+      "rationale": "assumption:GEOM-02 typical STR",
+      "confidence": "medium",
+      "plausible_range": [
+        1.5,
+        2.5
+      ],
+      "sensitivity": {
+        "status": "measured_OAT_batch2",
+        "config_key": "aspect_ratio",
+        "low": 1.5,
+        "high": 2.5,
+        "yield_low_cells_ml": 26454054.703711957,
+        "yield_high_cells_ml": 26776868.025721096,
+        "yield_relative_change_low_pct": -0.672,
+        "yield_relative_change_high_pct": 0.54,
+        "yield_span_pct_of_baseline": 1.212,
+        "cost_per_1e9_span_usd": 0.0826,
+        "ph_min_low": 7.177829757167747,
+        "ph_max_high": 7.229649028070068,
+        "min_do_pct_low": 95.0,
+        "min_do_pct_high": 95.0,
+        "max_lactate_high": 1.7223991503984644,
+        "max_ammonia_high": 0.053824996524639505,
+        "max_co2_high": 0.8535760967386403,
+        "hypoxia_low": false,
+        "hypoxia_high": false,
+        "source": "OAT batch2 GPU (extend_assumption_sensitivity.py, 240 h, max_substep 0.25 h)"
+      },
+      "sensitivity_note": "computed by run_300l_scenarios.py (OAT +/- and 64-sample Monte Carlo)"
+    },
+    {
+      "id": "impeller_d_ratio",
+      "parameter": "Impeller/tank diameter ratio",
+      "value": 0.3333333333333333,
+      "unit": "-",
+      "rationale": "assumption:GEOM-03",
+      "confidence": "low",
+      "plausible_range": [
+        0.25,
+        0.4
+      ],
+      "sensitivity": {
+        "status": "measured_OAT_batch2",
+        "config_key": "impeller_d_ratio",
+        "low": 0.25,
+        "high": 0.4,
+        "yield_low_cells_ml": 26627749.74132863,
+        "yield_high_cells_ml": 26627749.74132863,
+        "yield_relative_change_low_pct": -0.02,
+        "yield_relative_change_high_pct": -0.02,
+        "yield_span_pct_of_baseline": 0.0,
+        "cost_per_1e9_span_usd": 0.0,
+        "ph_min_low": 7.17721406917087,
+        "ph_max_high": 7.229595121100759,
+        "min_do_pct_low": 95.0,
+        "min_do_pct_high": 95.0,
+        "max_lactate_high": 1.7019942048860905,
+        "max_ammonia_high": 0.05318734197737785,
+        "max_co2_high": 0.7804921570487706,
+        "hypoxia_low": false,
+        "hypoxia_high": false,
+        "source": "OAT batch2 GPU (extend_assumption_sensitivity.py, 240 h, max_substep 0.25 h)"
+      },
+      "sensitivity_note": "computed by run_300l_scenarios.py (OAT +/- and 64-sample Monte Carlo)"
+    },
+    {
+      "id": "impeller_power_number",
+      "parameter": "Impeller power number Np",
+      "value": 0.5,
+      "unit": "-",
+      "rationale": "assumption:GEOM-04 (axial impellers typically 0.3-0.6)",
+      "confidence": "low",
+      "plausible_range": [
+        0.3,
+        1.0
+      ],
+      "sensitivity": {
+        "status": "measured_OAT_batch2",
+        "config_key": "impeller_power_number",
+        "low": 0.3,
+        "high": 1.0,
+        "yield_low_cells_ml": 26627749.74132863,
+        "yield_high_cells_ml": 26627749.74132863,
+        "yield_relative_change_low_pct": -0.02,
+        "yield_relative_change_high_pct": -0.02,
+        "yield_span_pct_of_baseline": 0.0,
+        "cost_per_1e9_span_usd": 0.0,
+        "ph_min_low": 7.17721406917087,
+        "ph_max_high": 7.229595121100759,
+        "min_do_pct_low": 95.0,
+        "min_do_pct_high": 95.0,
+        "max_lactate_high": 1.7019942048860905,
+        "max_ammonia_high": 0.05318734197737785,
+        "max_co2_high": 0.7804921570487706,
+        "hypoxia_low": false,
+        "hypoxia_high": false,
+        "source": "OAT batch2 GPU (extend_assumption_sensitivity.py, 240 h, max_substep 0.25 h)"
+      },
+      "sensitivity_note": "computed by run_300l_scenarios.py (OAT +/- and 64-sample Monte Carlo)"
+    },
+    {
+      "id": "mixing_number",
+      "parameter": "Mixing number N*t_mix",
+      "value": 30.0,
+      "unit": "-",
+      "rationale": "assumption:MIX-01 standard STR range 20-60",
+      "confidence": "medium",
+      "plausible_range": [
+        20.0,
+        60.0
+      ],
+      "sensitivity": {
+        "status": "measured_OAT_batch2",
+        "config_key": "mixing_number",
+        "low": 20.0,
+        "high": 60.0,
+        "yield_low_cells_ml": 26627749.74132863,
+        "yield_high_cells_ml": 26627749.74132863,
+        "yield_relative_change_low_pct": -0.02,
+        "yield_relative_change_high_pct": -0.02,
+        "yield_span_pct_of_baseline": 0.0,
+        "cost_per_1e9_span_usd": 0.0,
+        "ph_min_low": 7.17721406917087,
+        "ph_max_high": 7.229595121100759,
+        "min_do_pct_low": 95.0,
+        "min_do_pct_high": 95.0,
+        "max_lactate_high": 1.7019942048860905,
+        "max_ammonia_high": 0.05318734197737785,
+        "max_co2_high": 0.7804921570487706,
+        "hypoxia_low": false,
+        "hypoxia_high": false,
+        "source": "OAT batch2 GPU (extend_assumption_sensitivity.py, 240 h, max_substep 0.25 h)"
+      },
+      "sensitivity_note": "computed by run_300l_scenarios.py (OAT +/- and 64-sample Monte Carlo)",
+      "impact_note": "Affects mixing time estimate only; not coupled to growth in current model."
+    },
+    {
+      "id": "kinematic_viscosity",
+      "parameter": "Kinematic viscosity of medium",
+      "value": 1e-06,
+      "unit": "m2/s",
+      "rationale": "assumption:FLUID-01 (water at 37 C ~0.7e-6)",
+      "confidence": "medium",
+      "plausible_range": [
+        7e-07,
+        1.3e-06
+      ],
+      "sensitivity": {
+        "status": "measured_OAT_batch2",
+        "config_key": "kinematic_viscosity_m2_s",
+        "low": 7e-07,
+        "high": 1.3e-06,
+        "yield_low_cells_ml": 26627749.74132863,
+        "yield_high_cells_ml": 26627749.74132863,
+        "yield_relative_change_low_pct": -0.02,
+        "yield_relative_change_high_pct": -0.02,
+        "yield_span_pct_of_baseline": 0.0,
+        "cost_per_1e9_span_usd": 0.0,
+        "ph_min_low": 7.17721406917087,
+        "ph_max_high": 7.229595121100759,
+        "min_do_pct_low": 95.0,
+        "min_do_pct_high": 95.0,
+        "max_lactate_high": 1.7019942048860905,
+        "max_ammonia_high": 0.05318734197737785,
+        "max_co2_high": 0.7804921570487706,
+        "hypoxia_low": false,
+        "hypoxia_high": false,
+        "source": "OAT batch2 GPU (extend_assumption_sensitivity.py, 240 h, max_substep 0.25 h)"
+      },
+      "sensitivity_note": "computed by run_300l_scenarios.py (OAT +/- and 64-sample Monte Carlo)"
+    },
+    {
+      "id": "density_kg_m3",
+      "parameter": "Medium density",
+      "value": 1000.0,
+      "unit": "kg/m3",
+      "rationale": "assumption:FLUID-02",
+      "confidence": "medium",
+      "plausible_range": [
+        990.0,
+        1030.0
+      ],
+      "sensitivity": {
+        "status": "measured_OAT_batch2",
+        "config_key": "medium_density_kg_m3",
+        "low": 990.0,
+        "high": 1030.0,
+        "yield_low_cells_ml": 26627749.74132863,
+        "yield_high_cells_ml": 26627749.74132863,
+        "yield_relative_change_low_pct": -0.02,
+        "yield_relative_change_high_pct": -0.02,
+        "yield_span_pct_of_baseline": 0.0,
+        "cost_per_1e9_span_usd": 0.0,
+        "ph_min_low": 7.17721406917087,
+        "ph_max_high": 7.229595121100759,
+        "min_do_pct_low": 95.0,
+        "min_do_pct_high": 95.0,
+        "max_lactate_high": 1.7019942048860905,
+        "max_ammonia_high": 0.05318734197737785,
+        "max_co2_high": 0.7804921570487706,
+        "hypoxia_low": false,
+        "hypoxia_high": false,
+        "source": "OAT batch2 GPU (extend_assumption_sensitivity.py, 240 h, max_substep 0.25 h)"
+      },
+      "sensitivity_note": "computed by run_300l_scenarios.py (OAT +/- and 64-sample Monte Carlo)"
+    },
+    {
+      "id": "carrier_shield",
+      "parameter": "Macroporous shear shielding factor",
+      "value": 0.85,
+      "unit": "-",
+      "rationale": "drylab_bioreactor_digital_twin.py SCAFFOLD_LIBRARY",
+      "confidence": "medium",
+      "plausible_range": [
+        0.7,
+        0.95
+      ],
+      "sensitivity": {
+        "status": "not_varied_in_300L_core",
+        "scope": "carrier/scaffold diagnostic metadata",
+        "note": "Shear shielding factor is embedded in scaffold library; carrier local shear 0.021 Pa vs critical 1.5 Pa (70x margin). Not varied directly in 300L ODE.",
+        "yield_span_pct_of_baseline": null
+      },
+      "sensitivity_note": "computed by run_300l_scenarios.py (OAT +/- and 64-sample Monte Carlo)"
+    },
+    {
+      "id": "critical_shear",
+      "parameter": "Carrier critical shear stress",
+      "value": 1.5,
+      "unit": "Pa",
+      "rationale": "drylab_bioreactor_digital_twin.py SCAFFOLD_LIBRARY",
+      "confidence": "medium",
+      "plausible_range": [
+        0.8,
+        2.5
+      ],
+      "sensitivity": {
+        "status": "not_varied_in_300L_core",
+        "scope": "carrier/scaffold diagnostic metadata",
+        "note": "Used in carrier shear risk diagnostic: local shear 0.021 Pa vs critical 1.5 Pa (safe). Not varied in ODE.",
+        "yield_span_pct_of_baseline": null
+      },
+      "sensitivity_note": "computed by run_300l_scenarios.py (OAT +/- and 64-sample Monte Carlo)"
+    },
+    {
+      "id": "carrier_ssa",
+      "parameter": "Carrier specific surface area",
+      "value": 12000.0,
+      "unit": "cm2/g",
+      "rationale": "drylab_bioreactor_digital_twin.py SCAFFOLD_LIBRARY",
+      "confidence": "medium",
+      "plausible_range": [
+        8000.0,
+        16000.0
+      ],
+      "sensitivity": {
+        "status": "not_varied_in_300L_core",
+        "scope": "carrier/scaffold diagnostic metadata",
+        "note": "Used by base/scaffold attachment model, not directly by the 300L capacity; attachment capacity uses carrier library values.",
+        "yield_span_pct_of_baseline": null
+      },
+      "sensitivity_note": "computed by run_300l_scenarios.py (OAT +/- and 64-sample Monte Carlo)"
+    },
+    {
+      "id": "cell_capacity",
+      "parameter": "Cell capacity per carrier area",
+      "value": 250000.0,
+      "unit": "cells/cm2",
+      "rationale": "drylab_bioreactor_digital_twin.py SCAFFOLD_LIBRARY",
+      "confidence": "medium",
+      "plausible_range": [
+        150000.0,
+        300000.0
+      ],
+      "sensitivity": {
+        "status": "not_varied_in_300L_core",
+        "scope": "carrier/scaffold diagnostic metadata",
+        "note": "Carried from base scaffold library; not an independent 300L ODE parameter; capacity is set by scaffold_loading and carrier library.",
+        "yield_span_pct_of_baseline": null
+      },
+      "sensitivity_note": "computed by run_300l_scenarios.py (OAT +/- and 64-sample Monte Carlo)"
+    },
+    {
+      "id": "cp_water",
+      "parameter": "Medium specific heat",
+      "value": 4180.0,
+      "unit": "J/kg/K",
+      "rationale": "assumption:HEAT-01",
+      "confidence": "medium",
+      "plausible_range": [
+        3800.0,
+        4200.0
+      ],
+      "sensitivity": {
+        "status": "measured_OAT_batch2",
+        "config_key": "medium_cp_j_kg_k",
+        "low": 3800.0,
+        "high": 4200.0,
+        "yield_low_cells_ml": 26627749.74132863,
+        "yield_high_cells_ml": 26627749.74132863,
+        "yield_relative_change_low_pct": -0.02,
+        "yield_relative_change_high_pct": -0.02,
+        "yield_span_pct_of_baseline": 0.0,
+        "cost_per_1e9_span_usd": 0.0,
+        "ph_min_low": 7.17721406917087,
+        "ph_max_high": 7.229595121100759,
+        "min_do_pct_low": 95.0,
+        "min_do_pct_high": 95.0,
+        "max_lactate_high": 1.7019942048860905,
+        "max_ammonia_high": 0.05318734197737785,
+        "max_co2_high": 0.7804921570487706,
+        "hypoxia_low": false,
+        "hypoxia_high": false,
+        "source": "OAT batch2 GPU (extend_assumption_sensitivity.py, 240 h, max_substep 0.25 h)"
+      },
+      "sensitivity_note": "computed by run_300l_scenarios.py (OAT +/- and 64-sample Monte Carlo)"
+    },
+    {
+      "id": "jacket_U",
+      "parameter": "Jacket overall heat transfer coefficient",
+      "value": 500.0,
+      "unit": "W/m2/K",
+      "rationale": "assumption:HEAT-02 typical mammalian bioreactor jacket",
+      "confidence": "low",
+      "plausible_range": [
+        300.0,
+        800.0
+      ],
+      "sensitivity": {
+        "param_id": "jacket_U",
+        "config_key": "jacket_u_w_m2_k",
+        "low": 400.0,
+        "high": 600.0,
+        "yield_low_cells_ml": 26627749.74132863,
+        "yield_high_cells_ml": 26627749.74132863,
+        "yield_relative_change_low_pct": 0.0,
+        "yield_relative_change_high_pct": 0.0,
+        "yield_span_pct_of_baseline": 0.0,
+        "cost_per_1e9_span_usd": 0.0,
+        "ph_min_low": 7.17721406917087,
+        "ph_max_high": 7.229595121100759,
+        "min_do_pct_low": 95.0,
+        "min_do_pct_high": 95.0,
+        "hypoxia_low": false,
+        "hypoxia_high": false,
+        "tested_range_in_assumption_units": [
+          400.0,
+          600.0
+        ],
+        "source": "OAT from sensitivity_300l.json (GPU 300L kernel, baseline +/- plausible range)",
+        "status": "measured_OAT"
+      },
+      "sensitivity_note": "computed by run_300l_scenarios.py (OAT +/- and 64-sample Monte Carlo)",
+      "impact_note": "Heat transfer coefficient is a typical-range assumption; affects temperature control margin."
+    },
+    {
+      "id": "coolant_temp",
+      "parameter": "Coolant temperature",
+      "value": 25.0,
+      "unit": "C",
+      "rationale": "assumption:HEAT-03",
+      "confidence": "medium",
+      "plausible_range": [
+        15.0,
+        30.0
+      ],
+      "sensitivity": {
+        "status": "measured_OAT_batch2",
+        "config_key": "coolant_temp_c",
+        "low": 15.0,
+        "high": 30.0,
+        "yield_low_cells_ml": 26627749.74132863,
+        "yield_high_cells_ml": 26627749.74132863,
+        "yield_relative_change_low_pct": -0.02,
+        "yield_relative_change_high_pct": -0.02,
+        "yield_span_pct_of_baseline": 0.0,
+        "cost_per_1e9_span_usd": 0.0,
+        "ph_min_low": 7.17721406917087,
+        "ph_max_high": 7.229595121100759,
+        "min_do_pct_low": 95.0,
+        "min_do_pct_high": 95.0,
+        "max_lactate_high": 1.7019942048860905,
+        "max_ammonia_high": 0.05318734197737785,
+        "max_co2_high": 0.7804921570487706,
+        "hypoxia_low": false,
+        "hypoxia_high": false,
+        "source": "OAT batch2 GPU (extend_assumption_sensitivity.py, 240 h, max_substep 0.25 h)"
+      },
+      "sensitivity_note": "computed by run_300l_scenarios.py (OAT +/- and 64-sample Monte Carlo)"
+    },
+    {
+      "id": "heat_per_mol_o2",
+      "parameter": "Metabolic heat per mol O2 consumed",
+      "value": 460000.0,
+      "unit": "J/mol",
+      "rationale": "literature thermodynamic value ~460 kJ/mol O2 (assumption:HEAT-04)",
+      "confidence": "medium",
+      "plausible_range": [
+        420000.0,
+        480000.0
+      ],
+      "sensitivity": {
+        "status": "measured_OAT_batch2",
+        "config_key": "heat_per_mol_o2_j",
+        "low": 420000.0,
+        "high": 480000.0,
+        "yield_low_cells_ml": 26627749.74132863,
+        "yield_high_cells_ml": 26627749.74132863,
+        "yield_relative_change_low_pct": -0.02,
+        "yield_relative_change_high_pct": -0.02,
+        "yield_span_pct_of_baseline": 0.0,
+        "cost_per_1e9_span_usd": 0.0,
+        "ph_min_low": 7.17721406917087,
+        "ph_max_high": 7.229595121100759,
+        "min_do_pct_low": 95.0,
+        "min_do_pct_high": 95.0,
+        "max_lactate_high": 1.7019942048860905,
+        "max_ammonia_high": 0.05318734197737785,
+        "max_co2_high": 0.7804921570487706,
+        "hypoxia_low": false,
+        "hypoxia_high": false,
+        "source": "OAT batch2 GPU (extend_assumption_sensitivity.py, 240 h, max_substep 0.25 h)"
+      },
+      "sensitivity_note": "computed by run_300l_scenarios.py (OAT +/- and 64-sample Monte Carlo)"
+    },
+    {
+      "id": "media_cost_beefy_eco",
+      "parameter": "Beefy-Eco candidate medium cost",
+      "value": 2.8,
+      "unit": "USD/L",
+      "rationale": "repo evidence EXP-CULTIVATED-MEAT-MEDIA-OPTIMIZATION-01",
+      "confidence": "low",
+      "plausible_range": [
+        2.0,
+        8.0
+      ],
+      "sensitivity": {
+        "param_id": "media_cost_beefy_r",
+        "config_key": "media_cost_usd_l",
+        "low": 10.0,
+        "high": 15.0,
+        "yield_low_cells_ml": 26627749.74132863,
+        "yield_high_cells_ml": 26627749.74132863,
+        "yield_relative_change_low_pct": 0.0,
+        "yield_relative_change_high_pct": 0.0,
+        "yield_span_pct_of_baseline": 0.0,
+        "cost_per_1e9_span_usd": 2.7227,
+        "ph_min_low": 7.17721406917087,
+        "ph_max_high": 7.229595121100759,
+        "min_do_pct_low": 95.0,
+        "min_do_pct_high": 95.0,
+        "hypoxia_low": false,
+        "hypoxia_high": false,
+        "tested_range_in_assumption_units": [
+          10.0,
+          15.0
+        ],
+        "source": "OAT from sensitivity_300l.json (GPU 300L kernel, baseline +/- plausible range)",
+        "status": "measured_OAT"
+      },
+      "sensitivity_note": "computed by run_300l_scenarios.py (OAT +/- and 64-sample Monte Carlo)"
+    },
+    {
+      "id": "initial_aa",
+      "parameter": "Initial lumped amino acids",
+      "value": 1.0,
+      "unit": "g/L",
+      "rationale": "assumption:MEDIA-02",
+      "confidence": "low",
+      "plausible_range": [
+        0.5,
+        2.0
+      ],
+      "sensitivity": {
+        "status": "not_varied_in_OAT",
+        "scope": "initial state value; per-header ODE sensitivity expected small because feed AA=4 g/L exceeds consumption",
+        "note": "AA is a lumped nutrient with consumption 0.10 g/g glucose; yield is insensitive to AA because growth is not AA-limited in baseline (min AA > 3.7 g/L).",
+        "yield_span_pct_of_baseline": 0.0
+      },
+      "sensitivity_note": "computed by run_300l_scenarios.py (OAT +/- and 64-sample Monte Carlo)"
+    },
+    {
+      "id": "feed_aa",
+      "parameter": "Feed lumped amino acids",
+      "value": 4.0,
+      "unit": "g/L",
+      "rationale": "assumption:MEDIA-03",
+      "confidence": "low",
+      "plausible_range": [
+        1.0,
+        8.0
+      ],
+      "sensitivity": {
+        "status": "measured_OAT_batch2",
+        "config_key": "feed_aa_g_l",
+        "low": 1.0,
+        "high": 8.0,
+        "yield_low_cells_ml": 26627749.74132863,
+        "yield_high_cells_ml": 26627749.74132863,
+        "yield_relative_change_low_pct": -0.02,
+        "yield_relative_change_high_pct": -0.02,
+        "yield_span_pct_of_baseline": 0.0,
+        "cost_per_1e9_span_usd": 0.0,
+        "ph_min_low": 7.17721406917087,
+        "ph_max_high": 7.229595121100759,
+        "min_do_pct_low": 95.0,
+        "min_do_pct_high": 95.0,
+        "max_lactate_high": 1.7019942048860905,
+        "max_ammonia_high": 0.05318734197737785,
+        "max_co2_high": 0.7804921570487706,
+        "hypoxia_low": false,
+        "hypoxia_high": false,
+        "source": "OAT batch2 GPU (extend_assumption_sensitivity.py, 240 h, max_substep 0.25 h)"
+      },
+      "sensitivity_note": "computed by run_300l_scenarios.py (OAT +/- and 64-sample Monte Carlo)"
+    },
+    {
+      "id": "fed_batch_feed_vvd",
+      "parameter": "Fed-batch feed rate",
+      "value": 0.03,
+      "unit": "V/day",
+      "rationale": "assumption:MEDIA-04; base twin 0.015 V/day",
+      "confidence": "low",
+      "plausible_range": [
+        0.015,
+        0.1
+      ],
+      "sensitivity": {
+        "status": "scenario_specific",
+        "scope": "active only in alt_fed_batch; baseline is perfusion",
+        "note": "Compare scenario alt_fed_batch vs baseline: yield 8.83M vs 26.63M (0.33x), cost/1e9 cells $1.42 vs $6.81 (0.21x); the fed-batch feed strategy trade-off is captured in scenarios_300l.json.",
+        "yield_span_pct_of_baseline": null
+      },
+      "sensitivity_note": "computed by run_300l_scenarios.py (OAT +/- and 64-sample Monte Carlo)"
+    },
+    {
+      "id": "fed_batch_feed_glucose",
+      "parameter": "Fed-batch feed glucose concentration",
+      "value": 400.0,
+      "unit": "g/L",
+      "rationale": "assumption:MEDIA-05",
+      "confidence": "low",
+      "plausible_range": [
+        200.0,
+        500.0
+      ],
+      "sensitivity": {
+        "status": "scenario_specific",
+        "scope": "active only in alt_fed_batch; baseline is perfusion",
+        "note": "Compare scenario alt_fed_batch vs baseline: yield 8.83M vs 26.63M (0.33x), cost/1e9 cells $1.42 vs $6.81 (0.21x); the fed-batch feed strategy trade-off is captured in scenarios_300l.json.",
+        "yield_span_pct_of_baseline": null
+      },
+      "sensitivity_note": "computed by run_300l_scenarios.py (OAT +/- and 64-sample Monte Carlo)"
+    }
+  ],
+  "updated_utc": "2026-12-17T13:19:42Z",
+  "sensitivity_ranking": [
+    {
+      "parameter": "Beefy-Eco candidate doubling time",
+      "yield_span_pct_of_baseline": 108.033
+    },
+    {
+      "parameter": "Natural cell death rate",
+      "yield_span_pct_of_baseline": 54.13
+    },
+    {
+      "parameter": "Glucose half-saturation constant",
+      "yield_span_pct_of_baseline": 41.97
+    },
+    {
+      "parameter": "Ammonia inhibition constant",
+      "yield_span_pct_of_baseline": 27.524
+    },
+    {
+      "parameter": "Oxygen half-saturation constant",
+      "yield_span_pct_of_baseline": 20.128
+    },
+    {
+      "parameter": "Lactate inhibition constant",
+      "yield_span_pct_of_baseline": 18.912
+    },
+    {
+      "parameter": "Cell yield on glucose",
+      "yield_span_pct_of_baseline": 15.983
+    },
+    {
+      "parameter": "Lactate yield on glucose",
+      "yield_span_pct_of_baseline": 7.453
+    },
+    {
+      "parameter": "Ammonia yield on glucose",
+      "yield_span_pct_of_baseline": 5.373
+    },
+    {
+      "parameter": "pCO2 growth inhibition midpoint",
+      "yield_span_pct_of_baseline": 2.809
+    },
+    {
+      "parameter": "Legacy base-twin qO2",
+      "yield_span_pct_of_baseline": 2.543
+    },
+    {
+      "parameter": "Tank height/diameter ratio",
+      "yield_span_pct_of_baseline": 1.212
+    },
+    {
+      "parameter": "kLa(CO2)/kLa(O2) ratio",
+      "yield_span_pct_of_baseline": 0.798
+    },
+    {
+      "parameter": "Membrane oxygenator outlet DO",
+      "yield_span_pct_of_baseline": 0.246
+    },
+    {
+      "parameter": "pH growth-factor width",
+      "yield_span_pct_of_baseline": 0.203
+    },
+    {
+      "parameter": "Dissolved CO2 at gas equilibrium",
+      "yield_span_pct_of_baseline": 0.149
+    },
+    {
+      "parameter": "Base pump pH correction rate (full pump)",
+      "yield_span_pct_of_baseline": 0.104
+    },
+    {
+      "parameter": "External membrane oxygenator recirculation",
+      "yield_span_pct_of_baseline": 0.094
+    },
+    {
+      "parameter": "pH drop per lactate produced",
+      "yield_span_pct_of_baseline": 0.002
+    },
+    {
+      "parameter": "Lumped amino-acid consumption per glucose",
+      "yield_span_pct_of_baseline": 0.0
+    },
+    {
+      "parameter": "Vessel volume (300 L working)",
+      "yield_span_pct_of_baseline": 0.0
+    },
+    {
+      "parameter": "Impeller/tank diameter ratio",
+      "yield_span_pct_of_baseline": 0.0
+    },
+    {
+      "parameter": "Impeller power number Np",
+      "yield_span_pct_of_baseline": 0.0
+    },
+    {
+      "parameter": "Mixing number N*t_mix",
+      "yield_span_pct_of_baseline": 0.0
+    },
+    {
+      "parameter": "Kinematic viscosity of medium",
+      "yield_span_pct_of_baseline": 0.0
+    },
+    {
+      "parameter": "Medium density",
+      "yield_span_pct_of_baseline": 0.0
+    },
+    {
+      "parameter": "Medium specific heat",
+      "yield_span_pct_of_baseline": 0.0
+    },
+    {
+      "parameter": "Jacket overall heat transfer coefficient",
+      "yield_span_pct_of_baseline": 0.0
+    },
+    {
+      "parameter": "Coolant temperature",
+      "yield_span_pct_of_baseline": 0.0
+    },
+    {
+      "parameter": "Metabolic heat per mol O2 consumed",
+      "yield_span_pct_of_baseline": 0.0
+    },
+    {
+      "parameter": "Beefy-Eco candidate medium cost",
+      "yield_span_pct_of_baseline": 0.0
+    },
+    {
+      "parameter": "Initial lumped amino acids",
+      "yield_span_pct_of_baseline": 0.0
+    },
+    {
+      "parameter": "Feed lumped amino acids",
+      "yield_span_pct_of_baseline": 0.0
+    }
+  ],
+  "sensitivity_completion": {
+    "total_assumptions": 39,
+    "with_sensitivity": 39,
+    "missing": [],
+    "batch2_chunks": 6,
+    "thermal": {
+      "thresholds_c": {
+        "pause": 80.0,
+        "resume": 75.0,
+        "abort": 95.0,
+        "abort_consecutive_samples": 2,
+        "poll_s": 0.25
+      },
+      "samples": 14,
+      "peak_tctl_c": 68.125,
+      "peak_gpu_edge_c": 53.0,
+      "peak_gpu_busy_pct": 48.0,
+      "baseline_vram_used_mb": 5935.02,
+      "peak_vram_used_mb": 5961.71,
+      "peak_vram_delta_mb": 26.69,
+      "peak_rss_mb": 0.0,
+      "pause_count": 0,
+      "resume_count": 0,
+      "paused_sec_total": 0,
+      "abort_triggered": false,
+      "abort_reason": null,
+      "event_count": 0,
+      "action": "pause=0, resume=0, abort=False"
+    },
+    "compute_backend": "torch_rocm_hip_300l_kernel",
+    "note": "Qualitative entries are explicit inactive/unused assumptions; all active 300L ODE assumptions have numeric OAT spans computed on GPU."
+  }
+}

@@ -1,0 +1,70 @@
+# Secrets / local configuration
+.env
+.env.*
+*.pem
+*.key
+*creds*
+*secret*
+*credentials*
+
+# Large data / databases / indexes
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.db
+*.db-*
+*.duckdb
+*.parquet
+*.arrow
+*.npz
+*.npy
+*.h5
+*.hdf5
+*.h5ad
+*.zarr/
+
+# Model weights and binaries
+*.pkl
+*.joblib
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.bin
+*.so
+*.pyd
+bin/
+models/
+
+# Raw literature and corpus data
+*.pdf
+*.docx
+*.pptx
+*.hwp
+*.hwpx
+*.xlsx
+raw/
+corpus/
+vectors/
+communities/
+graph/
+
+# Caches, resume state, logs, build artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+**/results/state/
+**/logs/
+*.log
+*.jsonl
+*.tmp
+.DS_Store
+
+# Tool build outputs / test artifacts
+**/target/
+*.rlib
+virtual_cell/candidate_gate/results/tests/

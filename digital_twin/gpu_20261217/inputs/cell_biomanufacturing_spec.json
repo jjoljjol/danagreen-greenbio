@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "pipeline": "UniversalCellBiomanufacturing",
+  "version": "1.1.0",
+  "platform_title": "AI-DryLab Universal Cell Mass-Production Bioprocess Platform",
+  "architecture": {
+    "core": "Universal Bioprocess Scaling Engine (Shear-Sheltered Fluidics, Perfusion Mass Balance)",
+    "domains": [
+      "cultivated_meat",
+      "cell_therapy_msc",
+      "cho_biologics",
+      "hiPSC_organoid"
+    ]
+  },
+  "active_domain": "cultivated_meat",
+  "domain_profiles": {
+    "cultivated_meat": {
+      "target_organism": "Mammalian Muscle & Fat Biomass",
+      "primary_cell_line": "Bovine Satellite Cells (bSC)",
+      "upstream_seed_train": {
+        "strategy": "Bead-to-Bead Expansion (Continuous)",
+        "carrier_surface_cm2_ml": 80.0,
+        "confluence_trigger_cells_cm2": [15000.0, 25000.0],
+        "expansion_ratio": 10.0,
+        "transfer_efficiency_min": 0.85,
+        "yield_advantage_min": 1.05,
+        "continuous_operation": true
+      },
+      "midstream_production_bioreactor": {
+        "reactor_type": "Low-Shear Axial STR with ATF Oxygen Loop",
+        "volume_m3": 1.0,
+        "operating_power_density_w_m3": 1.0,
+        "carrier_type": "macroporous_gelatin_beads",
+        "pore_size_um": 35.0,
+        "carrier_diameter_um": 180.0,
+        "shear_sheltering_factor": 0.85,
+        "shear_damage_risk_allowed": false,
+        "hypoxia_risk_allowed": false,
+        "oxygen_delivery": "perfusion_dissolved_oxygen_supplementation"
+      },
+      "downstream_perfusion_harvest": {
+        "perfusion_technology": "ATF/TFF Continuous Alternating Tangential Flow",
+        "target_cell_density_cells_ml_min": 8.0e7,
+        "benchmark_batch_density": 1.0e7,
+        "target_footprint_reduction_min": 0.85,
+        "media_recycling_ratio": 0.50,
+        "media_cost_reduction_min": 0.35
+      }
+    },
+    "cell_therapy_msc": {
+      "target_organism": "Human Mesenchymal Stem Cells (hMSC)",
+      "primary_cell_line": "Bone Marrow / Adipose MSC",
+      "upstream_seed_train": {
+        "strategy": "Automated Planar to Microcarrier Transition",
+        "carrier_surface_cm2_ml": 60.0,
+        "confluence_trigger_cells_cm2": [10000.0, 18000.0],
+        "expansion_ratio": 8.0,
+        "transfer_efficiency_min": 0.85,
+        "yield_advantage_min": 1.08,
+        "continuous_operation": true
+      },
+      "midstream_production_bioreactor": {
+        "reactor_type": "Single-Use Wave / Low-Shear STR",
+        "volume_m3": 0.1,
+        "operating_power_density_w_m3": 0.5,
+        "carrier_type": "edible_degradable_microcarrier",
+        "pore_size_um": 40.0,
+        "carrier_diameter_um": 150.0,
+        "shear_sheltering_factor": 0.90,
+        "shear_damage_risk_allowed": false,
+        "hypoxia_risk_allowed": false,
+        "oxygen_delivery": "headspace_perfusion_enrichment"
+      },
+      "downstream_perfusion_harvest": {
+        "perfusion_technology": "TFF Closed Single-Pass Harvesting",
+        "target_cell_density_cells_ml_min": 5.0e7,
+        "benchmark_batch_density": 5.0e6,
+        "target_footprint_reduction_min": 0.80,
+        "media_recycling_ratio": 0.40,
+        "media_cost_reduction_min": 0.30
+      }
+    },
+    "cho_biologics": {
+      "target_organism": "Recombinant Chinese Hamster Ovary (CHO)",
+      "primary_cell_line": "CHO-K1 (Monoclonal Antibody Host)",
+      "upstream_seed_train": {
+        "strategy": "Perfusion N-1 High-Density Seed Train (Continuous)",
+        "carrier_surface_cm2_ml": 100.0,
+        "confluence_trigger_cells_cm2": [20000.0, 35000.0],
+        "expansion_ratio": 10.0,
+        "transfer_efficiency_min": 0.90,
+        "yield_advantage_min": 1.05,
+        "continuous_operation": true
+      },
+      "midstream_production_bioreactor": {
+        "reactor_type": "Perfusion STR with ATF & Hollow Fiber Oxygenator",
+        "volume_m3": 2.0,
+        "operating_power_density_w_m3": 1.2,
+        "carrier_type": "macroporous_dextran_microcarrier",
+        "pore_size_um": 30.0,
+        "carrier_diameter_um": 170.0,
+        "shear_sheltering_factor": 0.88,
+        "shear_damage_risk_allowed": false,
+        "hypoxia_risk_allowed": false,
+        "cell_specific_our_mol_cell_s": 3.0e-18,
+        "perfusion_recirculation_rate_vvd": 12.0,
+        "membrane_oxygenator_do_mg_l": 45.0,
+        "oxygen_delivery": "hollow_fiber_membrane_oxygenator_loop"
+      },
+      "downstream_perfusion_harvest": {
+        "perfusion_technology": "ATF Continuous Alternating Tangential Flow",
+        "target_cell_density_cells_ml_min": 1.0e8,
+        "benchmark_batch_density": 2.0e7,
+        "target_footprint_reduction_min": 0.80,
+        "media_recycling_ratio": 0.55,
+        "media_cost_reduction_min": 0.35
+      }
+    },
+    "hiPSC_organoid": {
+      "target_organism": "Human Induced Pluripotent Stem Cells (hiPSC)",
+      "primary_cell_line": "hiPSC-derived Neural & Hepatic Organoids",
+      "upstream_seed_train": {
+        "strategy": "3D Spheroid Continuous Self-Assembly & Aggregation",
+        "carrier_surface_cm2_ml": 50.0,
+        "confluence_trigger_cells_cm2": [8000.0, 15000.0],
+        "expansion_ratio": 6.0,
+        "transfer_efficiency_min": 0.86,
+        "yield_advantage_min": 1.05,
+        "continuous_operation": true
+      },
+      "midstream_production_bioreactor": {
+        "reactor_type": "Gentle Perfusion Wave / Vertical-Wheel Bioreactor",
+        "volume_m3": 0.05,
+        "operating_power_density_w_m3": 0.2,
+        "carrier_type": "porous_matrigel_chitosan_scaffold",
+        "pore_size_um": 40.0,
+        "carrier_diameter_um": 200.0,
+        "shear_sheltering_factor": 0.92,
+        "shear_damage_risk_allowed": false,
+        "hypoxia_risk_allowed": false,
+        "cell_specific_our_mol_cell_s": 1.5e-18,
+        "perfusion_recirculation_rate_vvd": 8.0,
+        "membrane_oxygenator_do_mg_l": 35.0,
+        "oxygen_delivery": "gentle_perfusion_capillary_oxygenation"
+      },
+      "downstream_perfusion_harvest": {
+        "perfusion_technology": "Gentle Acoustic / Gravity Continuous Perfusion Settler",
+        "target_cell_density_cells_ml_min": 6.0e7,
+        "benchmark_batch_density": 5.0e6,
+        "target_footprint_reduction_min": 0.85,
+        "media_recycling_ratio": 0.45,
+        "media_cost_reduction_min": 0.30
+      }
+    }
+  },
+  "acceptance_criteria": {
+    "overall_grade": "A",
+    "pass_threshold": 1.0,
+    "tolerance": 0.03
+  }
+}

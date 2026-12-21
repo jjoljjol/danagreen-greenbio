@@ -1,0 +1,37 @@
+services:
+  dryalex:
+    build:
+      context: ../..
+      dockerfile: shared-services/sandbox/Dockerfile
+    image: drylab-dryalex:0.1.0
+    container_name: drylab-dryalex
+    command: ["uvicorn", "dryalex.server:app", "--host", "0.0.0.0", "--port", "7390"]
+    working_dir: /sandbox/workspace/dryalex
+    ports:
+      - "7390:7390"
+    environment:
+      DRYLAB_OPENALEX_BASE: "http://localhost:7390"
+      DRYALEX_DB_PATH: "/sandbox/workspace/dryalex/store/dryalex.db"
+      PYTHONDONTWRITEBYTECODE: "1"
+    # Hardened 1-shot sandbox worker: read-only root FS; only the
+    # workspace bind (db file) and tmpfs scratch paths are writable.
+    read_only: true
+    volumes:
+      - type: bind
+        source: .
+        target: /sandbox/workspace/dryalex
+        read_only: false
+      - type: tmpfs
+        target: /tmp
+        tmpfs_size: 1073741824
+      - type: tmpfs
+        target: /run
+      - type: tmpfs
+        target: /work
+        tmpfs_size: 536870912
+    network_mode: bridge
+    mem_limit: 4g
+    cpus: 2.0
+    security_opt:
+      - no-new-privileges:true
+    restart: "no"

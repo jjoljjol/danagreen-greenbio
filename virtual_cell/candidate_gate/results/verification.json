@@ -1,0 +1,817 @@
+{
+  "binary": "virtual_cell/candidate_gate/rust_gate/target/release/candidate-gate",
+  "binary_sha256": "7baca29d71e4d43eb77b736cf11f6c33b84f4b8ba5355b93c612e4ef25b0fa4f",
+  "checks": {
+    "real_run_exit0": {
+      "PASS": true,
+      "detail": {
+        "rc1": 0,
+        "rc2": 0,
+        "stderr": ""
+      }
+    },
+    "determinism_gate_result_identical": {
+      "PASS": true,
+      "detail": {
+        "sha256_a": "9b824b1cef6763386b07c9f4b794d506742620cf0e097355956844a0926ccff4",
+        "sha256_b": "9b824b1cef6763386b07c9f4b794d506742620cf0e097355956844a0926ccff4"
+      }
+    },
+    "determinism_summary_identical": {
+      "PASS": true,
+      "detail": {
+        "sha256_a": "8da2618315ea79053fba6170e4c8972b463712e5e4a7deb5c68f2631c5bb0d90",
+        "sha256_b": "8da2618315ea79053fba6170e4c8972b463712e5e4a7deb5c68f2631c5bb0d90"
+      }
+    },
+    "input_hashes_match_files": {
+      "PASS": true,
+      "detail": {
+        "candidate_count": 394,
+        "candidates_sha256": "b94c0a5d00e58fbd87d6c5c0aebe452e4faea83bbd9c4f35a858d099957dc0b6",
+        "model_count": 9,
+        "models_sha256": "65660e682df4dc0513a30f94fce69e2147f9e6c136e26feeef8dc7266d72657d",
+        "rules_sha256": "1c999e7ec11fd0b3c449a816087ea8703bb3261c59afeb5159d9f7669ee856fa"
+      }
+    },
+    "state_consistency": {
+      "PASS": true,
+      "detail": {
+        "status": "complete",
+        "output_payload_sha256": "e66c87e58144d7839cae69928e9f8378e9bba7a472fa109bd844188c236dffe8",
+        "output_file_sha256": "9b824b1cef6763386b07c9f4b794d506742620cf0e097355956844a0926ccff4",
+        "cpu_affinity": "0",
+        "peak_rss_kb": 10720,
+        "elapsed_ms": 8.326656999999999,
+        "thermal_start_c": 77.75,
+        "thermal_end_c": 77.75
+      }
+    },
+    "runtime_small": {
+      "PASS": true,
+      "detail": {
+        "peak_rss_kb": 10720,
+        "elapsed_ms": 8.326656999999999
+      }
+    },
+    "real_model_counts": {
+      "PASS": true,
+      "detail": {
+        "private_only": 8,
+        "public": 1,
+        "rejected": 0,
+        "total": 9
+      }
+    },
+    "real_candidate_counts": {
+      "PASS": true,
+      "detail": {
+        "total": 394,
+        "selected": 80,
+        "public": 30,
+        "private_only": 50,
+        "rejected": 314,
+        "by_kind": {
+          "drug": {
+            "public": 30,
+            "rejected": 64,
+            "selected": 30,
+            "total": 94
+          },
+          "gene": {
+            "private_only": 50,
+            "rejected": 250,
+            "selected": 50,
+            "total": 300
+          }
+        }
+      }
+    },
+    "license_public_models_only_allowed": {
+      "PASS": true,
+      "detail": [
+        "cellgemma-e4b"
+      ]
+    },
+    "restricted_models_private_research_only": {
+      "PASS": true,
+      "detail": {
+        "chemdfm-v1.5-8b": {
+          "public": false,
+          "research": true,
+          "reasons": [
+            "restricted_model_license:AGPL-3.0"
+          ]
+        },
+        "txgemma-2b-predict": {
+          "public": false,
+          "research": true,
+          "reasons": [
+            "restricted_model_license:Health AI Developer Foundations"
+          ]
+        },
+        "geneformer-v1-10m": {
+          "public": false,
+          "research": true,
+          "reasons": [
+            "unknown_or_unspecified_model_license:unknown"
+          ]
+        },
+        "geneformer-v2-104m": {
+          "public": false,
+          "research": true,
+          "reasons": [
+            "unknown_or_unspecified_model_license:unknown"
+          ]
+        },
+        "catfish-cellflow-surrogate-v1": {
+          "public": false,
+          "research": true,
+          "reasons": [
+            "unknown_or_unspecified_model_license:internal-derived-unknown-upstream",
+            "upstream_public_exclusion:geneformer-v1-10m:unknown_or_unspecified_model_license:unknown"
+          ]
+        },
+        "virtual-cell-transcriptome-diffusion": {
+          "public": false,
+          "research": true,
+          "reasons": [
+            "unknown_or_unspecified_model_license:internal-no-license-file"
+          ]
+        },
+        "ohara-rudy-cipa-v1-2017": {
+          "public": false,
+          "research": true,
+          "reasons": [
+            "unknown_or_unspecified_model_license:unspecified in the workspace (no license statement) -> do not redistribute; gitignored"
+          ]
+        },
+        "cardiac-electrophysiology": {
+          "public": false,
+          "research": true,
+          "reasons": [
+            "restricted_model_license:GPL-3.0 -> verification/reference only, never redistributed (gitignored)"
+          ]
+        }
+      }
+    },
+    "upstream_unknown_propagated": {
+      "PASS": true,
+      "detail": [
+        "unknown_or_unspecified_model_license:internal-derived-unknown-upstream",
+        "upstream_public_exclusion:geneformer-v1-10m:unknown_or_unspecified_model_license:unknown"
+      ]
+    },
+    "unknown_requires_legal_review": {
+      "PASS": true,
+      "detail": {
+        "geneformer-v1-10m": true,
+        "ohara-rudy-cipa-v1-2017": true,
+        "chemdfm-v1.5-8b": false
+      }
+    },
+    "public_candidates_all_drug_and_cleared": {
+      "PASS": true,
+      "detail": {
+        "n": 30,
+        "kinds": [
+          "drug"
+        ],
+        "example": {
+          "attributes": {
+            "aromatic_rings": 1,
+            "cid": 1054,
+            "hba": 4,
+            "hbd": 3,
+            "heavy_atoms": 12,
+            "logp": 0.08022000000000001,
+            "mw": 169.17999999999998,
+            "rotatable_bonds": 2,
+            "status": "MAPPED",
+            "tpsa": 73.58000000000001
+          },
+          "data_license_obligations": [
+            "attribution",
+            "share_alike"
+          ],
+          "data_licenses": [
+            "CC BY-SA 3.0 / 4.0 Attributed",
+            "Public Domain (Open Data)"
+          ],
+          "decision": "public",
+          "id": "tahoe:drug:1054:pyridoxine",
+          "kind": "drug",
+          "model_public_flags": {},
+          "name": "Pyridoxine",
+          "personal_exclusion_reasons": [],
+          "personal_research_allowed": true,
+          "public_exclusion_reasons": [],
+          "public_release_allowed": true,
+          "rank": 7,
+          "rank_value": 169.17999999999998,
+          "rejection_reasons": [],
+          "requires_legal_review": false,
+          "selected": true,
+          "source": "shared-services/libs/virtual_cell/data/tahoe_94_drug_features.json"
+        }
+      }
+    },
+    "private_candidates_all_gene_with_reasons": {
+      "PASS": true,
+      "detail": {
+        "n": 50,
+        "kinds": [
+          "gene"
+        ],
+        "example_reasons": [
+          "data_license_not_public_cleared:internal-research-only",
+          "model_public_exclusion:virtual-cell-transcriptome-diffusion:unknown_or_unspecified_model_license:internal-no-license-file"
+        ]
+      }
+    },
+    "rejected_candidates_all_have_reasons": {
+      "PASS": true,
+      "detail": {
+        "n": 314,
+        "reason_counts": {
+          "above_max:hba=11 (max 10)": 1,
+          "above_max:hba=13 (max 10)": 1,
+          "above_max:hba=14 (max 10)": 3,
+          "above_max:hba=15 (max 10)": 1,
+          "above_max:hba=16 (max 10)": 3,
+          "above_max:hbd=10 (max 5)": 1,
+          "above_max:hbd=17 (max 5)": 1,
+          "above_max:hbd=6 (max 5)": 3,
+          "above_max:hbd=8 (max 5)": 4,
+          "above_max:hbd=9 (max 5)": 2,
+          "above_max:logp=5.093080000000005 (max 5)": 1,
+          "above_max:logp=5.144700000000002 (max 5)": 1,
+          "above_max:logp=5.228400000000005 (max 5)": 1,
+          "above_max:logp=5.307700000000004 (max 5)": 1,
+          "above_max:logp=5.376700000000004 (max 5)": 1,
+          "above_max:logp=5.602600000000005 (max 5)": 1,
+          "above_max:logp=5.666100000000006 (max 5)": 1,
+          "above_max:logp=5.722400000000007 (max 5)": 1,
+          "above_max:logp=5.750840000000004 (max 5)": 1,
+          "above_max:logp=5.905200000000007 (max 5)": 1,
+          "above_max:logp=5.932480000000006 (max 5)": 1,
+          "above_max:logp=5.938620000000005 (max 5)": 1,
+          "above_max:logp=6.180600000000006 (max 5)": 1,
+          "above_max:logp=6.412600000000007 (max 5)": 1,
+          "above_max:logp=6.445800000000009 (max 5)": 1,
+          "above_max:logp=6.859400000000011 (max 5)": 1,
+          "above_max:logp=6.87390000000001 (max 5)": 1,
+          "above_max:mw=1030.3029999999999 (max 500)": 1,
+          "above_max:mw=1047.2269999999999 (max 500)": 1,
+          "above_max:mw=1269.4330000000004 (max 500)": 1,
+          "above_max:mw=516.7190000000004 (max 500)": 1,
+          "above_max:mw=525.6570000000003 (max 500)": 1,
+          "above_max:mw=530.5140000000001 (max 500)": 1,
+          "above_max:mw=536.5450000000003 (max 500)": 1,
+          "above_max:mw=545.6290000000006 (max 500)": 1,
+          "above_max:mw=551.7690000000002 (max 500)": 1,
+          "above_max:mw=557.0540000000001 (max 500)": 1,
+          "above_max:mw=592.6930000000003 (max 500)": 1,
+          "above_max:mw=604.1300000000001 (max 500)": 1,
+          "above_max:mw=606.7190000000004 (max 500)": 1,
+          "above_max:mw=608.7350000000004 (max 500)": 1,
+          "above_max:mw=623.6420000000002 (max 500)": 1,
+          "above_max:mw=625.5620000000002 (max 500)": 1,
+          "above_max:mw=653.5800000000003 (max 500)": 1,
+          "above_max:mw=670.8550000000001 (max 500)": 1,
+          "above_max:mw=720.9620000000002 (max 500)": 1,
+          "above_max:mw=748.9960000000002 (max 500)": 1,
+          "above_max:mw=766.8080000000006 (max 500)": 1,
+          "above_max:mw=767.9060000000001 (max 500)": 1,
+          "above_max:mw=807.8900000000004 (max 500)": 1,
+          "above_max:mw=857.0039999999995 (max 500)": 1,
+          "above_max:mw=888.9289999999999 (max 500)": 1,
+          "above_max:mw=909.0680000000003 (max 500)": 1,
+          "above_max:mw=914.1870000000001 (max 500)": 1,
+          "above_max:rotatable_bonds=11 (max 10)": 3,
+          "above_max:rotatable_bonds=12 (max 10)": 4,
+          "above_max:rotatable_bonds=13 (max 10)": 1,
+          "above_max:rotatable_bonds=14 (max 10)": 1,
+          "above_max:rotatable_bonds=16 (max 10)": 1,
+          "above_max:rotatable_bonds=17 (max 10)": 2,
+          "above_max:rotatable_bonds=19 (max 10)": 1,
+          "above_max:rotatable_bonds=20 (max 10)": 1,
+          "above_max:rotatable_bonds=31 (max 10)": 1,
+          "above_max:tpsa=145.78 (max 140)": 1,
+          "above_max:tpsa=145.91 (max 140)": 1,
+          "above_max:tpsa=146.13000000000002 (max 140)": 1,
+          "above_max:tpsa=152.69 (max 140)": 1,
+          "above_max:tpsa=158.82 (max 140)": 1,
+          "above_max:tpsa=163.18 (max 140)": 1,
+          "above_max:tpsa=166.74999999999997 (max 140)": 1,
+          "above_max:tpsa=176.60999999999999 (max 140)": 1,
+          "above_max:tpsa=180.07999999999998 (max 140)": 1,
+          "above_max:tpsa=181.61999999999998 (max 140)": 1,
+          "above_max:tpsa=187.12 (max 140)": 1,
+          "above_max:tpsa=195.42999999999995 (max 140)": 1,
+          "above_max:tpsa=213.28 (max 140)": 1,
+          "above_max:tpsa=216.5 (max 140)": 1,
+          "above_max:tpsa=217.31 (max 140)": 1,
+          "above_max:tpsa=224.44999999999996 (max 140)": 1,
+          "above_max:tpsa=228.69999999999996 (max 140)": 1,
+          "above_max:tpsa=241.95999999999992 (max 140)": 1,
+          "above_max:tpsa=250.90999999999997 (max 140)": 1,
+          "above_max:tpsa=252.18 (max 140)": 1,
+          "above_max:tpsa=253.11 (max 140)": 1,
+          "above_max:tpsa=267.4 (max 140)": 1,
+          "above_max:tpsa=281.2 (max 140)": 1,
+          "above_max:tpsa=337.03999999999996 (max 140)": 1,
+          "above_max:tpsa=389.03 (max 140)": 1,
+          "above_max:tpsa=495.8899999999999 (max 140)": 1,
+          "below_min:control_mean=0.0001506841799709946 (min 0.5)": 1,
+          "below_min:control_mean=0.0017015988705679774 (min 0.5)": 1,
+          "below_min:control_mean=0.006200151052325964 (min 0.5)": 1,
+          "below_min:control_mean=0.008545665070414543 (min 0.5)": 1,
+          "below_min:control_mean=0.01996857486665249 (min 0.5)": 1,
+          "below_min:control_mean=0.020677173510193825 (min 0.5)": 1,
+          "below_min:control_mean=0.02146892063319683 (min 0.5)": 1,
+          "below_min:control_mean=0.026579326018691063 (min 0.5)": 1,
+          "below_min:control_mean=0.05955479294061661 (min 0.5)": 1,
+          "below_min:control_mean=0.07285952568054199 (min 0.5)": 1,
+          "below_min:control_mean=0.09076730906963348 (min 0.5)": 1,
+          "below_min:control_mean=0.10631711035966873 (min 0.5)": 1,
+          "below_min:control_mean=0.1280640959739685 (min 0.5)": 1,
+          "below_min:control_mean=0.12811307609081268 (min 0.5)": 1,
+          "below_min:control_mean=0.13151909410953522 (min 0.5)": 1,
+          "below_min:control_mean=0.1441093236207962 (min 0.5)": 1,
+          "below_min:control_mean=0.14687630534172058 (min 0.5)": 1,
+          "below_min:control_mean=0.15686345100402832 (min 0.5)": 1,
+          "below_min:control_mean=0.1577213704586029 (min 0.5)": 1,
+          "below_min:control_mean=0.1659483164548874 (min 0.5)": 1,
+          "below_min:control_mean=0.1720821112394333 (min 0.5)": 1,
+          "below_min:control_mean=0.17605824768543243 (min 0.5)": 1,
+          "below_min:control_mean=0.17862433195114136 (min 0.5)": 1,
+          "below_min:control_mean=0.18192864954471588 (min 0.5)": 1,
+          "below_min:control_mean=0.20993106067180634 (min 0.5)": 1,
+          "below_min:control_mean=0.2199578583240509 (min 0.5)": 1,
+          "below_min:control_mean=0.2218901515007019 (min 0.5)": 1,
+          "below_min:control_mean=0.23182284832000732 (min 0.5)": 1,
+          "below_min:control_mean=0.23968414962291718 (min 0.5)": 1,
+          "below_min:control_mean=0.24204516410827637 (min 0.5)": 1,
+          "below_min:control_mean=0.2685248851776123 (min 0.5)": 1,
+          "below_min:control_mean=0.28122690320014954 (min 0.5)": 1,
+          "below_min:control_mean=0.2856728434562683 (min 0.5)": 1,
+          "below_min:control_mean=0.2871094048023224 (min 0.5)": 1,
+          "below_min:control_mean=0.29254356026649475 (min 0.5)": 1,
+          "below_min:control_mean=0.2925533652305603 (min 0.5)": 1,
+          "below_min:control_mean=0.301929235458374 (min 0.5)": 1,
+          "below_min:control_mean=0.3050215244293213 (min 0.5)": 1,
+          "below_min:control_mean=0.3068300485610962 (min 0.5)": 1,
+          "below_min:control_mean=0.3073600232601166 (min 0.5)": 1,
+          "below_min:control_mean=0.31128042936325073 (min 0.5)": 1,
+          "below_min:control_mean=0.31201425194740295 (min 0.5)": 1,
+          "below_min:control_mean=0.3186495304107666 (min 0.5)": 1,
+          "below_min:control_mean=0.32043206691741943 (min 0.5)": 1,
+          "below_min:control_mean=0.3209075927734375 (min 0.5)": 1,
+          "below_min:control_mean=0.3280382454395294 (min 0.5)": 1,
+          "below_min:control_mean=0.32858753204345703 (min 0.5)": 1,
+          "below_min:control_mean=0.3319675922393799 (min 0.5)": 1,
+          "below_min:control_mean=0.3320751190185547 (min 0.5)": 1,
+          "below_min:control_mean=0.3396347761154175 (min 0.5)": 1,
+          "below_min:control_mean=0.3441247344017029 (min 0.5)": 1,
+          "below_min:control_mean=0.3445049226284027 (min 0.5)": 1,
+          "below_min:control_mean=0.3449276089668274 (min 0.5)": 1,
+          "below_min:control_mean=0.3473678529262543 (min 0.5)": 1,
+          "below_min:control_mean=0.3566000759601593 (min 0.5)": 1,
+          "below_min:control_mean=0.36054718494415283 (min 0.5)": 1,
+          "below_min:control_mean=0.36241254210472107 (min 0.5)": 1,
+          "below_min:control_mean=0.36244913935661316 (min 0.5)": 1,
+          "below_min:control_mean=0.36567914485931396 (min 0.5)": 1,
+          "below_min:control_mean=0.3660854697227478 (min 0.5)": 1,
+          "below_min:control_mean=0.369215190410614 (min 0.5)": 1,
+          "below_min:control_mean=0.37120047211647034 (min 0.5)": 1,
+          "below_min:control_mean=0.3740410804748535 (min 0.5)": 1,
+          "below_min:control_mean=0.3838631510734558 (min 0.5)": 1,
+          "below_min:control_mean=0.39450669288635254 (min 0.5)": 1,
+          "below_min:control_mean=0.395877480506897 (min 0.5)": 1,
+          "below_min:control_mean=0.3984389007091522 (min 0.5)": 1,
+          "below_min:control_mean=0.40067994594573975 (min 0.5)": 1,
+          "below_min:control_mean=0.40403851866722107 (min 0.5)": 1,
+          "below_min:control_mean=0.4043717086315155 (min 0.5)": 1,
+          "below_min:control_mean=0.4052351713180542 (min 0.5)": 1,
+          "below_min:control_mean=0.41479483246803284 (min 0.5)": 1,
+          "below_min:control_mean=0.41577133536338806 (min 0.5)": 1,
+          "below_min:control_mean=0.415833443403244 (min 0.5)": 1,
+          "below_min:control_mean=0.4269311726093292 (min 0.5)": 1,
+          "below_min:control_mean=0.42791616916656494 (min 0.5)": 1,
+          "below_min:control_mean=0.42872947454452515 (min 0.5)": 1,
+          "below_min:control_mean=0.43180525302886963 (min 0.5)": 1,
+          "below_min:control_mean=0.43247053027153015 (min 0.5)": 1,
+          "below_min:control_mean=0.4379958510398865 (min 0.5)": 1,
+          "below_min:control_mean=0.4412401020526886 (min 0.5)": 1,
+          "below_min:control_mean=0.44175174832344055 (min 0.5)": 1,
+          "below_min:control_mean=0.44699686765670776 (min 0.5)": 1,
+          "below_min:control_mean=0.4520852863788605 (min 0.5)": 1,
+          "below_min:control_mean=0.45799919962882996 (min 0.5)": 1,
+          "below_min:control_mean=0.4624336063861847 (min 0.5)": 1,
+          "below_min:control_mean=0.4672999978065491 (min 0.5)": 1,
+          "below_min:control_mean=0.47201406955718994 (min 0.5)": 1,
+          "below_min:control_mean=0.4756307899951935 (min 0.5)": 1,
+          "below_min:control_mean=0.47630900144577026 (min 0.5)": 1,
+          "below_min:control_mean=0.4818460941314697 (min 0.5)": 1,
+          "below_min:control_mean=0.4859123229980469 (min 0.5)": 1,
+          "below_min:control_mean=0.48657116293907166 (min 0.5)": 1,
+          "below_min:control_mean=0.48790907859802246 (min 0.5)": 1,
+          "below_min:control_mean=0.48913249373435974 (min 0.5)": 1,
+          "below_min:control_mean=0.48946675658226013 (min 0.5)": 1,
+          "below_min:control_mean=0.4977478086948395 (min 0.5)": 1,
+          "below_min:control_mean=0.49971091747283936 (min 0.5)": 1,
+          "below_min:mw=77.152 (min 100)": 1,
+          "below_top_k:rank=100>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=101>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=102>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=103>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=104>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=105>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=106>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=107>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=108>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=109>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=110>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=111>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=112>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=113>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=114>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=115>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=116>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=117>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=118>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=119>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=120>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=121>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=122>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=123>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=124>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=125>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=126>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=127>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=128>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=129>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=130>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=131>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=132>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=133>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=134>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=135>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=136>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=137>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=138>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=139>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=140>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=141>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=142>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=143>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=144>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=145>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=146>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=147>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=148>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=149>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=150>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=151>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=152>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=153>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=154>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=155>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=156>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=157>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=158>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=159>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=160>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=161>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=162>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=163>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=164>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=165>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=166>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=167>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=168>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=169>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=170>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=171>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=172>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=173>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=174>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=175>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=176>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=177>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=178>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=179>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=180>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=181>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=182>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=183>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=184>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=185>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=186>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=187>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=188>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=189>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=190>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=191>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=192>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=193>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=194>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=195>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=196>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=197>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=198>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=199>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=200>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=201>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=202>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=31>top_k=30 by mw asc": 1,
+          "below_top_k:rank=32>top_k=30 by mw asc": 1,
+          "below_top_k:rank=33>top_k=30 by mw asc": 1,
+          "below_top_k:rank=34>top_k=30 by mw asc": 1,
+          "below_top_k:rank=35>top_k=30 by mw asc": 1,
+          "below_top_k:rank=36>top_k=30 by mw asc": 1,
+          "below_top_k:rank=37>top_k=30 by mw asc": 1,
+          "below_top_k:rank=38>top_k=30 by mw asc": 1,
+          "below_top_k:rank=39>top_k=30 by mw asc": 1,
+          "below_top_k:rank=40>top_k=30 by mw asc": 1,
+          "below_top_k:rank=41>top_k=30 by mw asc": 1,
+          "below_top_k:rank=42>top_k=30 by mw asc": 1,
+          "below_top_k:rank=43>top_k=30 by mw asc": 1,
+          "below_top_k:rank=44>top_k=30 by mw asc": 1,
+          "below_top_k:rank=45>top_k=30 by mw asc": 1,
+          "below_top_k:rank=46>top_k=30 by mw asc": 1,
+          "below_top_k:rank=47>top_k=30 by mw asc": 1,
+          "below_top_k:rank=51>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=52>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=53>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=54>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=55>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=56>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=57>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=58>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=59>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=60>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=61>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=62>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=63>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=64>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=65>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=66>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=67>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=68>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=69>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=70>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=71>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=72>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=73>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=74>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=75>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=76>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=77>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=78>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=79>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=80>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=81>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=82>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=83>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=84>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=85>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=86>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=87>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=88>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=89>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=90>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=91>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=92>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=93>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=94>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=95>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=96>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=97>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=98>top_k=50 by control_mean desc": 1,
+          "below_top_k:rank=99>top_k=50 by control_mean desc": 1
+        }
+      }
+    },
+    "gene_top_k_ranking": {
+      "PASS": true,
+      "detail": {
+        "private_max_rank": 50,
+        "first_rejected_gene_rank": 51
+      }
+    },
+    "real_summary_markdown_written": {
+      "PASS": true,
+      "detail": "SUMMARY.md present"
+    },
+    "fixture_exit0": {
+      "PASS": true,
+      "detail": ""
+    },
+    "fixture_model_license_rules": {
+      "PASS": true,
+      "detail": {
+        "m_agpl": {
+          "classification": "private_research_only",
+          "exclusion_reasons": [
+            "restricted_model_license:AGPL-3.0"
+          ],
+          "id": "m_agpl",
+          "license_evidence": "",
+          "license_normalized": "agpl-3.0",
+          "license_raw": "AGPL-3.0",
+          "local_files": null,
+          "name": "AGPL model",
+          "notes": "",
+          "personal_exclusion_reasons": [],
+          "personal_research_allowed": true,
+          "public_release_allowed": false,
+          "repo_id": "test/agpl",
+          "requires_legal_review": false,
+          "upstream_models": []
+        },
+        "m_apache": {
+          "classification": "public_allowed",
+          "exclusion_reasons": [],
+          "id": "m_apache",
+          "license_evidence": "",
+          "license_normalized": "apache-2.0",
+          "license_raw": "Apache-2.0",
+          "local_files": null,
+          "name": "Apache model",
+          "notes": "",
+          "personal_exclusion_reasons": [],
+          "personal_research_allowed": true,
+          "public_release_allowed": true,
+          "repo_id": "test/apache",
+          "requires_legal_review": false,
+          "upstream_models": []
+        },
+        "m_unknown": {
+          "classification": "private_research_only",
+          "exclusion_reasons": [
+            "unknown_or_unspecified_model_license:<missing>"
+          ],
+          "id": "m_unknown",
+          "license_evidence": "",
+          "license_normalized": "",
+          "license_raw": "",
+          "local_files": null,
+          "name": "Unknown model",
+          "notes": "",
+          "personal_exclusion_reasons": [],
+          "personal_research_allowed": true,
+          "public_release_allowed": false,
+          "repo_id": "test/unknown",
+          "requires_legal_review": true,
+          "upstream_models": []
+        },
+        "m_upstream": {
+          "classification": "private_research_only",
+          "exclusion_reasons": [
+            "upstream_public_exclusion:m_unknown:unknown_or_unspecified_model_license:<missing>"
+          ],
+          "id": "m_upstream",
+          "license_evidence": "",
+          "license_normalized": "mit",
+          "license_raw": "MIT",
+          "local_files": null,
+          "name": "Apache with unknown upstream",
+          "notes": "",
+          "personal_exclusion_reasons": [],
+          "personal_research_allowed": true,
+          "public_release_allowed": false,
+          "repo_id": "test/up",
+          "requires_legal_review": true,
+          "upstream_models": [
+            "m_unknown"
+          ]
+        }
+      }
+    },
+    "fixture_candidate_decisions": {
+      "PASS": true,
+      "detail": {
+        "c_unknown_kind": {
+          "decision": "rejected",
+          "public_reasons": [],
+          "reject_reasons": [
+            "no_policy_rule_for_kind:no_such_kind",
+            "rank_field_missing:"
+          ]
+        },
+        "c_agpl": {
+          "decision": "private_only",
+          "public_reasons": [
+            "model_public_exclusion:m_agpl:restricted_model_license:AGPL-3.0"
+          ],
+          "reject_reasons": []
+        },
+        "c_bad_data_license": {
+          "decision": "private_only",
+          "public_reasons": [
+            "data_license_not_public_cleared:unknown-data-license"
+          ],
+          "reject_reasons": []
+        },
+        "c_below_min": {
+          "decision": "rejected",
+          "public_reasons": [],
+          "reject_reasons": [
+            "below_min:score=-1 (min 0)"
+          ]
+        },
+        "c_missing_attr": {
+          "decision": "rejected",
+          "public_reasons": [],
+          "reject_reasons": [
+            "missing_attribute:score",
+            "rank_field_missing:score"
+          ]
+        },
+        "c_public": {
+          "decision": "public",
+          "public_reasons": [],
+          "reject_reasons": []
+        },
+        "c_unknown": {
+          "decision": "private_only",
+          "public_reasons": [
+            "model_public_exclusion:m_unknown:unknown_or_unspecified_model_license:<missing>"
+          ],
+          "reject_reasons": []
+        },
+        "c_upstream": {
+          "decision": "private_only",
+          "public_reasons": [
+            "model_public_exclusion:m_upstream:upstream_public_exclusion:m_unknown:unknown_or_unspecified_model_license:<missing>"
+          ],
+          "reject_reasons": []
+        }
+      }
+    },
+    "fixture_reason_records_present": {
+      "PASS": true,
+      "detail": {
+        "c_agpl": [
+          "model_public_exclusion:m_agpl:restricted_model_license:AGPL-3.0"
+        ],
+        "c_unknown": [
+          "model_public_exclusion:m_unknown:unknown_or_unspecified_model_license:<missing>"
+        ],
+        "c_upstream": [
+          "model_public_exclusion:m_upstream:upstream_public_exclusion:m_unknown:unknown_or_unspecified_model_license:<missing>"
+        ],
+        "c_bad_data_license": [
+          "data_license_not_public_cleared:unknown-data-license"
+        ]
+      }
+    },
+    "reject_malformed_json": {
+      "PASS": true,
+      "detail": {
+        "rc": 2,
+        "stderr": "candidate-gate error (exit 2): candidates JSON: expected object key at byte 1"
+      }
+    },
+    "reject_duplicate_candidate_id": {
+      "PASS": true,
+      "detail": {
+        "rc": 2,
+        "stderr": "candidate-gate error (exit 2): duplicate candidate id 'c_public'"
+      }
+    },
+    "reject_unknown_model_ref": {
+      "PASS": true,
+      "detail": {
+        "rc": 2,
+        "stderr": "candidate-gate error (exit 2): candidate 'c_public' references unknown model 'does_not_exist'"
+      }
+    },
+    "reject_bad_schema": {
+      "PASS": true,
+      "detail": {
+        "rc": 2,
+        "stderr": "candidate-gate error (exit 2): candidates: schema must be 'drylab.candidate_gate.candidates.v1', got 'wrong.schema'"
+      }
+    },
+    "reject_bad_top_k": {
+      "PASS": true,
+      "detail": {
+        "rc": 2,
+        "stderr": "candidate-gate error (exit 2): rules.perturbation_gates.x.top_k must be a positive integer"
+      }
+    },
+    "reject_missing_args": {
+      "PASS": true,
+      "detail": {
+        "rc": 2,
+        "stderr": "candidate-gate error (exit 2): missing --rules"
+      }
+    }
+  },
+  "check_count": 27,
+  "passed": 27,
+  "all_PASS": true
+}

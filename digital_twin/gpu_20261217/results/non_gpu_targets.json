@@ -1,0 +1,496 @@
+{
+  "script": "CPU evaluation (script not included in public repo)",
+  "timestamp_utc": "2026-12-17T11:05:36Z",
+  "cpu_affinity": [
+    0
+  ],
+  "policy": "not migrated to GPU: closed-form/lookup/text rendering; CPU overhead below GPU launch overhead",
+  "targets": {
+    "drylab_media_optimization.py": {
+      "gpu_decision": "HOLD (kept CPU, not forced onto GPU)",
+      "reason": "5 formulations x 3 closed-form formulas + lookup hydrolysate rows; no ODE/sweep/matrix workload. CPU task ~0.1 ms, one HIP launch + tensor transfer would be slower.",
+      "cpu_sec": 5.3e-05,
+      "result": {
+        "kinetics": {
+          "fbs_standard": {
+            "formulation": "fbs_standard",
+            "label": "Conventional 20% FBS (Baseline)",
+            "origin": "literature_cited",
+            "source": "conventional FBS culture baseline (textbook/industry standard, not a single paper)",
+            "days": 7.0,
+            "doubling_time_h": 15.0,
+            "growth_retardation_ratio": 1.0,
+            "cumulative_doublings": 11.2,
+            "final_cells": 2352534231.0339265,
+            "biomass_g": 2352.53,
+            "g1_s_arrest_index": 0.05,
+            "ros_stress_level": 0.1,
+            "fusion_index": 0.55
+          },
+          "beefy_9_early": {
+            "formulation": "beefy_9_early",
+            "label": "Early Beefy-9 (Unoptimized SFM)",
+            "origin": "literature_cited",
+            "source": "early/unoptimized Beefy-9 SFM iteration (pre-Stout-et-al.-2023 baseline cited in Stout et al., Biomaterials 2023)",
+            "days": 7.0,
+            "doubling_time_h": 39.0,
+            "growth_retardation_ratio": 2.6,
+            "cumulative_doublings": 4.31,
+            "final_cells": 19803620.564886846,
+            "biomass_g": 19.8,
+            "g1_s_arrest_index": 0.65,
+            "ros_stress_level": 0.55,
+            "fusion_index": 0.42
+          },
+          "beefy_r_stout": {
+            "formulation": "beefy_r_stout",
+            "label": "Beefy-R (Stout et al. 2023 / Rapeseed Isolate)",
+            "origin": "literature_cited",
+            "source": "Stout et al., Biomaterials 2023 (Beefy-R Rapeseed Isolate for rAlbumin)",
+            "days": 7.0,
+            "doubling_time_h": 26.6,
+            "growth_retardation_ratio": 1.77,
+            "cumulative_doublings": 6.32,
+            "final_cells": 79660325.7256975,
+            "biomass_g": 79.66,
+            "g1_s_arrest_index": 0.28,
+            "ros_stress_level": 0.25,
+            "fusion_index": 0.48
+          },
+          "autocrine_stout_2024": {
+            "formulation": "autocrine_stout_2024",
+            "label": "Autocrine FGF2+Ras-G12V (Stout et al. 2024)",
+            "origin": "literature_cited",
+            "source": "Stout et al., Cell Reports Sustainability 2024 (Autocrine FGF2 & Ras-G12V)",
+            "days": 7.0,
+            "doubling_time_h": 22.0,
+            "growth_retardation_ratio": 1.47,
+            "cumulative_doublings": 7.64,
+            "final_cells": 198964004.06667772,
+            "biomass_g": 198.96,
+            "g1_s_arrest_index": 0.15,
+            "ros_stress_level": 0.2,
+            "fusion_index": 0.32
+          },
+          "drylab_beefy_eco": {
+            "formulation": "drylab_beefy_eco",
+            "label": "AI-DryLab Beefy-Eco (Synergistic Small-Molecule + <3kDa Hydrolysate)",
+            "origin": "illustrative_design_target",
+            "source": "AI-DryLab proposed synergistic combination of cited-paper components (small molecules + <3kDa hydrolysate) — NOT itself published or bioreactor-validated",
+            "days": 7.0,
+            "doubling_time_h": 20.5,
+            "growth_retardation_ratio": 1.37,
+            "cumulative_doublings": 8.2,
+            "final_cells": 293074157.66697645,
+            "biomass_g": 293.07,
+            "g1_s_arrest_index": 0.12,
+            "ros_stress_level": 0.15,
+            "fusion_index": 0.5
+          }
+        },
+        "economics": {
+          "fbs_standard": {
+            "formulation": "fbs_standard",
+            "label": "Conventional 20% FBS (Baseline)",
+            "origin": "literature_cited",
+            "source": "conventional FBS culture baseline (textbook/industry standard, not a single paper)",
+            "volume_liters": 1000.0,
+            "cost_per_liter_usd": 120.0,
+            "total_cost_usd": 120000.0,
+            "fbs_baseline_cost_usd": 120000.0,
+            "cost_reduction_percent": 0.0,
+            "cost_reduction_fold": 1.0,
+            "components_usd_per_liter": {
+              "basal_medium_dmem": 3.0,
+              "fbs_serum_20pct": 105.0,
+              "antibiotics_additives": 2.0,
+              "growth_factors": 10.0
+            },
+            "food_grade_qualified": false
+          },
+          "beefy_9_early": {
+            "formulation": "beefy_9_early",
+            "label": "Early Beefy-9 (Unoptimized SFM)",
+            "origin": "literature_cited",
+            "source": "early/unoptimized Beefy-9 SFM iteration (pre-Stout-et-al.-2023 baseline cited in Stout et al., Biomaterials 2023)",
+            "volume_liters": 1000.0,
+            "cost_per_liter_usd": 65.0,
+            "total_cost_usd": 65000.0,
+            "fbs_baseline_cost_usd": 120000.0,
+            "cost_reduction_percent": 45.8,
+            "cost_reduction_fold": 1.8,
+            "components_usd_per_liter": {
+              "basal_medium_dmem": 3.0,
+              "recombinant_albumin_ralbumin": 35.0,
+              "recombinant_fgf2": 20.0,
+              "recombinant_transferrin": 5.0,
+              "other_factors": 2.0
+            },
+            "food_grade_qualified": true
+          },
+          "beefy_r_stout": {
+            "formulation": "beefy_r_stout",
+            "label": "Beefy-R (Stout et al. 2023 / Rapeseed Isolate)",
+            "origin": "literature_cited",
+            "source": "Stout et al., Biomaterials 2023 (Beefy-R Rapeseed Isolate for rAlbumin)",
+            "volume_liters": 1000.0,
+            "cost_per_liter_usd": 12.5,
+            "total_cost_usd": 12500.0,
+            "fbs_baseline_cost_usd": 120000.0,
+            "cost_reduction_percent": 89.6,
+            "cost_reduction_fold": 9.6,
+            "components_usd_per_liter": {
+              "basal_medium_dmem": 3.0,
+              "rapeseed_protein_isolate": 1.5,
+              "recombinant_fgf2": 7.0,
+              "fac_iron_and_ascorbate": 0.5,
+              "other_factors": 0.5
+            },
+            "food_grade_qualified": true
+          },
+          "autocrine_stout_2024": {
+            "formulation": "autocrine_stout_2024",
+            "label": "Autocrine FGF2+Ras-G12V (Stout et al. 2024)",
+            "origin": "literature_cited",
+            "source": "Stout et al., Cell Reports Sustainability 2024 (Autocrine FGF2 & Ras-G12V)",
+            "volume_liters": 1000.0,
+            "cost_per_liter_usd": 8.0,
+            "total_cost_usd": 8000.0,
+            "fbs_baseline_cost_usd": 120000.0,
+            "cost_reduction_percent": 93.3,
+            "cost_reduction_fold": 15.0,
+            "components_usd_per_liter": {
+              "basal_medium_dmem": 3.0,
+              "agricultural_protein_powder": 1.5,
+              "autocrine_fgf2_maintenance": 0.0,
+              "fac_iron_complex": 0.5,
+              "doxycycline_inducer": 3.0
+            },
+            "food_grade_qualified": false
+          },
+          "drylab_beefy_eco": {
+            "formulation": "drylab_beefy_eco",
+            "label": "AI-DryLab Beefy-Eco (Synergistic Small-Molecule + <3kDa Hydrolysate)",
+            "origin": "illustrative_design_target",
+            "source": "AI-DryLab proposed synergistic combination of cited-paper components (small molecules + <3kDa hydrolysate) — NOT itself published or bioreactor-validated",
+            "volume_liters": 1000.0,
+            "cost_per_liter_usd": 2.8,
+            "total_cost_usd": 2800.0,
+            "fbs_baseline_cost_usd": 120000.0,
+            "cost_reduction_percent": 97.7,
+            "cost_reduction_fold": 42.9,
+            "components_usd_per_liter": {
+              "basal_medium_dmem": 1.2,
+              "sph_yeast_hydrolysate_3kda": 0.6,
+              "lpa_chir_small_molecules": 0.5,
+              "fac_ascorbate_iron": 0.2,
+              "trace_minerals_lipids": 0.3
+            },
+            "food_grade_qualified": true
+          }
+        },
+        "hydrolysates": {
+          "sph_ultrafiltered_3kda": {
+            "hydrolysate_type": "soy_protein_sph",
+            "cut_off_kda": 3.0,
+            "pept1_transport_efficiency": 0.95,
+            "turbidity_ntu": 0.8,
+            "aggregation_risk": "Negligible (<1%)",
+            "myod_preservation_score": 0.92,
+            "filtration_grade": "A (Optimal for Bioreactor)",
+            "bioreactor_compatible": true
+          },
+          "sph_raw_15kda": {
+            "hydrolysate_type": "soy_protein_sph",
+            "cut_off_kda": 15.0,
+            "pept1_transport_efficiency": 0.4,
+            "turbidity_ntu": 25.0,
+            "aggregation_risk": "High (>25%, Fouling risk)",
+            "myod_preservation_score": 0.55,
+            "filtration_grade": "F (Precipitation Hazard)",
+            "bioreactor_compatible": false
+          }
+        },
+        "recommendation": {
+          "best_commercial_formulation": "drylab_beefy_eco",
+          "origin": "illustrative_design_target",
+          "origin_note": "this recommendation targets AI-DryLab's own un-validated design extrapolation, not a cited paper's measured result",
+          "projected_cost_reduction_percent": 97.7,
+          "projected_doubling_time_h": 20.5
+        }
+      },
+      "evidence_comparison": {
+        "formulations_compared": 5,
+        "mismatches": [
+          {
+            "formulation": "drylab_beefy_eco",
+            "field": "cost_reduction_pct",
+            "gpu_policy": "not_applicable_cpu",
+            "got": 97.7,
+            "evidence": 97.6
+          }
+        ],
+        "match": false,
+        "source_formula_match": true,
+        "pre_existing_evidence_drift": true,
+        "note": "drylab_beefy_eco cost_reduction_pct: source formula gives 97.7% (2.8 vs 120 USD/L) while frozen EXP-CULTIVATED-MEAT-MEDIA-OPTIMIZATION-01 records 97.6%; source and evidence left unchanged.",
+        "evidence_id": "EXP-CULTIVATED-MEAT-MEDIA-OPTIMIZATION-01",
+        "evidence_grade": "A",
+        "fresh_grade": "A"
+      }
+    },
+    "drylab_cultivated_meat_pilot_verifier.py": {
+      "gpu_decision": "HOLD (kept CPU, not forced onto GPU)",
+      "reason": "3 stages / 7 closed-form threshold checks delegating to drylab_cultivated_meat_sim; ~0.1 ms CPU, GPU launch overhead exceeds compute.",
+      "cpu_sec": 7.5e-05,
+      "result": {
+        "overall_grade": "B",
+        "total_checks": 7,
+        "passed_checks": 5,
+        "pass_rate": 0.7142857142857143,
+        "stages": {
+          "upstream": {
+            "metrics": {
+              "final_cells": 8800000.0,
+              "enzymatic_cells": 8000000.0,
+              "yield_advantage": 1.1,
+              "continuous": true,
+              "days": 7
+            },
+            "checks": {
+              "yield_advantage>=min": true,
+              "continuous": true
+            },
+            "passed": true
+          },
+          "midstream": {
+            "metrics": {
+              "kolmogorov": {
+                "epsilon_m2_s3": 0.035,
+                "eta_um": 73.11104457090246,
+                "carrier_dc_um": [
+                  150.0,
+                  200.0
+                ],
+                "shear_damage_risk": true
+              },
+              "timescales": {
+                "reactor": "STR",
+                "volume_m3": 1.0,
+                "t_mix_s": 25.0,
+                "kLa_per_h": 25.0,
+                "tau_OTR_s": 144.0,
+                "hypoxia_risk": false
+              },
+              "power_w_m3": 35.0
+            },
+            "checks": {
+              "eta>=min": false,
+              "shear_risk==allowed": false,
+              "no_hypoxia": true
+            },
+            "passed": false
+          },
+          "downstream": {
+            "metrics": {
+              "volume_fb_L": 100.0,
+              "volume_perf_L": 12.5,
+              "footprint_reduction": 0.875,
+              "media_fb_L": 150.0,
+              "media_perf_L": 62.5,
+              "cost_fb_usd": 375.0,
+              "cost_perf_usd": 156.25,
+              "recycled_cost_usd": 78.125,
+              "cost_reduction": 0.7916666666666666
+            },
+            "checks": {
+              "footprint>=min": true,
+              "cost_reduction>=min": true
+            },
+            "passed": true
+          }
+        }
+      },
+      "evidence_comparison": {
+        "overall_grade": {
+          "got": "B",
+          "evidence": "B",
+          "match": true
+        },
+        "passed_checks": {
+          "got": 5,
+          "evidence": 5,
+          "match": true
+        },
+        "total_checks": {
+          "got": 7,
+          "evidence": 7,
+          "match": true
+        },
+        "pass_rate": {
+          "got": 0.714,
+          "evidence": 0.714,
+          "match": true
+        },
+        "match": true
+      }
+    },
+    "drylab_cultivated_meat_sim.py": {
+      "gpu_decision": "HOLD (kept CPU, not forced onto GPU)",
+      "reason": "4 closed-form scalar functions (Kolmogorov eddy, timescale heuristic, expansion, perfusion economics); ~0.01 ms CPU, no parallel data dimension.",
+      "cpu_sec": 7e-06,
+      "result": {
+        "kolmogorov_50w": {
+          "epsilon_m2_s3": 0.05,
+          "eta_um": 66.8740304976422,
+          "carrier_dc_um": [
+            150.0,
+            200.0
+          ],
+          "shear_damage_risk": true
+        },
+        "timescales_STR_1m3": {
+          "reactor": "STR",
+          "volume_m3": 1.0,
+          "t_mix_s": 25.0,
+          "kLa_per_h": 25.0,
+          "tau_OTR_s": 144.0,
+          "hypoxia_risk": false
+        },
+        "bead_to_bead": {
+          "final_cells": 8800000.0,
+          "enzymatic_cells": 8000000.0,
+          "yield_advantage": 1.1,
+          "continuous": true,
+          "days": 7
+        },
+        "perfusion_economics": {
+          "volume_fb_L": 100.0,
+          "volume_perf_L": 10.0,
+          "footprint_reduction": 0.9,
+          "media_fb_L": 150.0,
+          "media_perf_L": 50.0,
+          "cost_fb_usd": 375.0,
+          "cost_perf_usd": 125.0
+        }
+      },
+      "evidence_comparison": {
+        "kolmogorov_eta_um": {
+          "got": 66.8740304976422,
+          "evidence": 66.874,
+          "abs_diff": 3.0497642200089103e-05,
+          "match": true
+        },
+        "kolmogorov_shear_damage_risk": {
+          "got": true,
+          "evidence": true,
+          "abs_diff": null,
+          "match": true
+        },
+        "bead_to_bead_yield_advantage": {
+          "got": 1.1,
+          "evidence": 1.1,
+          "abs_diff": 0.0,
+          "match": true
+        },
+        "perfusion_footprint_reduction": {
+          "got": 0.9,
+          "evidence": 0.9,
+          "abs_diff": 0.0,
+          "match": true
+        },
+        "match": true
+      }
+    },
+    "drylab_bioreactor_wetlab_order.py": {
+      "gpu_decision": "HOLD (kept CPU, not forced onto GPU)",
+      "reason": "WLO SOP template rendering and JSON sidecar generation from evidence/spec; pure string/regex/JSON, zero numerical kernel to accelerate.",
+      "cpu_sec": 0.000793,
+      "output_md": "results/non_gpu/wetlab_order/WLO-BIOREACTOR-5L-PILOT-20261217.md",
+      "output_json": "results/non_gpu/wetlab_order/WLO-BIOREACTOR-5L-PILOT-20261217.json",
+      "result": {
+        "wlo_id": "WLO-BIOREACTOR-5L-PILOT-20261217",
+        "program": "FBS-FedBatch-5L-Pilot",
+        "template": "bioreactor_operation_sop",
+        "working_volume_l": 5.0,
+        "vessel_type": "7L STR vessel (5L working volume), ATF perfusion",
+        "fedbatch_feed_hours": [
+          72,
+          120,
+          168
+        ],
+        "fedbatch_schedule_text": "| 시점 | 작업 | 비고 |\n|---|---|---|\n| 72h | 농축 급액 1차 + 포도당 보충 | 포도당 1.0 g/L 하한 유지 |\n| 120h | 농축 급액 2차 + ATF 관류 점검 | 관류 1.5 VVD 연속 |\n| 168h | 농축 급액 3차 + 막산소공급기 점검 | 산소공급 8.0 VVD 병행 |\n| 240h | 수확 및 QC 샘플링 | 세포밀도·생존율·바이오매스 계측 |",
+        "domain_parameters": {
+          "cultivated_meat_expansion_fold": 105.01,
+          "cultivated_meat_peak_cells_ml": 52507449.3,
+          "min_dissolved_oxygen_pct": 95.0,
+          "perfusion_rate_vvd": 1.5,
+          "membrane_oxygenator_q_vvd": 8.0
+        },
+        "evidence_refs": "EXP-FBS-FEDBATCH-SIMULATION-01.json@EXP-FBS-FEDBATCH-SIMULATION-01, fbs_fedbatch_bioreactor_twin_spec.json@spec",
+        "created_by": "BioreactorWorkOrderGenerator (Zero-Re-design Handoff)",
+        "fail_closed_verified": true,
+        "enterprise_bioprocess_spec_v2": {
+          "schema_version": "2.0-enterprise-bioprocess",
+          "cdmo_transmittal": {
+            "process_director": "Dr. Sovereign Bioprocess Lead Director (CDMO Tech-Transfer Oversight)",
+            "gmp_grade": "ISO 22000 / HACCP Certified, Food-Grade cGMP (21 CFR Part 117 Subpart B Compliant)",
+            "bsl1_antibiotic_free": true
+          },
+          "hydrodynamics": {
+            "kolmogorov_eddy_min_um": 120.0,
+            "power_per_volume_W_m3": [
+              15.0,
+              35.0
+            ],
+            "tip_speed_max_m_s": 0.8,
+            "kla_min_h_inv": 8.5,
+            "pluronic_f68_pct_w_v": 0.1
+          },
+          "pat": {
+            "dielectric_capacitance_probe": true,
+            "inline_raman_feedback": [
+              "glucose",
+              "lactate"
+            ]
+          },
+          "sterility_release_gate": {
+            "usp71_sterile": true,
+            "usp63_mycoplasma_qpcr": "negative",
+            "endotoxin_max_eu_ml": 0.25
+          }
+        }
+      },
+      "evidence_comparison": {
+        "cultivated_meat_expansion_fold": {
+          "got": 105.01,
+          "evidence": 105.01,
+          "match": true
+        },
+        "cultivated_meat_peak_cells_ml": {
+          "got": 52507449.3,
+          "evidence": 52507449.3,
+          "match": true
+        },
+        "min_dissolved_oxygen_pct": {
+          "got": 95.0,
+          "evidence": 95.0,
+          "match": true
+        },
+        "perfusion_rate_vvd": {
+          "got": 1.5,
+          "evidence": 1.5,
+          "match": true
+        },
+        "membrane_oxygenator_q_vvd": {
+          "got": 8.0,
+          "evidence": 8.0,
+          "match": true
+        },
+        "match": true,
+        "residual_placeholders": [],
+        "md_sha256": "5eedb9687702f36095661cf24cfb78e58885fe55e06a5be80a5f65632fb5dc66"
+      }
+    }
+  }
+}

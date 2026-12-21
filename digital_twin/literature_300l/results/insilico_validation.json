@@ -1,0 +1,1382 @@
+{
+  "script": "validate_300l.py",
+  "timestamp_utc": "2026-12-17T13:20:19Z",
+  "must_not_fallback_to_cpu": true,
+  "compute_backend": "torch_rocm_hip_300l_kernel",
+  "gpu_environment": {
+    "device_name": "AMD Radeon 8060S Graphics",
+    "torch_version": "2.15.0+rocm10.2.0",
+    "gpu_arch": "gfx1150",
+    "kernel_library": "<private GPU library>",
+    "kernel_library_bytes": 123664
+  },
+  "gpu_validation_timing_log": [
+    {
+      "label": "scale_50_300_96h",
+      "kernel_sec": 0.044373,
+      "pack_sec": 0.00014,
+      "device_alloc_sec": 0.000285,
+      "copy_sec": 0.000146,
+      "post_sec": 9.7e-05,
+      "total_sec": 0.045046,
+      "B": 2,
+      "n_steps": 96,
+      "n_sub": 4,
+      "max_substep_h": 0.25,
+      "history": false,
+      "track_balances": false,
+      "bytes_params": 1472,
+      "bytes_scalars": 400,
+      "bytes_balances": 0,
+      "bytes_history": 0
+    },
+    {
+      "label": "convergence_dt1_sub0.05_48h",
+      "kernel_sec": 0.094504,
+      "pack_sec": 0.00011,
+      "device_alloc_sec": 0.00018,
+      "copy_sec": 0.000348,
+      "post_sec": 7.9e-05,
+      "total_sec": 0.095224,
+      "B": 1,
+      "n_steps": 48,
+      "n_sub": 20,
+      "max_substep_h": 0.05,
+      "history": false,
+      "track_balances": false,
+      "bytes_params": 736,
+      "bytes_scalars": 200,
+      "bytes_balances": 0,
+      "bytes_history": 0
+    },
+    {
+      "label": "convergence_dt1_sub0.25_48h",
+      "kernel_sec": 0.019101,
+      "pack_sec": 0.000133,
+      "device_alloc_sec": 0.000184,
+      "copy_sec": 0.000105,
+      "post_sec": 3.2e-05,
+      "total_sec": 0.019556,
+      "B": 1,
+      "n_steps": 48,
+      "n_sub": 4,
+      "max_substep_h": 0.25,
+      "history": false,
+      "track_balances": false,
+      "bytes_params": 736,
+      "bytes_scalars": 200,
+      "bytes_balances": 0,
+      "bytes_history": 0
+    },
+    {
+      "label": "convergence_dt0.5_sub0.05_48h",
+      "kernel_sec": 0.094659,
+      "pack_sec": 8.4e-05,
+      "device_alloc_sec": 0.000121,
+      "copy_sec": 0.000242,
+      "post_sec": 9.2e-05,
+      "total_sec": 0.095201,
+      "B": 1,
+      "n_steps": 96,
+      "n_sub": 10,
+      "max_substep_h": 0.05,
+      "history": false,
+      "track_balances": false,
+      "bytes_params": 736,
+      "bytes_scalars": 200,
+      "bytes_balances": 0,
+      "bytes_history": 0
+    },
+    {
+      "label": "determinism_within_batch_24h",
+      "kernel_sec": 0.009562,
+      "pack_sec": 0.000147,
+      "device_alloc_sec": 0.000211,
+      "copy_sec": 0.000102,
+      "post_sec": 5.2e-05,
+      "total_sec": 0.010076,
+      "B": 2,
+      "n_steps": 24,
+      "n_sub": 4,
+      "max_substep_h": 0.25,
+      "history": false,
+      "track_balances": false,
+      "bytes_params": 1472,
+      "bytes_scalars": 400,
+      "bytes_balances": 0,
+      "bytes_history": 0
+    },
+    {
+      "label": "determinism_separate_launch_24h",
+      "kernel_sec": 0.009515,
+      "pack_sec": 9.9e-05,
+      "device_alloc_sec": 0.00014,
+      "copy_sec": 3.3e-05,
+      "post_sec": 2.9e-05,
+      "total_sec": 0.009817,
+      "B": 1,
+      "n_steps": 24,
+      "n_sub": 4,
+      "max_substep_h": 0.25,
+      "history": false,
+      "track_balances": false,
+      "bytes_params": 736,
+      "bytes_scalars": 200,
+      "bytes_balances": 0,
+      "bytes_history": 0
+    }
+  ],
+  "gpu_kernel_sec_total": 0.271714,
+  "resources": {
+    "device_name": "AMD Radeon 8060S Graphics",
+    "torch_version": "2.15.0+rocm10.2.0",
+    "gpu_total_mb": 81920.0,
+    "gpu_free_mb": 81678.77,
+    "gpu_used_mb": 241.23,
+    "torch_max_allocated_mb": 0.011,
+    "torch_max_reserved_mb": 2.0,
+    "process_peak_rss_mb": 892.04
+  },
+  "thermal": {
+    "thresholds_c": {
+      "pause": 80.0,
+      "resume": 75.0,
+      "abort": 95.0,
+      "abort_consecutive_samples": 2,
+      "poll_s": 0.25
+    },
+    "samples": 17,
+    "peak_tctl_c": 62.25,
+    "peak_gpu_edge_c": 51.0,
+    "peak_gpu_busy_pct": 33.0,
+    "baseline_vram_used_mb": 5927.32,
+    "peak_vram_used_mb": 5927.48,
+    "peak_vram_delta_mb": 0.16,
+    "peak_rss_mb": 0.0,
+    "pause_count": 0,
+    "resume_count": 0,
+    "paused_sec_total": 0,
+    "abort_triggered": false,
+    "abort_reason": null,
+    "event_count": 0,
+    "action": "pause=0, resume=0, abort=False"
+  },
+  "gpu_cpu_equivalence": {
+    "available": true,
+    "tolerance_scenario_relative": 1e-05,
+    "tolerance_oat_yield_relative": 0.005,
+    "tolerance_span_abs_pp": 0.5,
+    "tolerance_mc_quantile_relative": 1e-05,
+    "pass": true,
+    "scenarios": {
+      "baseline_perfusion": {
+        "max_rel_diff": 1.6131967100354357e-16,
+        "key_rel_diffs": {
+          "final_vcd_cells_ml": 0.0,
+          "min_do_pct": 0.0,
+          "final_do_pct": 1.6131967100354357e-16,
+          "ph_min": 0.0,
+          "ph_max": 0.0,
+          "max_lactate_g_l": 0.0,
+          "max_ammonia_g_l": 0.0,
+          "max_co2_mmol_l": 0.0,
+          "temperature_min_c": 0.0,
+          "temperature_max_c": 0.0,
+          "peak_heat_load_w": 0.0,
+          "effective_media_l": 0.0,
+          "media_cost_per_batch_usd": 0.0,
+          "media_cost_per_1e9_cells_usd": 0.0,
+          "space_time_yield_cells_l_day": 0.0
+        },
+        "final_vcd_cpu": 26633057.48573313,
+        "final_vcd_gpu": 26633057.48573313,
+        "final_vcd_abs_diff": 0.0
+      },
+      "alt_media_beefy_eco": {
+        "max_rel_diff": 1.886245949849691e-15,
+        "key_rel_diffs": {
+          "final_vcd_cells_ml": 1.9030600175742382e-16,
+          "min_do_pct": 1.886245949849691e-15,
+          "final_do_pct": 1.886245949849691e-15,
+          "ph_min": 0.0,
+          "ph_max": 0.0,
+          "max_lactate_g_l": 0.0,
+          "max_ammonia_g_l": 0.0,
+          "max_co2_mmol_l": 1.9498708817233177e-16,
+          "temperature_min_c": 0.0,
+          "temperature_max_c": 0.0,
+          "peak_heat_load_w": 1.6314320403845465e-16,
+          "effective_media_l": 0.0,
+          "media_cost_per_batch_usd": 0.0,
+          "media_cost_per_1e9_cells_usd": 2.1410964162887121e-16,
+          "space_time_yield_cells_l_day": 1.2179584112475123e-16
+        },
+        "final_vcd_cpu": 39150528.77008479,
+        "final_vcd_gpu": 39150528.77008478,
+        "final_vcd_abs_diff": 7.450580596923828e-09
+      },
+      "alt_media_blend_recycle50": {
+        "max_rel_diff": 1.8119233513008015e-16,
+        "key_rel_diffs": {
+          "final_vcd_cells_ml": 1.3147689295450875e-16,
+          "min_do_pct": 0.0,
+          "final_do_pct": 1.8119233513008015e-16,
+          "ph_min": 0.0,
+          "ph_max": 0.0,
+          "max_lactate_g_l": 1.2568343493730543e-16,
+          "max_ammonia_g_l": 1.2568338229830018e-16,
+          "max_co2_mmol_l": 1.3387853507834196e-16,
+          "temperature_min_c": 0.0,
+          "temperature_max_c": 0.0,
+          "peak_heat_load_w": 1.121579348839241e-16,
+          "effective_media_l": 0.0,
+          "media_cost_per_batch_usd": 0.0,
+          "media_cost_per_1e9_cells_usd": 0.0,
+          "space_time_yield_cells_l_day": 1.6829042298177123e-16
+        },
+        "final_vcd_cpu": 28334182.644176655,
+        "final_vcd_gpu": 28334182.64417665,
+        "final_vcd_abs_diff": 3.725290298461914e-09
+      },
+      "alt_fed_batch": {
+        "max_rel_diff": 2.2181218057671604e-16,
+        "key_rel_diffs": {
+          "final_vcd_cells_ml": 0.0,
+          "min_do_pct": 0.0,
+          "final_do_pct": 0.0,
+          "ph_min": 1.2370367542034224e-16,
+          "ph_max": 0.0,
+          "max_lactate_g_l": 2.2181218057671604e-16,
+          "max_ammonia_g_l": 1.955938139933464e-16,
+          "max_co2_mmol_l": 0.0,
+          "temperature_min_c": 0.0,
+          "temperature_max_c": 0.0,
+          "peak_heat_load_w": 0.0,
+          "effective_media_l": 0.0,
+          "media_cost_per_batch_usd": 0.0,
+          "media_cost_per_1e9_cells_usd": 0.0,
+          "space_time_yield_cells_l_day": 0.0
+        },
+        "final_vcd_cpu": 8828733.076078093,
+        "final_vcd_gpu": 8828733.076078093,
+        "final_vcd_abs_diff": 0.0
+      },
+      "alt_no_ph_control": {
+        "max_rel_diff": 6.131833503821401e-16,
+        "key_rel_diffs": {
+          "final_vcd_cells_ml": 5.953966204463622e-16,
+          "min_do_pct": 0.0,
+          "final_do_pct": 3.778883240991513e-16,
+          "ph_min": 1.43540767630642e-16,
+          "ph_max": 0.0,
+          "max_lactate_g_l": 0.0,
+          "max_ammonia_g_l": 0.0,
+          "max_co2_mmol_l": 3.566377251845637e-16,
+          "temperature_min_c": 0.0,
+          "temperature_max_c": 0.0,
+          "peak_heat_load_w": 4.005565536032725e-16,
+          "effective_media_l": 0.0,
+          "media_cost_per_batch_usd": 0.0,
+          "media_cost_per_1e9_cells_usd": 6.131833503821401e-16,
+          "space_time_yield_cells_l_day": 6.09686139337075e-16
+        },
+        "final_vcd_cpu": 15642053.42511477,
+        "final_vcd_gpu": 15642053.425114779,
+        "final_vcd_abs_diff": 9.313225746154785e-09
+      },
+      "alt_wide_ph_deadband_0.10": {
+        "max_rel_diff": 4.782393788671975e-16,
+        "key_rel_diffs": {
+          "final_vcd_cells_ml": 1.4085560615824306e-16,
+          "min_do_pct": 0.0,
+          "final_do_pct": 4.782393788671975e-16,
+          "ph_min": 0.0,
+          "ph_max": 0.0,
+          "max_lactate_g_l": 0.0,
+          "max_ammonia_g_l": 1.3111802568868381e-16,
+          "max_co2_mmol_l": 1.4319162978559936e-16,
+          "temperature_min_c": 0.0,
+          "temperature_max_c": 0.0,
+          "peak_heat_load_w": 1.2000654165419592e-16,
+          "effective_media_l": 0.0,
+          "media_cost_per_batch_usd": 0.0,
+          "media_cost_per_1e9_cells_usd": 1.2959629527324236e-16,
+          "space_time_yield_cells_l_day": 1.8029517588255113e-16
+        },
+        "final_vcd_cpu": 26447582.741412275,
+        "final_vcd_gpu": 26447582.74141228,
+        "final_vcd_abs_diff": 3.725290298461914e-09
+      }
+    },
+    "max_scenario_rel_diff": 1.886245949849691e-15,
+    "oat_and_mc": {
+      "max_oat_yield_high_rel_diff": 0.0012637223575458685,
+      "max_oat_span_abs_diff_pp": 0.121,
+      "max_oat_span_rel_diff": 50.99999999999999,
+      "max_mc_quantile_rel_diff": 9.264314496581259e-14,
+      "mc_quantile_rel_diffs": {
+        "final_vcd_cells_ml.p5": 1.8598694862651356e-16,
+        "final_vcd_cells_ml.p50": 4.4322618572563425e-16,
+        "final_vcd_cells_ml.p95": 4.3391492212239505e-16,
+        "media_cost_per_1e9_cells_usd.p5": 3.777588462324137e-16,
+        "media_cost_per_1e9_cells_usd.p50": 1.6474671916922042e-16,
+        "media_cost_per_1e9_cells_usd.p95": 1.9602122403186797e-16,
+        "min_do_pct.p5": 0.0,
+        "min_do_pct.p50": 9.264314496581259e-14,
+        "min_do_pct.p95": 0.0
+      },
+      "cpu_mc_yield_p5_p50_p95_M": [
+        2.503730991591506,
+        8.40494180722423,
+        25.75590357833637
+      ],
+      "gpu_mc_yield_p5_p50_p95_M": [
+        2.5037309915915054,
+        8.404941807224226,
+        25.75590357833636
+      ]
+    },
+    "assumptions_registry": {
+      "compared_numeric_spans": 33,
+      "max_assumption_span_abs_diff_pp": 0.102,
+      "max_assumption_span_rel_diff": 50.99999999999999
+    },
+    "note_oat_deviation": "CPU reference OAT state was produced across an earlier thermal-abort resume: 26 items used pH substep 0.05 h and 3 items used 0.25 h; GPU uses 0.25 h uniformly. This explains <=0.13% per-OAT yield differences and <=0.13 percentage-point span differences (base_gain span is tiny: 0.002 vs 0.094 pp); MC quantiles and scenarios match to ~1e-14 relative or better.",
+    "speed": {
+      "cpu_scenarios_wall_sec_total_from_reference": 10.8478,
+      "gpu_scenarios_total_sec": 1.653526,
+      "gpu_scenarios_kernel_sec_total": 1.621363,
+      "scenarios_speedup_vs_cpu_wall": 6.56
+    },
+    "note": "CPU reference files saved before GPU rebuild in results/cpu_reference/; comparison covers all 6 scenarios, 14 OAT rows, MC P5/P50/P95 quantiles, and 33 numeric assumption sensitivity spans."
+  },
+  "validation_basis": "literature design targets, cross-model/scale consistency, mass/energy balance, numerical convergence, assumption sensitivity/uncertainty (no wet-lab criterion)",
+  "literature_design_checks": {
+    "kla_effective_ge_7_h1": true,
+    "kla_air_ge_7_h1": true,
+    "tip_speed_lt_2_m_s": true,
+    "mixing_time_lt_60_s": true,
+    "power_density_in_10_250_w_m3": true,
+    "carrier_local_shear_below_critical": true,
+    "ph_within_sop_7.15_7.25": true,
+    "min_do_ge_20_pct": true,
+    "no_hypoxia": true,
+    "temperature_within_37_pm_0.5": true,
+    "max_co2_below_inhib_5mM": true,
+    "final_vcd_in_literature_1e7_1.3e8": true,
+    "media_cost_below_fbs_120": true,
+    "raw_kolmogorov_target_300um": false
+  },
+  "literature_design_core_pass": true,
+  "raw_kolmogorov_deviation": {
+    "target_um": 300.0,
+    "achieved_um": 90.36,
+    "power_density_needed_for_300um_w_m3": 0.1235,
+    "note": "Strict Kolmogorov target 300 um requires P/V <= ~0.12 W/m3, incompatible with kLa>7 h^-1 and t_mix<60 s at 300 L; macroporous carrier shielding (local shear 0.021 Pa < 1.5 Pa critical) is the proposed mitigation."
+  },
+  "cross_model_cpu_gpu": {
+    "torch_cuda_available": true,
+    "duration_h": 96.0,
+    "cpu_final_vcd_cells_ml": 7111111.8,
+    "gpu_final_vcd_cells_ml": 7111111.8,
+    "abs_diff_cells_ml": 0.0,
+    "relative_diff": 0.0,
+    "rounded_equal": true
+  },
+  "cross_scale_50l_300l": {
+    "duration_h": 96.0,
+    "vcd_50l": 3138645.479922528,
+    "vcd_300l": 3138758.302889572,
+    "vcd_relative_diff": 3.594509553036049e-05,
+    "ph_min_50l_300l": [
+      7.179538357350274,
+      7.179558275754717
+    ],
+    "max_lactate_50l_300l": [
+      0.32515036591188096,
+      0.32524159280539494
+    ],
+    "min_do_50l_300l": [
+      95.0,
+      95.0
+    ],
+    "media_cost_batch_ratio_300_vs_50": 6.0,
+    "media_cost_per_cell_ratio_300_vs_50": 1.0,
+    "heat_per_volume_ratio": 1.0,
+    "volume_scaling_note": "Concentration dynamics are scale-invariant at fixed P/V, vvm and geometry ratios; absolute media, heat and biomass scale with working volume."
+  },
+  "scaleup_design_window": {
+    "criteria": "kLa(air)>=7 h^-1, tip speed<2 m/s, t_mix<60 s at 300 L, geometry baseline",
+    "grid_points": 44,
+    "feasible_points": 15,
+    "feasible_power_density_values_w_m3": [
+      8.0,
+      10.0,
+      11.0,
+      12.0,
+      13.0,
+      15.0
+    ],
+    "baseline_pv_15_meets_all": true,
+    "points": [
+      {
+        "power_density_w_m3": 5.0,
+        "gas_flow_vvm": 0.05,
+        "kla_air_h1": 2.781,
+        "tip_speed_m_s": 1.3157,
+        "mixing_time_s": 14.48,
+        "meets_all_geometry_targets": false
+      },
+      {
+        "power_density_w_m3": 5.0,
+        "gas_flow_vvm": 0.08,
+        "kla_air_h1": 3.994,
+        "tip_speed_m_s": 1.3157,
+        "mixing_time_s": 14.48,
+        "meets_all_geometry_targets": false
+      },
+      {
+        "power_density_w_m3": 5.0,
+        "gas_flow_vvm": 0.1,
+        "kla_air_h1": 4.742,
+        "tip_speed_m_s": 1.3157,
+        "mixing_time_s": 14.48,
+        "meets_all_geometry_targets": false
+      },
+      {
+        "power_density_w_m3": 5.0,
+        "gas_flow_vvm": 0.12,
+        "kla_air_h1": 5.457,
+        "tip_speed_m_s": 1.3157,
+        "mixing_time_s": 14.48,
+        "meets_all_geometry_targets": false
+      },
+      {
+        "power_density_w_m3": 8.0,
+        "gas_flow_vvm": 0.05,
+        "kla_air_h1": 3.901,
+        "tip_speed_m_s": 1.5389,
+        "mixing_time_s": 12.38,
+        "meets_all_geometry_targets": false
+      },
+      {
+        "power_density_w_m3": 8.0,
+        "gas_flow_vvm": 0.08,
+        "kla_air_h1": 5.602,
+        "tip_speed_m_s": 1.5389,
+        "mixing_time_s": 12.38,
+        "meets_all_geometry_targets": false
+      },
+      {
+        "power_density_w_m3": 8.0,
+        "gas_flow_vvm": 0.1,
+        "kla_air_h1": 6.652,
+        "tip_speed_m_s": 1.5389,
+        "mixing_time_s": 12.38,
+        "meets_all_geometry_targets": false
+      },
+      {
+        "power_density_w_m3": 8.0,
+        "gas_flow_vvm": 0.12,
+        "kla_air_h1": 7.655,
+        "tip_speed_m_s": 1.5389,
+        "mixing_time_s": 12.38,
+        "meets_all_geometry_targets": true
+      },
+      {
+        "power_density_w_m3": 10.0,
+        "gas_flow_vvm": 0.05,
+        "kla_air_h1": 4.581,
+        "tip_speed_m_s": 1.6577,
+        "mixing_time_s": 11.49,
+        "meets_all_geometry_targets": false
+      },
+      {
+        "power_density_w_m3": 10.0,
+        "gas_flow_vvm": 0.08,
+        "kla_air_h1": 6.578,
+        "tip_speed_m_s": 1.6577,
+        "mixing_time_s": 11.49,
+        "meets_all_geometry_targets": false
+      },
+      {
+        "power_density_w_m3": 10.0,
+        "gas_flow_vvm": 0.1,
+        "kla_air_h1": 7.812,
+        "tip_speed_m_s": 1.6577,
+        "mixing_time_s": 11.49,
+        "meets_all_geometry_targets": true
+      },
+      {
+        "power_density_w_m3": 10.0,
+        "gas_flow_vvm": 0.12,
+        "kla_air_h1": 8.989,
+        "tip_speed_m_s": 1.6577,
+        "mixing_time_s": 11.49,
+        "meets_all_geometry_targets": true
+      },
+      {
+        "power_density_w_m3": 11.0,
+        "gas_flow_vvm": 0.05,
+        "kla_air_h1": 4.906,
+        "tip_speed_m_s": 1.7112,
+        "mixing_time_s": 11.13,
+        "meets_all_geometry_targets": false
+      },
+      {
+        "power_density_w_m3": 11.0,
+        "gas_flow_vvm": 0.08,
+        "kla_air_h1": 7.046,
+        "tip_speed_m_s": 1.7112,
+        "mixing_time_s": 11.13,
+        "meets_all_geometry_targets": true
+      },
+      {
+        "power_density_w_m3": 11.0,
+        "gas_flow_vvm": 0.1,
+        "kla_air_h1": 8.366,
+        "tip_speed_m_s": 1.7112,
+        "mixing_time_s": 11.13,
+        "meets_all_geometry_targets": true
+      },
+      {
+        "power_density_w_m3": 11.0,
+        "gas_flow_vvm": 0.12,
+        "kla_air_h1": 9.627,
+        "tip_speed_m_s": 1.7112,
+        "mixing_time_s": 11.13,
+        "meets_all_geometry_targets": true
+      },
+      {
+        "power_density_w_m3": 12.0,
+        "gas_flow_vvm": 0.05,
+        "kla_air_h1": 5.223,
+        "tip_speed_m_s": 1.7616,
+        "mixing_time_s": 10.81,
+        "meets_all_geometry_targets": false
+      },
+      {
+        "power_density_w_m3": 12.0,
+        "gas_flow_vvm": 0.08,
+        "kla_air_h1": 7.501,
+        "tip_speed_m_s": 1.7616,
+        "mixing_time_s": 10.81,
+        "meets_all_geometry_targets": true
+      },
+      {
+        "power_density_w_m3": 12.0,
+        "gas_flow_vvm": 0.1,
+        "kla_air_h1": 8.907,
+        "tip_speed_m_s": 1.7616,
+        "mixing_time_s": 10.81,
+        "meets_all_geometry_targets": true
+      },
+      {
+        "power_density_w_m3": 12.0,
+        "gas_flow_vvm": 0.12,
+        "kla_air_h1": 10.25,
+        "tip_speed_m_s": 1.7616,
+        "mixing_time_s": 10.81,
+        "meets_all_geometry_targets": true
+      },
+      {
+        "power_density_w_m3": 13.0,
+        "gas_flow_vvm": 0.05,
+        "kla_air_h1": 5.533,
+        "tip_speed_m_s": 1.8092,
+        "mixing_time_s": 10.53,
+        "meets_all_geometry_targets": false
+      },
+      {
+        "power_density_w_m3": 13.0,
+        "gas_flow_vvm": 0.08,
+        "kla_air_h1": 7.946,
+        "tip_speed_m_s": 1.8092,
+        "mixing_time_s": 10.53,
+        "meets_all_geometry_targets": true
+      },
+      {
+        "power_density_w_m3": 13.0,
+        "gas_flow_vvm": 0.1,
+        "kla_air_h1": 9.436,
+        "tip_speed_m_s": 1.8092,
+        "mixing_time_s": 10.53,
+        "meets_all_geometry_targets": true
+      },
+      {
+        "power_density_w_m3": 13.0,
+        "gas_flow_vvm": 0.12,
+        "kla_air_h1": 10.858,
+        "tip_speed_m_s": 1.8092,
+        "mixing_time_s": 10.53,
+        "meets_all_geometry_targets": true
+      },
+      {
+        "power_density_w_m3": 15.0,
+        "gas_flow_vvm": 0.05,
+        "kla_air_h1": 6.134,
+        "tip_speed_m_s": 1.8976,
+        "mixing_time_s": 10.04,
+        "meets_all_geometry_targets": false
+      },
+      {
+        "power_density_w_m3": 15.0,
+        "gas_flow_vvm": 0.08,
+        "kla_air_h1": 8.808,
+        "tip_speed_m_s": 1.8976,
+        "mixing_time_s": 10.04,
+        "meets_all_geometry_targets": true
+      },
+      {
+        "power_density_w_m3": 15.0,
+        "gas_flow_vvm": 0.1,
+        "kla_air_h1": 10.46,
+        "tip_speed_m_s": 1.8976,
+        "mixing_time_s": 10.04,
+        "meets_all_geometry_targets": true
+      },
+      {
+        "power_density_w_m3": 15.0,
+        "gas_flow_vvm": 0.12,
+        "kla_air_h1": 12.036,
+        "tip_speed_m_s": 1.8976,
+        "mixing_time_s": 10.04,
+        "meets_all_geometry_targets": true
+      },
+      {
+        "power_density_w_m3": 18.0,
+        "gas_flow_vvm": 0.05,
+        "kla_air_h1": 6.994,
+        "tip_speed_m_s": 2.0165,
+        "mixing_time_s": 9.44,
+        "meets_all_geometry_targets": false
+      },
+      {
+        "power_density_w_m3": 18.0,
+        "gas_flow_vvm": 0.08,
+        "kla_air_h1": 10.044,
+        "tip_speed_m_s": 2.0165,
+        "mixing_time_s": 9.44,
+        "meets_all_geometry_targets": false
+      },
+      {
+        "power_density_w_m3": 18.0,
+        "gas_flow_vvm": 0.1,
+        "kla_air_h1": 11.927,
+        "tip_speed_m_s": 2.0165,
+        "mixing_time_s": 9.44,
+        "meets_all_geometry_targets": false
+      },
+      {
+        "power_density_w_m3": 18.0,
+        "gas_flow_vvm": 0.12,
+        "kla_air_h1": 13.725,
+        "tip_speed_m_s": 2.0165,
+        "mixing_time_s": 9.44,
+        "meets_all_geometry_targets": false
+      },
+      {
+        "power_density_w_m3": 20.0,
+        "gas_flow_vvm": 0.05,
+        "kla_air_h1": 7.545,
+        "tip_speed_m_s": 2.0886,
+        "mixing_time_s": 9.12,
+        "meets_all_geometry_targets": false
+      },
+      {
+        "power_density_w_m3": 20.0,
+        "gas_flow_vvm": 0.08,
+        "kla_air_h1": 10.836,
+        "tip_speed_m_s": 2.0886,
+        "mixing_time_s": 9.12,
+        "meets_all_geometry_targets": false
+      },
+      {
+        "power_density_w_m3": 20.0,
+        "gas_flow_vvm": 0.1,
+        "kla_air_h1": 12.867,
+        "tip_speed_m_s": 2.0886,
+        "mixing_time_s": 9.12,
+        "meets_all_geometry_targets": false
+      },
+      {
+        "power_density_w_m3": 20.0,
+        "gas_flow_vvm": 0.12,
+        "kla_air_h1": 14.806,
+        "tip_speed_m_s": 2.0886,
+        "mixing_time_s": 9.12,
+        "meets_all_geometry_targets": false
+      },
+      {
+        "power_density_w_m3": 25.0,
+        "gas_flow_vvm": 0.05,
+        "kla_air_h1": 8.861,
+        "tip_speed_m_s": 2.2499,
+        "mixing_time_s": 8.47,
+        "meets_all_geometry_targets": false
+      },
+      {
+        "power_density_w_m3": 25.0,
+        "gas_flow_vvm": 0.08,
+        "kla_air_h1": 12.724,
+        "tip_speed_m_s": 2.2499,
+        "mixing_time_s": 8.47,
+        "meets_all_geometry_targets": false
+      },
+      {
+        "power_density_w_m3": 25.0,
+        "gas_flow_vvm": 0.1,
+        "kla_air_h1": 15.11,
+        "tip_speed_m_s": 2.2499,
+        "mixing_time_s": 8.47,
+        "meets_all_geometry_targets": false
+      },
+      {
+        "power_density_w_m3": 25.0,
+        "gas_flow_vvm": 0.12,
+        "kla_air_h1": 17.387,
+        "tip_speed_m_s": 2.2499,
+        "mixing_time_s": 8.47,
+        "meets_all_geometry_targets": false
+      },
+      {
+        "power_density_w_m3": 35.0,
+        "gas_flow_vvm": 0.05,
+        "kla_air_h1": 11.289,
+        "tip_speed_m_s": 2.5169,
+        "mixing_time_s": 7.57,
+        "meets_all_geometry_targets": false
+      },
+      {
+        "power_density_w_m3": 35.0,
+        "gas_flow_vvm": 0.08,
+        "kla_air_h1": 16.212,
+        "tip_speed_m_s": 2.5169,
+        "mixing_time_s": 7.57,
+        "meets_all_geometry_targets": false
+      },
+      {
+        "power_density_w_m3": 35.0,
+        "gas_flow_vvm": 0.1,
+        "kla_air_h1": 19.251,
+        "tip_speed_m_s": 2.5169,
+        "mixing_time_s": 7.57,
+        "meets_all_geometry_targets": false
+      },
+      {
+        "power_density_w_m3": 35.0,
+        "gas_flow_vvm": 0.12,
+        "kla_air_h1": 22.153,
+        "tip_speed_m_s": 2.5169,
+        "mixing_time_s": 7.57,
+        "meets_all_geometry_targets": false
+      }
+    ]
+  },
+  "prior_sweep_consistency": {
+    "prior_125pt_optimal": {
+      "loading_g_l": 25.0,
+      "power_density_w_m3": 0.1,
+      "perfusion_rate_vvd": 3.0,
+      "final_vcd_cells_ml": 14908179.4
+    },
+    "new_300l_125pt_optimal": {
+      "loading_g_l": 25.0,
+      "power_density_w_m3": 0.5,
+      "perfusion_rate_vvd": 2.0,
+      "final_vcd_cells_ml": 120958584.3
+    },
+    "consistent_directions": {
+      "max_scaffold_loading_optimal": true,
+      "lowest_power_density_grid_optimal": true,
+      "high_perfusion_optimal": true
+    },
+    "legacy_vs_literature_baseline": {
+      "legacy_gpu_sweep_optimal_vcd_cells_ml": 120958584.3,
+      "literature_twin_baseline_vcd_cells_ml": 26633057.48573313,
+      "ratio": 4.542,
+      "reason": "legacy 7-state kernel has unit-inconsistent substrate consumption (cells/mL vs cells/L), fixed kLa=15 h^-1, no pH/CO2/heat and legacy OUR 2e-18 mol/cell/s; extended 300L twin corrects units, uses literature qO2=5.5 pmol/cell/day, O2-pure kLa correlation, pH control and 300L thermal balance"
+    }
+  },
+  "mass_energy_balance": {
+    "closures": {
+      "glucose_mass_balance": {
+        "lhs_g": -638.2881629093977,
+        "rhs_g": -638.2881629093827,
+        "relative_error": 2.351079567393364e-14
+      },
+      "lactate_mass_balance": {
+        "lhs_g": 480.6305714348697,
+        "rhs_g": 480.6305714348691,
+        "relative_error": 1.1826842119324254e-15
+      },
+      "ammonia_mass_balance": {
+        "lhs_g": 9.957212294205204,
+        "rhs_g": 9.957212294205078,
+        "relative_error": 1.266632987937965e-14
+      },
+      "amino_acid_lumped_balance": {
+        "lhs_g": 836.1699504885189,
+        "rhs_g": 836.169950488548,
+        "relative_error": 3.4806118588367404e-14
+      },
+      "oxygen_mass_balance": {
+        "lhs_mmol": 53.580476567886095,
+        "rhs_mmol": 53.58047656758572,
+        "relative_error": 5.60605010175025e-12
+      },
+      "co2_mass_balance": {
+        "lhs_mmol": 219.1931817020166,
+        "rhs_mmol": 219.19318170199017,
+        "relative_error": 1.2058855829835582e-13
+      },
+      "energy_balance": {
+        "lhs_j": -29079.932061858475,
+        "rhs_j": -29079.9320615232,
+        "relative_error": 1.1529467336731633e-11
+      }
+    },
+    "stoichiometric_ratios": {
+      "lactate_per_glucose_g_g": 0.8000000000000015,
+      "expected_lactate_yield": 0.8,
+      "ammonia_per_glucose_g_g": 0.025000000000000046,
+      "expected_ammonia_yield": 0.025,
+      "aa_per_glucose_g_g": 0.10000000000000019,
+      "expected_aa_yield": 0.1,
+      "rq_co2_per_o2_mol_mol": 1.0,
+      "expected_rq": 1.0,
+      "heat_per_o2_j_mol": 459999.9999999991,
+      "expected_heat_per_o2_j_mol": 460000.0
+    },
+    "stoichiometric_checks": {
+      "lactate_yield_close": true,
+      "ammonia_yield_close": true,
+      "aa_yield_close": true,
+      "rq_close": true,
+      "heat_per_o2_close": true
+    },
+    "all_pass": true
+  },
+  "numerical_convergence": {
+    "duration_h": 48.0,
+    "reference": {
+      "dt_h": 1.0,
+      "max_substep_h": 0.05,
+      "final_vcd": 1211273.134769298,
+      "ph_min": 7.180513612485924,
+      "max_lactate": 0.22136206870573255
+    },
+    "substep_0.25": {
+      "final_vcd": 1210662.7938351207,
+      "final_vcd_relative_diff": 0.0005038838199721231,
+      "ph_min_relative_diff": 4.249158053062268e-06,
+      "max_lactate_relative_diff": 0.003011464018387331
+    },
+    "dt_0.5": {
+      "final_vcd": 1211273.134769298,
+      "final_vcd_relative_diff": 0.0,
+      "ph_min_relative_diff": 6.572294406745913e-05,
+      "max_lactate_relative_diff": 0.0
+    }
+  },
+  "determinism": {
+    "repeat_exact": true,
+    "within_batch_exact": true,
+    "across_launch_exact": true,
+    "final_vcd": 760503.7466475741
+  },
+  "sensitivity_uncertainty": {
+    "top_assumptions_by_yield_span": [
+      {
+        "param_id": "mu_max_beefy_r",
+        "config_key": "mu_max_h1",
+        "low": 0.017773004629742187,
+        "high": 0.03381205758829001,
+        "yield_low_cells_ml": 10379611.56717345,
+        "yield_high_cells_ml": 39146491.45001571,
+        "yield_relative_change_low_pct": -61.02,
+        "yield_relative_change_high_pct": 47.014,
+        "yield_span_pct_of_baseline": 108.033,
+        "cost_per_1e9_span_usd": 12.8321,
+        "ph_min_low": 7.179629147797651,
+        "ph_max_high": 7.229371753208833,
+        "min_do_pct_low": 95.0,
+        "min_do_pct_high": 33.94870455292669,
+        "hypoxia_low": false,
+        "hypoxia_high": false
+      },
+      {
+        "param_id": "y_xs_cells_g",
+        "config_key": "y_xs_cells_g",
+        "low": 1600000000.0,
+        "high": 2400000000.0,
+        "yield_low_cells_ml": 24244476.66261203,
+        "yield_high_cells_ml": 28500446.9364336,
+        "yield_relative_change_low_pct": -8.95,
+        "yield_relative_change_high_pct": 7.033,
+        "yield_span_pct_of_baseline": 15.983,
+        "cost_per_1e9_span_usd": 1.1164,
+        "ph_min_low": 7.177065793555982,
+        "ph_max_high": 7.229591638085125,
+        "min_do_pct_low": 95.0,
+        "min_do_pct_high": 95.0,
+        "hypoxia_low": false,
+        "hypoxia_high": false
+      },
+      {
+        "param_id": "y_ls_lactate_g",
+        "config_key": "y_ls_lactate_g",
+        "low": 0.64,
+        "high": 0.96,
+        "yield_low_cells_ml": 27618330.908080917,
+        "yield_high_cells_ml": 25633674.3929755,
+        "yield_relative_change_low_pct": 3.72,
+        "yield_relative_change_high_pct": -3.733,
+        "yield_span_pct_of_baseline": 7.453,
+        "cost_per_1e9_span_usd": 0.5081,
+        "ph_min_low": 7.177537144714001,
+        "ph_max_high": 7.228750121168803,
+        "min_do_pct_low": 95.0,
+        "min_do_pct_high": 95.0,
+        "hypoxia_low": false,
+        "hypoxia_high": false
+      },
+      {
+        "param_id": "y_as_ammonia_g",
+        "config_key": "y_as_ammonia_g",
+        "low": 0.02,
+        "high": 0.03,
+        "yield_low_cells_ml": 27368203.89919936,
+        "yield_high_cells_ml": 25937363.75110628,
+        "yield_relative_change_low_pct": 2.781,
+        "yield_relative_change_high_pct": -2.593,
+        "yield_span_pct_of_baseline": 5.373,
+        "cost_per_1e9_span_usd": 0.3653,
+        "ph_min_low": 7.176536032621571,
+        "ph_max_high": 7.229133030064858,
+        "min_do_pct_low": 95.0,
+        "min_do_pct_high": 95.0,
+        "hypoxia_low": false,
+        "hypoxia_high": false
+      },
+      {
+        "param_id": "scaffold_loading",
+        "config_key": "scaffold_loading_g_l",
+        "low": 9.6,
+        "high": 14.4,
+        "yield_low_cells_ml": 25761974.174380843,
+        "yield_high_cells_ml": 27124130.813778773,
+        "yield_relative_change_low_pct": -3.251,
+        "yield_relative_change_high_pct": 1.864,
+        "yield_span_pct_of_baseline": 5.116,
+        "cost_per_1e9_span_usd": 0.3533,
+        "ph_min_low": 7.177338560779613,
+        "ph_max_high": 7.229592315304952,
+        "min_do_pct_low": 95.0,
+        "min_do_pct_high": 95.0,
+        "hypoxia_low": false,
+        "hypoxia_high": false
+      },
+      {
+        "param_id": "qo2",
+        "config_key": "cell_specific_our_mol_cell_s",
+        "low": 5.092592592592592e-17,
+        "high": 7.63888888888889e-17,
+        "yield_low_cells_ml": 26919121.3017613,
+        "yield_high_cells_ml": 26242357.10740258,
+        "yield_relative_change_low_pct": 1.094,
+        "yield_relative_change_high_pct": -1.447,
+        "yield_span_pct_of_baseline": 2.542,
+        "cost_per_1e9_span_usd": 0.1736,
+        "ph_min_low": 7.176636102402143,
+        "ph_max_high": 7.2295989225329285,
+        "min_do_pct_low": 95.0,
+        "min_do_pct_high": 95.0,
+        "hypoxia_low": false,
+        "hypoxia_high": false
+      }
+    ],
+    "grouped_yield_sensitivity": {
+      "mixed_growth_medium_range": [
+        {
+          "param_id": "mu_max_beefy_r",
+          "yield_span_pct_of_baseline": 108.033
+        }
+      ],
+      "assumption": [
+        {
+          "param_id": "y_xs_cells_g",
+          "yield_span_pct_of_baseline": 15.983
+        },
+        {
+          "param_id": "y_ls_lactate_g",
+          "yield_span_pct_of_baseline": 7.453
+        },
+        {
+          "param_id": "y_as_ammonia_g",
+          "yield_span_pct_of_baseline": 5.373
+        },
+        {
+          "param_id": "power_density_baseline",
+          "yield_span_pct_of_baseline": 1.285
+        },
+        {
+          "param_id": "base_gain",
+          "yield_span_pct_of_baseline": 0.104
+        },
+        {
+          "param_id": "acid_gain",
+          "yield_span_pct_of_baseline": 0.002
+        },
+        {
+          "param_id": "aa_per_glucose",
+          "yield_span_pct_of_baseline": 0.0
+        },
+        {
+          "param_id": "jacket_U",
+          "yield_span_pct_of_baseline": 0.0
+        }
+      ],
+      "repo_model_parameter": [
+        {
+          "param_id": "scaffold_loading",
+          "yield_span_pct_of_baseline": 5.116
+        },
+        {
+          "param_id": "membrane_ox_q_vvd",
+          "yield_span_pct_of_baseline": 0.094
+        }
+      ],
+      "literature_sourced": [
+        {
+          "param_id": "qo2",
+          "yield_span_pct_of_baseline": 2.542
+        },
+        {
+          "param_id": "kla_corr_coeff",
+          "yield_span_pct_of_baseline": 1.444
+        },
+        {
+          "param_id": "media_cost_beefy_r",
+          "yield_span_pct_of_baseline": 0.0
+        }
+      ]
+    },
+    "monte_carlo_distributions": {
+      "final_vcd_cells_ml": {
+        "p5": 2503730.9915915052,
+        "p50": 8404941.807224225,
+        "p95": 25755903.578336358,
+        "mean": 11450934.973916017,
+        "std": 9054392.365969526,
+        "min": 2269576.2852039062,
+        "max": 51427370.84829909
+      },
+      "space_time_yield_cells_l_day": {
+        "p5": 250373099.1591505,
+        "p50": 840494180.7224226,
+        "p95": 2575590357.833636,
+        "mean": 1145093497.3916016,
+        "std": 905439236.5969526,
+        "min": 226957628.5203906,
+        "max": 5142737084.829909
+      },
+      "min_do_pct": {
+        "p5": 0.045454545454545456,
+        "p50": 1.4955864627042805,
+        "p95": 95.0,
+        "mean": 22.107135332730095,
+        "std": 36.110957940291534,
+        "min": 0.045454545454545456,
+        "max": 95.0
+      },
+      "ph_min": {
+        "p5": 7.171219524332048,
+        "p50": 7.17901674735327,
+        "p95": 7.180116012826751,
+        "mean": 7.177709958010583,
+        "std": 0.0029745184064657584,
+        "min": 7.165141310545606,
+        "max": 7.180391511661551
+      },
+      "ph_max": {
+        "p5": 7.2287589858485655,
+        "p50": 7.258996919656094,
+        "p95": 7.302121803410861,
+        "mean": 7.260832208980725,
+        "std": 0.02474870096771532,
+        "min": 7.221535995685913,
+        "max": 7.30475926380273
+      },
+      "max_lactate_g_l": {
+        "p5": 0.13320618840126117,
+        "p50": 0.5584379975534312,
+        "p95": 1.5229022170646505,
+        "mean": 0.685245698308911,
+        "std": 0.5072454459374885,
+        "min": 0.12530119052683783,
+        "max": 2.4061673173716094
+      },
+      "max_ammonia_g_l": {
+        "p5": 0.021130875684703294,
+        "p50": 0.025375164976465345,
+        "p95": 0.07322001109498197,
+        "mean": 0.03613313937996507,
+        "std": 0.019830229642919372,
+        "min": 0.02079821025063935,
+        "max": 0.11018905599154262
+      },
+      "peak_heat_load_w": {
+        "p5": 31.667821159175517,
+        "p50": 189.29372195848424,
+        "p95": 406.15516275945794,
+        "mean": 198.75269037177378,
+        "std": 124.63583713346964,
+        "min": 27.442302071183278,
+        "max": 442.8930846632848
+      },
+      "media_cost_per_batch_usd": {
+        "p5": 54375.0,
+        "p50": 54375.0,
+        "p95": 54375.0,
+        "mean": 54375.0,
+        "std": 0.0,
+        "min": 54375.0,
+        "max": 54375.0
+      },
+      "media_cost_per_1e9_cells_usd": {
+        "p5": 7.053535041403207,
+        "p50": 21.56470063085938,
+        "p95": 72.49651044364302,
+        "mean": 27.846274576672293,
+        "std": 20.61181200405469,
+        "min": 3.5243878310375387,
+        "max": 79.86072166052612
+      }
+    },
+    "variance_attribution_top5": [
+      {
+        "parameter": "power_density_w_m3",
+        "spearman_r2_yield": 0.5366,
+        "spearman_r2_cost_per_cell": 0.5366,
+        "share_of_explained_yield_variance": 0.5282
+      },
+      {
+        "parameter": "mu_max_h1",
+        "spearman_r2_yield": 0.2426,
+        "spearman_r2_cost_per_cell": 0.2426,
+        "share_of_explained_yield_variance": 0.2388
+      },
+      {
+        "parameter": "y_xs_cells_g",
+        "spearman_r2_yield": 0.0899,
+        "spearman_r2_cost_per_cell": 0.0899,
+        "share_of_explained_yield_variance": 0.0885
+      },
+      {
+        "parameter": "aa_per_glucose_g_g",
+        "spearman_r2_yield": 0.0777,
+        "spearman_r2_cost_per_cell": 0.0777,
+        "share_of_explained_yield_variance": 0.0765
+      },
+      {
+        "parameter": "y_ls_lactate_g",
+        "spearman_r2_yield": 0.0449,
+        "spearman_r2_cost_per_cell": 0.0449,
+        "share_of_explained_yield_variance": 0.0442
+      }
+    ],
+    "hypoxia_fraction_mc": 0.7188,
+    "ph_sop_compliance_fraction_mc": 0.4062,
+    "interpretation": "Mixed medium/growth range (Beefy-Eco 20.5 h assumption to Beefy-9 39 h literature) dominates OAT yield span (108%); strictly literature OAT parameters (qO2, kLa correlation) contribute 2.5% and 1.6%; assumption-filled yield/metabolic constants (Y_xs 16.0%, Y_ls 7.5%, Y_as 5.4%, and batch2 kd/Ks/Ka/Ko/Kl) dominate the assumption contribution. In MC across uniform ranges, power density (10-35 W/m3) and growth rate explain ~77% of ranked yield variance; hypoxia occurs in 72% of MC draws."
+  },
+  "proposed_in_silico_evaluation_criteria": {
+    "name": "In-silico literature digital-twin evaluation rubric (wet-lab independent)",
+    "principles": [
+      "Wet-lab absence is an evidence-status label (in_silico_literature_based), not a failure or grade penalty.",
+      "Literature design targets are checked against sources and ranges; conflicts between targets are reported as design findings, not hidden.",
+      "Assumption-filled parameters are explicit with rationale, confidence and plausible range; sensitivity and uncertainty are mandatory outputs.",
+      "Model consistency (CPU/GPU, scale) and conservation closures are mandatory numeric checks."
+    ],
+    "categories": {
+      "C1_parameter_provenance": {
+        "criterion": "literature-sourced parameter share >= 0.35, every parameter has unit/source/confidence/range, assumptions registered",
+        "measured": {
+          "parameter_count": 92,
+          "literature_sourced_share": 0.435,
+          "assumption_count": 39
+        },
+        "pass": true
+      },
+      "C2_literature_design_targets": {
+        "criterion": "all geometry/operating literature targets pass, except explicit conflict flags documented with mitigation",
+        "measured": {
+          "kla_effective_ge_7_h1": true,
+          "kla_air_ge_7_h1": true,
+          "tip_speed_lt_2_m_s": true,
+          "mixing_time_lt_60_s": true,
+          "power_density_in_10_250_w_m3": true,
+          "carrier_local_shear_below_critical": true,
+          "ph_within_sop_7.15_7.25": true,
+          "min_do_ge_20_pct": true,
+          "no_hypoxia": true,
+          "temperature_within_37_pm_0.5": true,
+          "max_co2_below_inhib_5mM": true,
+          "final_vcd_in_literature_1e7_1.3e8": true,
+          "media_cost_below_fbs_120": true,
+          "raw_kolmogorov_target_300um": false
+        },
+        "conflict_flags": [
+          "raw_kolmogorov_target_300um"
+        ],
+        "pass": true
+      },
+      "C3_model_consistency": {
+        "criterion": "CPU vs GPU base twin <1e-3 relative (rounded equal); 50L vs 300L concentration dynamics <1e-3; prior sweep direction consistent",
+        "measured": {
+          "cpu_gpu_relative_diff": 0.0,
+          "cpu_gpu_rounded_equal": true,
+          "gpu_300l_vs_cpu_reference_max_rel_diff": 1.886245949849691e-15,
+          "gpu_300l_vs_cpu_reference_pass": true,
+          "scale_50_300_relative_diff": 3.594509553036049e-05,
+          "sweep_directions": {
+            "max_scaffold_loading_optimal": true,
+            "lowest_power_density_grid_optimal": true,
+            "high_perfusion_optimal": true
+          }
+        },
+        "pass": true
+      },
+      "C4_conservation": {
+        "criterion": "all mass/energy balance closures <1e-6 relative; stoichiometric ratios consistent",
+        "measured": {
+          "max_closure_relative_error": 1.1529467336731633e-11,
+          "stoich_checks": {
+            "lactate_yield_close": true,
+            "ammonia_yield_close": true,
+            "aa_yield_close": true,
+            "rq_close": true,
+            "heat_per_o2_close": true
+          }
+        },
+        "pass": true
+      },
+      "C5_numerical_convergence": {
+        "criterion": "dt 1.0 vs 0.5 and substep 0.05 vs 0.25 differ <2% in yield and <0.5% in pH; determinism exact",
+        "measured": {
+          "duration_h": 48.0,
+          "reference": {
+            "dt_h": 1.0,
+            "max_substep_h": 0.05,
+            "final_vcd": 1211273.134769298,
+            "ph_min": 7.180513612485924,
+            "max_lactate": 0.22136206870573255
+          },
+          "substep_0.25": {
+            "final_vcd": 1210662.7938351207,
+            "final_vcd_relative_diff": 0.0005038838199721231,
+            "ph_min_relative_diff": 4.249158053062268e-06,
+            "max_lactate_relative_diff": 0.003011464018387331
+          },
+          "dt_0.5": {
+            "final_vcd": 1211273.134769298,
+            "final_vcd_relative_diff": 0.0,
+            "ph_min_relative_diff": 6.572294406745913e-05,
+            "max_lactate_relative_diff": 0.0
+          }
+        },
+        "pass": true
+      },
+      "C6_uncertainty_propagation": {
+        "criterion": "OAT sensitivity and Monte Carlo P5/P50/P95 reported; assumption contribution ranked",
+        "measured": {
+          "oat_count": 14,
+          "mc_samples": 64,
+          "yield_p5_p50_p95_M": [
+            2.5037309915915054,
+            8.404941807224226,
+            25.75590357833636
+          ],
+          "cost_p5_p50_p95": [
+            7.053535041403207,
+            21.56470063085938,
+            72.49651044364302
+          ]
+        },
+        "pass": true
+      }
+    },
+    "score": {
+      "passed": 6,
+      "total": 6,
+      "rate": 1.0
+    },
+    "grade": "A",
+    "legacy_cps_comparison": {
+      "legacy_rule": "control/cultivated_meat_pilot_spec.json 7 closed-form checks; raw Kolmogorov 300 um at P/V 35 W/m3 fails; evidence recorded as NOT_WET_LAB_MEASURED -> Grade B (5/7)",
+      "proposed_rule": "replace wet-lab gate with literature target consistency + carrier-protected shear criterion + model/conservation/convergence/uncertainty checks; report raw-target conflict as design flag",
+      "legacy_case_under_proposed_rule": {
+        "raw_kolmogorov_flag": "eta ~73-90 um <300 um at P/V 15-35 W/m3 (design conflict)",
+        "carrier_protected_shear": "local shear ~0.02-0.03 Pa <1.5 Pa critical (safe under macroporous carrier assumption)",
+        "result": "conditional in-silico pass (A) with explicit design flag; wet-lab status recorded separately as in_silico_literature_based"
+      }
+    }
+  },
+  "scenario_checks": {
+    "baseline_perfusion": {
+      "stable_operation": true,
+      "ph_in_sop": true,
+      "yield_ratio_vs_baseline": 1.0,
+      "cost_ratio_vs_baseline": 1.0,
+      "hypoxia": false
+    },
+    "alt_media_beefy_eco": {
+      "stable_operation": true,
+      "ph_in_sop": true,
+      "yield_ratio_vs_baseline": 1.47,
+      "cost_ratio_vs_baseline": 0.1524,
+      "hypoxia": false
+    },
+    "alt_media_blend_recycle50": {
+      "stable_operation": true,
+      "ph_in_sop": true,
+      "yield_ratio_vs_baseline": 1.0639,
+      "cost_ratio_vs_baseline": 0.4029,
+      "hypoxia": false
+    },
+    "alt_fed_batch": {
+      "stable_operation": true,
+      "ph_in_sop": true,
+      "yield_ratio_vs_baseline": 0.3315,
+      "cost_ratio_vs_baseline": 0.208,
+      "hypoxia": false
+    },
+    "alt_no_ph_control": {
+      "stable_operation": false,
+      "ph_in_sop": false,
+      "yield_ratio_vs_baseline": 0.5873,
+      "cost_ratio_vs_baseline": 1.7027,
+      "hypoxia": false
+    },
+    "alt_wide_ph_deadband_0.10": {
+      "stable_operation": false,
+      "ph_in_sop": false,
+      "yield_ratio_vs_baseline": 0.993,
+      "cost_ratio_vs_baseline": 1.007,
+      "hypoxia": false
+    }
+  },
+  "gpu_sweep_check": {
+    "total_points": 125,
+    "safe_fraction": 1.0,
+    "thermal_action": "pause=0, resume=0, abort=False",
+    "kernel_sec_total": 1.107715
+  },
+  "thermal_notes": {
+    "scenarios": "pause=0, resume=0, abort=False",
+    "sensitivity": "pause=0, resume=0, abort=False",
+    "sensitivity_first_attempt": "previous CPU rebuild aborted once at Tctl>=95 C; state preserved and resumed; this GPU rebuild uses HIP kernel chunks and guard (abort=False)",
+    "gpu_sweep": "pause=0, resume=0, abort=False",
+    "validation": "pause=0, resume=0, abort=False"
+  }
+}

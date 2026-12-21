@@ -1,0 +1,2480 @@
+{
+  "schema": "literature_digital_twin.parameter_db.v1",
+  "generated_utc": "2026-12-17T12:39:24Z",
+  "scope": "300 L cultivated-meat (bovine satellite cell) stirred-tank perfusion/fed-batch bioreactor",
+  "parameter_count": 92,
+  "evidence_class_counts": {
+    "literature_measured": 8,
+    "literature_derived": 18,
+    "model_assumption": 39,
+    "design_target": 26,
+    "literature_model": 1
+  },
+  "source_type_counts": {
+    "repo_literature": 2,
+    "public_literature": 24,
+    "repo_evidence": 14,
+    "repo_spec_model": 27,
+    "assumption": 25
+  },
+  "literature_sourced_share": 0.435,
+  "assumption_count": 39,
+  "sources": {
+    "repo_assets": {
+      "reference_library": {
+        "path": "knowledge/reference-library/registry.sqlite",
+        "total_records": 4044,
+        "keyword_hits": {
+          "cultivated": [
+            {
+              "title": "Techno‐economic modeling and assessment of cultivated meat: Impact of production bioreactor scale",
+              "doi": "10.1002/bit.28324",
+              "year": "2023"
+            },
+            {
+              "title": "Recent advances in scaffolding biomaterials for cultivated meat",
+              "doi": "10.1016/j.bioadv.2024.213897",
+              "year": "2024"
+            },
+            {
+              "title": "Coagulation-assisted extrusion 3D-printing of soy and pea protein isolate scaffolds for cultivated meat applications",
+              "doi": "10.1016/j.foodhyd.2026.113193",
+              "year": "2027"
+            },
+            {
+              "title": "Environmental life cycle assessment of recombinant growth factor production for cultivated meat applications",
+              "doi": "10.1016/j.jclepro.2023.138153",
+              "year": "2023"
+            },
+            {
+              "title": "Toward sustainable culture media: Using artificial intelligence to optimize reduced-serum formulations for cultivated meat",
+              "doi": "10.1016/j.scitotenv.2023.164988",
+              "year": "2023"
+            },
+            {
+              "title": "Critical review of cultivated meat from a Nordic perspective",
+              "doi": "10.1016/j.tifs.2024.104336",
+              "year": "2024"
+            }
+          ],
+          "bioreactor": [
+            {
+              "title": "Techno‐economic modeling and assessment of cultivated meat: Impact of production bioreactor scale",
+              "doi": "10.1002/bit.28324",
+              "year": "2023"
+            },
+            {
+              "title": "Fouling in membrane bioreactors used in wastewater treatment",
+              "doi": "10.1016/j.memsci.2006.08.019",
+              "year": "2006"
+            }
+          ],
+          "serum-free": [
+            {
+              "title": "Serum-free cell culture",
+              "doi": "10.1016/0163-7258(92)90056-6",
+              "year": "1992"
+            },
+            {
+              "title": "A simple and robust serum-free media for the proliferation of muscle cells",
+              "doi": "10.1016/j.foodres.2023.113194",
+              "year": "2023"
+            },
+            {
+              "title": "New perspectives on serum-free cell culture: Harnessing microbial resources for innovative media development in food biomanufacturing",
+              "doi": "10.1016/j.foodres.2026.120112",
+              "year": "2026"
+            },
+            {
+              "title": "1. Stout, A. J., Mirliani, A. B., Rittenberg, M. L., et al. (2022). *Simple and effective serum-free medium for sustained expansion of bovine satellite cells for cell cultured meat*. Communications Bi",
+              "doi": "10.1038/s42003-022-03423-8",
+              "year": "2022"
+            },
+            {
+              "title": "Serum-free media for cultivated meat: from cellular mechanisms to cost-effective bioprocess design",
+              "doi": "10.1080/10408398.2026.2645261",
+              "year": "2026"
+            },
+            {
+              "title": "Serum-Free Media Development Strategies for Cultivated Meat: A Machine Learning-Assisted Systematic Scoping Review",
+              "doi": "10.1080/87559129.2026.2711120",
+              "year": "2026"
+            }
+          ],
+          "satellite cell": [
+            {
+              "title": "3. Stout, A. J., Rittenberg, M. L., Shub, M., et al. (2023). *A Beefy-R culture medium: Replacing albumin with rapeseed protein isolates for bovine satellite cell expansion*. Biomaterials, 296, 122092",
+              "doi": "10.1016/j.biomaterials.2023.122092",
+              "year": "2023"
+            },
+            {
+              "title": "Function of the myogenic regulatory factors Myf5, MyoD, Myogenin and MRF4 in skeletal muscle, satellite cells and regenerative myogenesis",
+              "doi": "10.1016/j.semcdb.2017.11.011",
+              "year": "2017"
+            },
+            {
+              "title": "Oil Delivery to Bovine Satellite Cells in Cultivated Meat by Soy Protein Colloidosomes",
+              "doi": "10.1021/acsami.5c09486",
+              "year": "2025"
+            },
+            {
+              "title": "Immortalized Bovine Satellite Cells for Cultured Meat Applications",
+              "doi": "10.1021/acssynbio.3c00216",
+              "year": "2023"
+            },
+            {
+              "title": "1. Stout, A. J., Mirliani, A. B., Rittenberg, M. L., et al. (2022). *Simple and effective serum-free medium for sustained expansion of bovine satellite cells for cell cultured meat*. Communications Bi",
+              "doi": "10.1038/s42003-022-03423-8",
+              "year": "2022"
+            },
+            {
+              "title": "Polyamines enhance satellite cell activation and expression of myogenic regulatory factors",
+              "doi": "10.1096/fasebj.27.1_supplement.1146.7",
+              "year": "2013"
+            }
+          ],
+          "growth factor": [
+            {
+              "title": "Environmental life cycle assessment of recombinant growth factor production for cultivated meat applications",
+              "doi": "10.1016/j.jclepro.2023.138153",
+              "year": "2023"
+            },
+            {
+              "title": "X-Linked Inhibitor of Apoptosis Protein Is an Important Regulator of Vascular Endothelial Growth Factor–Dependent Bovine Aortic Endothelial Cell Survival",
+              "doi": null,
+              "year": "2008"
+            },
+            {
+              "title": "Increased Insulin-like Growth Factor 1 Activity Can Rescue KLE Endometrial-like Cells from Apoptosis",
+              "doi": "10.1007/bf03401835",
+              "year": "2001"
+            },
+            {
+              "title": "Regulation of Cell Apoptosis by Insulin-Like Growth Factor I",
+              "doi": "10.1007/978-1-4615-1371-1_9",
+              "year": "2001"
+            },
+            {
+              "title": "Insulin‐like growth factor I receptor primary structure: comparison with insulin receptor suggests structural determinants that define functional specificity.",
+              "doi": "10.1002/j.1460-2075.1986.tb04528.x",
+              "year": "1986"
+            },
+            {
+              "title": "The insulin‐like growth factor system and sarcomas",
+              "doi": "10.1002/path.2499",
+              "year": "2009"
+            }
+          ],
+          "perfusion": [
+            {
+              "title": "Incremental Prognostic Value of Myocardial Perfusion Single Photon Emission Computed Tomography for the Prediction of Cardiac Death: Differential Stratification for Risk of Cardiac Death and Myocardial Infarction",
+              "doi": "10.1161/01.cir.97.6.535",
+              "year": "1998"
+            },
+            {
+              "title": "Automated quantification of myocardial perfusion SPECT using simplified normal limits",
+              "doi": "10.1016/j.nuclcard.2004.10.006",
+              "year": "2005"
+            },
+            {
+              "title": "Impact of left ventricular function and the extent of ischemia and scar by stress myocardial perfusion imaging on prognosis and therapeutic risk reduction in diabetic patients with coronary artery disease: Results from the Bypass Angioplasty Revascularization Investigation 2 Diabetes (BARI 2D) trial",
+              "doi": "10.1007/s12350-012-9548-3",
+              "year": "2012"
+            },
+            {
+              "title": "Prospective serial evaluation of myocardial perfusion and lipids during the first six months of pravastatin therapy: Coronary artery disease regression single photon emission computed tomography monitoring trial",
+              "doi": "10.1016/s0735-1097(03)00767-8",
+              "year": "2003"
+            },
+            {
+              "title": "Prognostic value of gated myocardial perfusion SPECT",
+              "doi": "10.1016/j.nuclcard.2003.12.004",
+              "year": "2004"
+            },
+            {
+              "title": "Baseline stress myocardial perfusion imaging results and outcomes in patients with stable ischemic heart disease randomized to optimal medical therapy with or without percutaneous coronary intervention",
+              "doi": "10.1016/j.ahj.2012.05.018",
+              "year": "2012"
+            }
+          ],
+          "techno-economic": [
+            {
+              "title": "A scoping review of cultivated meat techno-economic analyses to inform future research directions for scaled-up manufacturing",
+              "doi": "10.1038/s43016-024-01061-3",
+              "year": "2024"
+            },
+            {
+              "title": "Anaerobic digestate management, environmental impacts, and techno-economic challenges",
+              "doi": "10.1016/j.wasman.2021.12.035",
+              "year": "2022"
+            }
+          ]
+        }
+      },
+      "dryalex": {
+        "path": "shared-services/dryalex/store/dryalex.db",
+        "works": 2328,
+        "citations": 2558,
+        "keyword_hits": {
+          "cultivated meat": [
+            {
+              "title": "Integrative multi-omics modeling for cultivated meat production, quality, and safety",
+              "doi": "10.1016/j.tifs.2025.105364",
+              "year": 2025
+            },
+            {
+              "title": "Critical review of cultivated meat from a Nordic perspective",
+              "doi": "10.1016/j.tifs.2024.104336",
+              "year": 2024
+            }
+          ],
+          "bovine": [
+            {
+              "title": "Single-cell analysis of bovine muscle-derived cell types for cultured meat production",
+              "doi": "10.3389/fnut.2023.1212196",
+              "year": 2023
+            },
+            {
+              "title": "Immortalized Bovine Satellite Cells for Cultured Meat Applications",
+              "doi": "10.1021/acssynbio.3c00216",
+              "year": null
+            },
+            {
+              "title": "Simple and effective serum-free medium for sustained expansion of bovine satellite cells for cell cultured meat",
+              "doi": "10.1038/s42003-022-03423-8",
+              "year": null
+            },
+            {
+              "title": "Textured soy protein scaffolds enable the generation of three-dimensional bovine skeletal muscle tissue for cell-based meat",
+              "doi": "10.1038/s43016-020-0046-5",
+              "year": null
+            }
+          ],
+          "satellite cell": [
+            {
+              "title": "Immortalized Bovine Satellite Cells for Cultured Meat Applications",
+              "doi": "10.1021/acssynbio.3c00216",
+              "year": null
+            },
+            {
+              "title": "Simple and effective serum-free medium for sustained expansion of bovine satellite cells for cell cultured meat",
+              "doi": "10.1038/s42003-022-03423-8",
+              "year": null
+            }
+          ],
+          "bioreactor": [],
+          "oxygen transfer": []
+        }
+      },
+      "pangasius_db": {
+        "path": "evidence/pangasius_prisma_hazard_db.sqlite",
+        "identified_records": 384,
+        "core_studies": 42,
+        "bioreactor_process_keyword_hits": 0,
+        "used_for_parameters": false,
+        "reason": "fish/contaminant hazard PRISMA database; no 300 L cell-culture process parameters found"
+      },
+      "repo_evidence": [
+        {
+          "file": "EXP-BIOREACTOR-DIGITAL-TWIN-E2E.json",
+          "id": "EXP-BIOREACTOR-DIGITAL-TWIN-E2E",
+          "grade": null,
+          "sha256": "886fa03acc21d4e97eb2d019546f725737ef52bd1126d1d7d96d57e157faef6d"
+        },
+        {
+          "file": "EXP-CULTIVATED-MEAT-MEDIA-OPTIMIZATION-01.json",
+          "id": "EXP-CULTIVATED-MEAT-MEDIA-OPTIMIZATION-01",
+          "grade": "A",
+          "sha256": "f31d463d84eb0f19047170d8fb8a2810036750d088b0574a4edd1dc4c3c60f80"
+        },
+        {
+          "file": "EXP-CULTIVATED-MEAT-PILOT-01.json",
+          "id": "EXP-CULTIVATED-MEAT-PILOT-01",
+          "grade": "B",
+          "sha256": "cd63730b84d7c79dd3abdbadd6986e3dbeb7b6fd502896cd7f5d7987fc471536"
+        },
+        {
+          "file": "EXP-CULTIVATED-MEAT-SCALEUP-01.json",
+          "id": "EXP-CULTIVATED-MEAT-SCALEUP-01",
+          "grade": "A",
+          "sha256": "845ac6a7a38e46d9c7e7a0ed600ed59d24adf887df5bffb62b60f645755592f9"
+        },
+        {
+          "file": "EXP-FBS-FEDBATCH-SIMULATION-01.json",
+          "id": "EXP-FBS-FEDBATCH-SIMULATION-01",
+          "grade": null,
+          "sha256": "fd4d4a04d7ea154c84e6072ea3da9242d5b41df3e479d6df1d4318275ddf3c23"
+        }
+      ],
+      "repo_specs": [
+        {
+          "file": "bioreactor_digital_twin_spec.json",
+          "sha256": "446db20e19b49ac5763b4761d5796723998bc005b217f3417efd050d39a87902"
+        },
+        {
+          "file": "cell_biomanufacturing_spec.json",
+          "sha256": "87dda6997d1c00098eaa69de09bf5a4865395ec67c420090cac27e38b8a81d3e"
+        },
+        {
+          "file": "cultivated_meat_pilot_spec.json",
+          "sha256": "689f314006975d02e1dca4bbb3a72ab3da4a257f8655e0f0f1e989484c0b9613"
+        },
+        {
+          "file": "fbs_fedbatch_bioreactor_twin_spec.json",
+          "sha256": "49ade736566c55c571bdcfcd769bb386de35f3b0536883af85fdc904d6231bd6"
+        },
+        {
+          "file": "media_optimization_papers_spec.json",
+          "sha256": "0bed8d119950d055e635ae36c16d94695645daeb7fec786211d71876c4ab6da1"
+        },
+        {
+          "file": "media_optimization_papers_spec.json",
+          "sha256": "0bed8d119950d055e635ae36c16d94695645daeb7fec786211d71876c4ab6da1"
+        }
+      ],
+      "prior_125pt_scaleup_sweep": {
+        "grid": {
+          "scaffold_loading_range_g_l": [
+            5.0,
+            10.0,
+            15.0,
+            20.0,
+            25.0
+          ],
+          "power_density_range_w_m3": [
+            0.1,
+            0.5,
+            1.0,
+            1.5,
+            2.0
+          ],
+          "perfusion_rate_range_vvd": [
+            0.5,
+            1.0,
+            1.5,
+            2.0,
+            3.0
+          ],
+          "duration_h": 120.0,
+          "dt_h": 1.0
+        },
+        "optimal_point": {
+          "scaffold_loading_g_l": 25.0,
+          "power_density_w_m3": 0.1,
+          "perfusion_rate_vvd": 3.0,
+          "peak_vcd_cells_ml": 14908179.4,
+          "final_vcd_cells_ml": 14908179.4,
+          "final_viability_pct": 98.0,
+          "total_cells_harvested": 14908179400000.0,
+          "space_time_yield_cells_l_day": 2981635880.0,
+          "medium_consumed_l": 1500.0,
+          "kolmogorov_microscale_um": 316.23,
+          "effective_shear_stress_pa": 0.0608,
+          "shear_damage_occurred": false,
+          "hypoxia_occurred": false,
+          "verdict": "OPTIMAL",
+          "optimization_score": 473.454
+        },
+        "operational_window": {
+          "safe_scaffold_loading_min_max_g_l": [
+            5.0,
+            25.0
+          ],
+          "safe_power_density_min_max_w_m3": [
+            0.1,
+            2.0
+          ],
+          "safe_perfusion_rate_min_max_vvd": [
+            0.5,
+            3.0
+          ],
+          "safe_operating_fraction": 1.0
+        },
+        "sensitivity_analysis": {
+          "scaffold_loading_sensitivity": 0.4286,
+          "power_density_sensitivity": -0.0,
+          "perfusion_rate_sensitivity": 0.026
+        },
+        "total_points": 125
+      },
+      "prior_media_cost_scenarios": {
+        "optimal_candidate": {
+          "blend_autocrine_fraction": 0.35,
+          "component_reduction_fraction": 0.2,
+          "cost_usd_per_l": 10.025,
+          "cost_reduction_vs_beefy_r_pct": 19.8,
+          "cost_reduction_vs_fbs_pct": 91.65,
+          "effective_doubling_time_h": 25.74,
+          "fusion_index": 0.404,
+          "growth_factor_cost_fraction": 0.454,
+          "amino_acid_cost_usd_l": 0.8,
+          "vitamin_cost_usd_l": 0.4,
+          "final_vcd_cells_ml": 43963199.5,
+          "peak_vcd_cells_ml": 43963199.5,
+          "expansion_fold": 87.93,
+          "harvestable_biomass_kg": 6.594,
+          "final_viability_pct": 98.0,
+          "hypoxia_occurred": false,
+          "verdict": "OPTIMAL",
+          "kolmogorov_microscale_um": 177.83,
+          "medium_consumed_l": 75.0,
+          "media_cost_per_batch_usd": 751.88,
+          "yield_ratio_vs_serumfree_baseline": 1.0985,
+          "media_cost_ratio_vs_serumfree_baseline": 0.802
+        },
+        "baseline": {
+          "blend_autocrine_fraction": 0.0,
+          "component_reduction_fraction": 0.0,
+          "cost_usd_per_l": 12.5,
+          "cost_reduction_vs_beefy_r_pct": 0.0,
+          "cost_reduction_vs_fbs_pct": 89.58,
+          "effective_doubling_time_h": 26.6,
+          "fusion_index": 0.48,
+          "growth_factor_cost_fraction": 0.56,
+          "amino_acid_cost_usd_l": 1.0,
+          "vitamin_cost_usd_l": 0.5,
+          "final_vcd_cells_ml": 40022292.2,
+          "peak_vcd_cells_ml": 40022292.2,
+          "final_viability_pct": 98.0,
+          "verdict": "OPTIMAL",
+          "gpu_sec": 0.234901,
+          "medium_consumed_l": 75.0
+        }
+      }
+    },
+    "public_literature": [
+      {
+        "id": "stout2022",
+        "citation": "Stout et al. 2022, Communications Biology",
+        "doi": "10.1038/s42003-022-03423-8",
+        "url": "https://www.nature.com/articles/s42003-022-03423-8",
+        "used_for": "Beefy-9 serum-free medium, bSC average doubling time 39 h"
+      },
+      {
+        "id": "stout2023",
+        "citation": "Stout et al. 2023, Biomaterials 296:122092",
+        "doi": "10.1016/j.biomaterials.2023.122092",
+        "url": "https://doi.org/10.1016/j.biomaterials.2023.122092",
+        "used_for": "Beefy-R medium, bSC average doubling time 26.6 h"
+      },
+      {
+        "id": "gimenez2013",
+        "citation": "Gimenez, Simonet, Malphettes 2013, BMC Proceedings 7(Suppl 6):P49",
+        "doi": "10.1186/1753-6561-7-S6-P49",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3980389",
+        "used_for": "80 L STR kLa correlation kLa[s^-1]=5.53e-2*(P/V)^0.72*Vs^0.77; OTF scale-up strategy"
+      },
+      {
+        "id": "sartorius2013",
+        "citation": "Design space definition for a stirred single-use bioreactor family from 50 to 2000 L, BMC Proceedings 2013",
+        "doi": "10.1186/1753-6561-7-S6-P55",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3980816",
+        "used_for": "mammalian cell STR design space: tip speed <2 m/s, kLa>7 h^-1 (pure O2), t_mix<60 s, P/V 10-250 W/m3"
+      },
+      {
+        "id": "pasitka2024",
+        "citation": "Pasitka-type continuous TFF cultivated meat, Nature Food 2024",
+        "doi": "10.1038/s43016-024-01022-w",
+        "url": "https://www.nature.com/articles/s43016-024-01022-w",
+        "used_for": "perfusion density up to 130e6 cells/mL, medium $0.63/L, 43% w/v biomass, >20 days harvest"
+      },
+      {
+        "id": "negulescu2023",
+        "citation": "Negulescu et al. 2023, Biotechnology and Bioengineering (TEA bioreactor scale)",
+        "doi": "10.1002/bit.28324",
+        "url": "https://onlinelibrary.wiley.com/doi/10.1002/bit.28324",
+        "used_for": "TEA medium cost range $377/L base to $0.24/L best case; high cell density 2e8 cells/mL best case"
+      },
+      {
+        "id": "frontiers2026",
+        "citation": "Decoding cultured meat manufacturing: full process model, Frontiers in Nutrition 2026",
+        "doi": "10.3389/fnut.2026.1844185",
+        "url": "https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2026.1844185/full",
+        "used_for": "max cell density 5e7 cells/mL; 20 h average doubling; 37 C; 50-90% media recycling; cooling demand linked to P/V; 2,000 L seed train"
+      },
+      {
+        "id": "qo2_pmc2011",
+        "citation": "Applications of off-gas mass spectrometry in fed-batch mammalian cell culture (PMC7007916)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7007916",
+        "used_for": "specific qO2 2-20 pmol/cell/day in bioreactors"
+      },
+      {
+        "id": "qo2_pubmed2011",
+        "citation": "Estimating cell specific oxygen uptake and CO2 production rates in perfusion culture (PubMed 21626724)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21626724",
+        "used_for": "qO2 5.14-5.77 pmol/cell/day, qCO2 5.31-6.36 pmol/cell/day, RQ 0.98-1.14"
+      },
+      {
+        "id": "musc_bioreactor_2023",
+        "citation": "Expansion of bovine skeletal muscle stem cells from spinner flasks to benchtop stirred-tank bioreactors up to 38 days (PMC10442166)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10442166",
+        "used_for": "bovine MuSC monolayer doubling ~2.2 days; long-term bioreactor maintenance"
+      },
+      {
+        "id": "brorens2025",
+        "citation": "Brorens et al. 2026, Biotechnology and Bioengineering (Monte Carlo timescale scale-up)",
+        "doi": "10.1002/bit.70308",
+        "url": "https://analyticalsciencejournals.onlinelibrary.wiley.com/doi/10.1002/bit.70308",
+        "used_for": "mixing/oxygen transfer primary limitations; shear protectant (Pluronic F-68) expands design space"
+      },
+      {
+        "id": "wang2026",
+        "citation": "Wang et al. 2026, Bioresource Technology (CFD Kolmogorov scaling review)",
+        "url": "repo:papers/cultivated_meat/CULTIVATED_MEAT_SCALEUP_5PAPERS.json",
+        "used_for": "Kolmogorov eddy criterion, kLa/multiphase oxygen transfer"
+      },
+      {
+        "id": "bodiou2025",
+        "citation": "Bodiou et al. 2025, Biochemical Engineering Journal (bead-to-bead transfer)",
+        "url": "repo:papers/cultivated_meat/CULTIVATED_MEAT_SCALEUP_5PAPERS.json",
+        "used_for": "confluence window 15,000-25,000 cells/cm2, carrier area up to 80 cm2/mL, ~10x expansion"
+      }
+    ]
+  },
+  "parameters": [
+    {
+      "id": "dbl_beefy_r",
+      "category": "growth_metabolism",
+      "name": "Beefy-R bSC doubling time",
+      "value": 26.6,
+      "unit": "h",
+      "plausible_range": [
+        20.5,
+        53.0
+      ],
+      "conditions": "bSC, Beefy-R serum-free, 37 C, pH 7.2",
+      "source": "Stout et al. 2023 Biomaterials abstract; repo evidence EXP-CULTIVATED-MEAT-MEDIA-OPTIMIZATION-01",
+      "source_ref": "doi:10.1016/j.biomaterials.2023.122092",
+      "source_type": "repo_literature",
+      "evidence_class": "literature_measured",
+      "confidence": "high",
+      "used_by": [
+        "twin_300l",
+        "scenarios"
+      ],
+      "notes": "Baseline growth parameter; repo evidence repeats 26.6 h"
+    },
+    {
+      "id": "mu_max_beefy_r",
+      "category": "growth_metabolism",
+      "name": "Maximum specific growth rate (Beefy-R)",
+      "value": 0.026058,
+      "unit": "h^-1",
+      "plausible_range": [
+        0.0131,
+        0.0338
+      ],
+      "conditions": "derived mu=ln2/td, 37 C, pH 7.2",
+      "source": "derived from Stout 2023 doubling 26.6 h",
+      "source_ref": "derived",
+      "source_type": "repo_literature",
+      "evidence_class": "literature_derived",
+      "confidence": "high",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "dbl_beefy_9",
+      "category": "growth_metabolism",
+      "name": "Beefy-9 bSC doubling time",
+      "value": 39.0,
+      "unit": "h",
+      "plausible_range": [
+        35.0,
+        41.0
+      ],
+      "conditions": "bSC, Beefy-9 serum-free",
+      "source": "Stout et al. 2022 Communications Biology; repo evidence",
+      "source_ref": "doi:10.1038/s42003-022-03423-8",
+      "source_type": "public_literature",
+      "evidence_class": "literature_measured",
+      "confidence": "high",
+      "used_by": [
+        "parameter_db"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "dbl_autocrine",
+      "category": "growth_metabolism",
+      "name": "Autocrine-stout-2024 doubling time",
+      "value": 22.0,
+      "unit": "h",
+      "plausible_range": [
+        18.0,
+        26.0
+      ],
+      "conditions": "bSC, autocrine FGF2/Ras medium",
+      "source": "repo evidence EXP-CULTIVATED-MEAT-MEDIA-OPTIMIZATION-01",
+      "source_ref": "evidence/EXP-CULTIVATED-MEAT-MEDIA-OPTIMIZATION-01.json",
+      "source_type": "repo_evidence",
+      "evidence_class": "literature_derived",
+      "confidence": "medium",
+      "used_by": [
+        "scenarios"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "dbl_beefy_eco",
+      "category": "growth_metabolism",
+      "name": "Beefy-Eco candidate doubling time",
+      "value": 20.5,
+      "unit": "h",
+      "plausible_range": [
+        16.0,
+        26.6
+      ],
+      "conditions": "bSC, low-cost plant hydrolysate + small-molecule mitogens",
+      "source": "repo evidence FORMULATIONS drylab_beefy_eco",
+      "source_ref": "evidence/EXP-CULTIVATED-MEAT-MEDIA-OPTIMIZATION-01.json",
+      "source_type": "repo_evidence",
+      "evidence_class": "model_assumption",
+      "confidence": "low",
+      "used_by": [
+        "scenarios"
+      ],
+      "notes": "Internal candidate formulation; not wet-lab validated"
+    },
+    {
+      "id": "dbl_fbs",
+      "category": "growth_metabolism",
+      "name": "20% FBS standard doubling time",
+      "value": 15.0,
+      "unit": "h",
+      "plausible_range": [
+        12.0,
+        20.0
+      ],
+      "conditions": "bSC, 20% FBS",
+      "source": "repo evidence EXP-CULTIVATED-MEAT-MEDIA-OPTIMIZATION-01",
+      "source_ref": "evidence/EXP-CULTIVATED-MEAT-MEDIA-OPTIMIZATION-01.json",
+      "source_type": "repo_evidence",
+      "evidence_class": "literature_derived",
+      "confidence": "medium",
+      "used_by": [
+        "scenarios"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "dbl_musc_monolayer",
+      "category": "growth_metabolism",
+      "name": "Bovine MuSC monolayer doubling time",
+      "value": 52.8,
+      "unit": "h",
+      "plausible_range": [
+        40.0,
+        60.0
+      ],
+      "conditions": "bovine MuSC, low-serum 2D monolayer",
+      "source": "PMC10442166",
+      "source_ref": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10442166",
+      "source_type": "public_literature",
+      "evidence_class": "literature_measured",
+      "confidence": "medium",
+      "used_by": [
+        "parameter_db"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "kd_h1",
+      "category": "growth_metabolism",
+      "name": "Natural cell death rate",
+      "value": 0.0015,
+      "unit": "h^-1",
+      "plausible_range": [
+        0.0005,
+        0.005
+      ],
+      "conditions": "mammalian culture baseline",
+      "source": "drylab_bioreactor_digital_twin.py BioreactorConfig default (uncalibrated example)",
+      "source_ref": "shared-services/libs/drylab_bioreactor_digital_twin.py",
+      "source_type": "repo_spec_model",
+      "evidence_class": "model_assumption",
+      "confidence": "low",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "ks_glucose",
+      "category": "growth_metabolism",
+      "name": "Glucose half-saturation constant",
+      "value": 0.5,
+      "unit": "g/L",
+      "plausible_range": [
+        0.1,
+        1.0
+      ],
+      "conditions": "bSC Monod glucose uptake",
+      "source": "drylab_bioreactor_digital_twin.py default",
+      "source_ref": "shared-services/libs/drylab_bioreactor_digital_twin.py",
+      "source_type": "repo_spec_model",
+      "evidence_class": "model_assumption",
+      "confidence": "low",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "ko_oxygen",
+      "category": "growth_metabolism",
+      "name": "Oxygen half-saturation constant",
+      "value": 0.05,
+      "unit": "mmol/L",
+      "plausible_range": [
+        0.01,
+        0.1
+      ],
+      "conditions": "mammalian culture",
+      "source": "drylab_bioreactor_digital_twin.py default",
+      "source_ref": "shared-services/libs/drylab_bioreactor_digital_twin.py",
+      "source_type": "repo_spec_model",
+      "evidence_class": "model_assumption",
+      "confidence": "low",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "kl_lactate",
+      "category": "growth_metabolism",
+      "name": "Lactate inhibition constant",
+      "value": 3.5,
+      "unit": "g/L",
+      "plausible_range": [
+        2.0,
+        5.0
+      ],
+      "conditions": "mammalian culture",
+      "source": "drylab_bioreactor_digital_twin.py default",
+      "source_ref": "shared-services/libs/drylab_bioreactor_digital_twin.py",
+      "source_type": "repo_spec_model",
+      "evidence_class": "model_assumption",
+      "confidence": "low",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "ka_ammonia",
+      "category": "growth_metabolism",
+      "name": "Ammonia inhibition constant",
+      "value": 0.25,
+      "unit": "g/L",
+      "plausible_range": [
+        0.1,
+        0.5
+      ],
+      "conditions": "mammalian culture",
+      "source": "drylab_bioreactor_digital_twin.py default",
+      "source_ref": "shared-services/libs/drylab_bioreactor_digital_twin.py",
+      "source_type": "repo_spec_model",
+      "evidence_class": "model_assumption",
+      "confidence": "low",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "y_xs_cells_g",
+      "category": "growth_metabolism",
+      "name": "Cell yield on glucose",
+      "value": 2000000000.0,
+      "unit": "cells/g glucose",
+      "plausible_range": [
+        500000000.0,
+        3000000000.0
+      ],
+      "conditions": "adherent bSC microcarrier growth; corrected unit convention (cells/L)",
+      "source": "assumption derived from cell dry weight (0.3-0.5 ng/cell) and 0.2-0.5 g/g biomass yield; legacy base value 2.5e8",
+      "source_ref": "assumption:GROW-01",
+      "source_type": "assumption",
+      "evidence_class": "model_assumption",
+      "confidence": "low",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": "Major assumption affecting glucose demand and lactate; legacy value 2.5e8 differs 8x"
+    },
+    {
+      "id": "y_ls_lactate_g",
+      "category": "growth_metabolism",
+      "name": "Lactate yield on glucose",
+      "value": 0.8,
+      "unit": "g/g",
+      "plausible_range": [
+        0.4,
+        1.0
+      ],
+      "conditions": "glycolytic metabolism; stoichiometric maximum 1.0 g/g (2 lactate/glucose)",
+      "source": "assumption:GROW-02; corrects legacy 1.25 g/g which exceeds stoichiometry",
+      "source_ref": "assumption:GROW-02",
+      "source_type": "assumption",
+      "evidence_class": "model_assumption",
+      "confidence": "low",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "y_as_ammonia_g",
+      "category": "growth_metabolism",
+      "name": "Ammonia yield on glucose",
+      "value": 0.025,
+      "unit": "g/g",
+      "plausible_range": [
+        0.015,
+        0.05
+      ],
+      "conditions": "glutaminolysis proxy",
+      "source": "assumption:GROW-03 (legacy base 0.035)",
+      "source_ref": "assumption:GROW-03",
+      "source_type": "assumption",
+      "evidence_class": "model_assumption",
+      "confidence": "low",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "aa_per_glucose",
+      "category": "growth_metabolism",
+      "name": "Lumped amino-acid consumption per glucose",
+      "value": 0.1,
+      "unit": "g AA/g glucose",
+      "plausible_range": [
+        0.05,
+        0.2
+      ],
+      "conditions": "lumped biomass nitrogen demand",
+      "source": "assumption derived from biomass composition (0.4-0.5 g AA/g biomass) and Yxs",
+      "source_ref": "assumption:AA-01",
+      "source_type": "assumption",
+      "evidence_class": "model_assumption",
+      "confidence": "low",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "qo2",
+      "category": "growth_metabolism",
+      "name": "Specific oxygen uptake rate (literature baseline)",
+      "value": 5.5,
+      "unit": "pmol/cell/day",
+      "plausible_range": [
+        2.0,
+        20.0
+      ],
+      "conditions": "mammalian perfusion culture, 37 C, pH ~6.8-7.0",
+      "source": "PubMed 21626724 (5.14-5.77 pmol/cell/day); PMC7007916 (2-20 range)",
+      "source_ref": "https://pubmed.ncbi.nlm.nih.gov/21626724",
+      "source_type": "public_literature",
+      "evidence_class": "literature_measured",
+      "confidence": "medium",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": "Converted to model units 6.366e-17 mol/cell/s; 32x higher than legacy base-twin 2e-18"
+    },
+    {
+      "id": "qo2_legacy_model",
+      "category": "growth_metabolism",
+      "name": "Legacy base-twin qO2",
+      "value": 2e-18,
+      "unit": "mol/cell/s",
+      "plausible_range": [
+        1e-18,
+        1e-17
+      ],
+      "conditions": "original 50L/surrogate calibration",
+      "source": "drylab_bioreactor_digital_twin.py default",
+      "source_ref": "shared-services/libs/drylab_bioreactor_digital_twin.py",
+      "source_type": "repo_spec_model",
+      "evidence_class": "model_assumption",
+      "confidence": "medium",
+      "used_by": [
+        "validation_legacy_cross_scale"
+      ],
+      "notes": "0.173 pmol/cell/day, below literature 2-20 pmol/cell/day; kept only for legacy cross-scale check"
+    },
+    {
+      "id": "rq",
+      "category": "growth_metabolism",
+      "name": "Respiratory quotient",
+      "value": 1.0,
+      "unit": "mol CO2/mol O2",
+      "plausible_range": [
+        0.85,
+        1.2
+      ],
+      "conditions": "mammalian cell culture, lactate production phase ~1.0",
+      "source": "PubMed 21626724 (RQ 0.98-1.14); PMC7007916",
+      "source_ref": "https://pubmed.ncbi.nlm.nih.gov/21626724",
+      "source_type": "public_literature",
+      "evidence_class": "literature_measured",
+      "confidence": "medium",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "fusion_index_baseline",
+      "category": "growth_metabolism",
+      "name": "Fusion index Beefy-R (quality marker)",
+      "value": 0.48,
+      "unit": "-",
+      "plausible_range": [
+        0.32,
+        0.55
+      ],
+      "conditions": "bSC myotube fusion",
+      "source": "EXP-CULTIVATED-MEAT-MEDIA-OPTIMIZATION-01",
+      "source_ref": "inputs/EXP-CULTIVATED-MEAT-MEDIA-OPTIMIZATION-01.json",
+      "source_type": "repo_evidence",
+      "evidence_class": "literature_derived",
+      "confidence": "medium",
+      "used_by": [
+        "scenarios"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "ph_setpoint",
+      "category": "ph_control",
+      "name": "pH setpoint",
+      "value": 7.2,
+      "unit": "pH",
+      "plausible_range": [
+        7.0,
+        7.4
+      ],
+      "conditions": "mammalian cell culture SOP",
+      "source": "ph_extended_twin / 50L SOP 7.15-7.25",
+      "source_ref": "inputs/ph_extension_scenarios.json",
+      "source_type": "repo_spec_model",
+      "evidence_class": "design_target",
+      "confidence": "medium",
+      "used_by": [
+        "twin_300l",
+        "scenarios"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "ph_deadband",
+      "category": "ph_control",
+      "name": "pH base-feed deadband",
+      "value": 0.02,
+      "unit": "pH",
+      "plausible_range": [
+        0.01,
+        0.05
+      ],
+      "conditions": "pH controller hysteresis",
+      "source": "previous pH-extended model (business_plan_gaps_20261217)",
+      "source_ref": "scripts/ph_extended_twin.py",
+      "source_type": "repo_spec_model",
+      "evidence_class": "design_target",
+      "confidence": "medium",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "ph_sop_low",
+      "category": "ph_control",
+      "name": "pH lower SOP limit",
+      "value": 7.15,
+      "unit": "pH",
+      "plausible_range": [
+        7.1,
+        7.2
+      ],
+      "conditions": "bioreactor control range",
+      "source": "business_plan_gaps_20261217 SOP check",
+      "source_ref": "experiments/business_plan_gaps_20261217/results/ph_extension_scenarios.json",
+      "source_type": "repo_evidence",
+      "evidence_class": "design_target",
+      "confidence": "medium",
+      "used_by": [
+        "validation"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "ph_sop_high",
+      "category": "ph_control",
+      "name": "pH upper SOP limit",
+      "value": 7.25,
+      "unit": "pH",
+      "plausible_range": [
+        7.2,
+        7.3
+      ],
+      "conditions": "bioreactor control range",
+      "source": "business_plan_gaps_20261217 SOP check",
+      "source_ref": "experiments/business_plan_gaps_20261217/results/ph_extension_scenarios.json",
+      "source_type": "repo_evidence",
+      "evidence_class": "design_target",
+      "confidence": "medium",
+      "used_by": [
+        "validation"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "acid_gain",
+      "category": "ph_control",
+      "name": "pH drop per lactate produced",
+      "value": 0.15,
+      "unit": "pH/(g/L)",
+      "plausible_range": [
+        0.05,
+        0.5
+      ],
+      "conditions": "lactate acidification in bicarbonate-buffered medium (~0.3-0.5 pH per few g/L lactate)",
+      "source": "assumption:PH-01; replaces legacy 7.0 pH/(g/L) fitted to unit-inconsistent substrate consumption",
+      "source_ref": "assumption:PH-01",
+      "source_type": "assumption",
+      "evidence_class": "model_assumption",
+      "confidence": "low",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "base_gain",
+      "category": "ph_control",
+      "name": "Base pump pH correction rate (full pump)",
+      "value": 0.2,
+      "unit": "pH/h",
+      "plausible_range": [
+        0.05,
+        0.5
+      ],
+      "conditions": "deadband base feed; must exceed max lactate acidification rate",
+      "source": "assumption:PH-02; legacy 0.03 pH/h could not counter corrected lactate flux",
+      "source_ref": "assumption:PH-02",
+      "source_type": "assumption",
+      "evidence_class": "model_assumption",
+      "confidence": "low",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "ph_sigma",
+      "category": "ph_control",
+      "name": "pH growth-factor width",
+      "value": 0.65,
+      "unit": "pH",
+      "plausible_range": [
+        0.3,
+        1.0
+      ],
+      "conditions": "growth optimum 7.2",
+      "source": "pH-extended model assumption",
+      "source_ref": "experiments/business_plan_gaps_20261217/scripts/ph_extended_twin.py",
+      "source_type": "assumption",
+      "evidence_class": "model_assumption",
+      "confidence": "low",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "ph_growth_optimum",
+      "category": "ph_control",
+      "name": "pH growth optimum",
+      "value": 7.2,
+      "unit": "pH",
+      "plausible_range": [
+        7.0,
+        7.4
+      ],
+      "conditions": "mammalian cells",
+      "source": "bioreactor control standard",
+      "source_ref": "control/bioreactor_digital_twin_spec.json",
+      "source_type": "repo_spec_model",
+      "evidence_class": "design_target",
+      "confidence": "medium",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "do_star_air",
+      "category": "oxygen_co2",
+      "name": "DO solubility at 37 C, air",
+      "value": 0.22,
+      "unit": "mmol/L",
+      "plausible_range": [
+        0.18,
+        0.25
+      ],
+      "conditions": "37 C, 1 atm air, medium salinity 9 g/L",
+      "source": "drylab_bioreactor_digital_twin.py default; Henry law",
+      "source_ref": "shared-services/libs/drylab_bioreactor_digital_twin.py",
+      "source_type": "repo_spec_model",
+      "evidence_class": "literature_derived",
+      "confidence": "medium",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "o2_gas_fraction",
+      "category": "oxygen_co2",
+      "name": "Sparge gas O2 fraction (pure O2)",
+      "value": 1.0,
+      "unit": "-",
+      "plausible_range": [
+        0.21,
+        1.0
+      ],
+      "conditions": "design space assumes pure O2 supply at high density",
+      "source": "Sartorius 2013 BMC Proc (kLa>7 h^-1, pure O2 assumed)",
+      "source_ref": "doi:10.1186/1753-6561-7-S6-P55",
+      "source_type": "public_literature",
+      "evidence_class": "design_target",
+      "confidence": "medium",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "kla_design_min",
+      "category": "oxygen_co2",
+      "name": "Minimum kLa design target",
+      "value": 7.0,
+      "unit": "h^-1",
+      "plausible_range": [
+        7.0,
+        20.0
+      ],
+      "conditions": "mammalian STR, pure O2",
+      "source": "Sartorius 2013 BMC Proc design space",
+      "source_ref": "doi:10.1186/1753-6561-7-S6-P55",
+      "source_type": "public_literature",
+      "evidence_class": "design_target",
+      "confidence": "high",
+      "used_by": [
+        "validation"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "kla_floor",
+      "category": "oxygen_co2",
+      "name": "kLa floor used in twin",
+      "value": 8.0,
+      "unit": "h^-1",
+      "plausible_range": [
+        5.0,
+        15.0
+      ],
+      "conditions": "minimum effective oxygen transfer",
+      "source": "base twin floor",
+      "source_ref": "shared-services/libs/drylab_bioreactor_digital_twin.py",
+      "source_type": "repo_spec_model",
+      "evidence_class": "design_target",
+      "confidence": "low",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "membrane_ox_q_vvd",
+      "category": "oxygen_co2",
+      "name": "External membrane oxygenator recirculation",
+      "value": 8.0,
+      "unit": "VVD",
+      "plausible_range": [
+        4.0,
+        12.0
+      ],
+      "conditions": "ATF loop oxygenation",
+      "source": "drylab_bioreactor_digital_twin.py default",
+      "source_ref": "shared-services/libs/drylab_bioreactor_digital_twin.py",
+      "source_type": "repo_spec_model",
+      "evidence_class": "model_assumption",
+      "confidence": "low",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "membrane_ox_do_mg_l",
+      "category": "oxygen_co2",
+      "name": "Membrane oxygenator outlet DO",
+      "value": 38.0,
+      "unit": "mg/L",
+      "plausible_range": [
+        30.0,
+        45.0
+      ],
+      "conditions": "oxygenator loop",
+      "source": "drylab_bioreactor_digital_twin.py default",
+      "source_ref": "shared-services/libs/drylab_bioreactor_digital_twin.py",
+      "source_type": "repo_spec_model",
+      "evidence_class": "model_assumption",
+      "confidence": "low",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "co2_kla_ratio",
+      "category": "oxygen_co2",
+      "name": "kLa(CO2)/kLa(O2) ratio",
+      "value": 0.9,
+      "unit": "-",
+      "plausible_range": [
+        0.7,
+        1.2
+      ],
+      "conditions": "CO2 stripping assumption",
+      "source": "assumption:CO2-01",
+      "source_ref": "assumption:CO2-01",
+      "source_type": "assumption",
+      "evidence_class": "model_assumption",
+      "confidence": "low",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "co2_star",
+      "category": "oxygen_co2",
+      "name": "Dissolved CO2 at gas equilibrium",
+      "value": 0.02,
+      "unit": "mmol/L",
+      "plausible_range": [
+        0.01,
+        0.05
+      ],
+      "conditions": "air/pure O2 sparge, low gas pCO2",
+      "source": "assumption:CO2-02",
+      "source_ref": "assumption:CO2-02",
+      "source_type": "assumption",
+      "evidence_class": "model_assumption",
+      "confidence": "low",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "co2_inhib",
+      "category": "oxygen_co2",
+      "name": "pCO2 growth inhibition midpoint",
+      "value": 5.0,
+      "unit": "mmol/L",
+      "plausible_range": [
+        2.5,
+        10.0
+      ],
+      "conditions": "~150 mmHg pCO2 (Henry 0.03 mM/mmHg)",
+      "source": "assumption:CO2-03",
+      "source_ref": "assumption:CO2-03",
+      "source_type": "assumption",
+      "evidence_class": "model_assumption",
+      "confidence": "low",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "min_do_target",
+      "category": "oxygen_co2",
+      "name": "Minimum DO design target",
+      "value": 20.0,
+      "unit": "% air saturation",
+      "plausible_range": [
+        10.0,
+        40.0
+      ],
+      "conditions": "mammalian culture acceptance",
+      "source": "control/fbs_fedbatch_bioreactor_twin_spec.json acceptance_criteria",
+      "source_ref": "inputs/fbs_fedbatch_bioreactor_twin_spec.json",
+      "source_type": "repo_spec_model",
+      "evidence_class": "design_target",
+      "confidence": "medium",
+      "used_by": [
+        "validation"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "kla_corr_coeff",
+      "category": "mass_transfer_mixing_shear",
+      "name": "kLa correlation coefficient C",
+      "value": 0.0553,
+      "unit": "s^-1 form",
+      "plausible_range": [
+        0.04,
+        0.07
+      ],
+      "conditions": "80 L STR, elephant ear impellers, chemically defined medium",
+      "source": "Gimenez 2013 BMC Proc (80 L: kLa[s^-1]=5.53e-2*(P/V)^0.72*Vs^0.77)",
+      "source_ref": "doi:10.1186/1753-6561-7-S6-P49",
+      "source_type": "public_literature",
+      "evidence_class": "literature_measured",
+      "confidence": "medium",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": "correlation measured at 80 L; extrapolated to 300 L"
+    },
+    {
+      "id": "kla_corr_alpha",
+      "category": "mass_transfer_mixing_shear",
+      "name": "kLa P/V exponent alpha",
+      "value": 0.72,
+      "unit": "-",
+      "plausible_range": [
+        0.28,
+        0.77
+      ],
+      "conditions": "80 L STR; 2 L=0.28, 10 L=0.55",
+      "source": "Gimenez 2013 BMC Proc",
+      "source_ref": "doi:10.1186/1753-6561-7-S6-P49",
+      "source_type": "public_literature",
+      "evidence_class": "literature_measured",
+      "confidence": "medium",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "kla_corr_beta",
+      "category": "mass_transfer_mixing_shear",
+      "name": "kLa superficial velocity exponent beta",
+      "value": 0.77,
+      "unit": "-",
+      "plausible_range": [
+        0.59,
+        0.77
+      ],
+      "conditions": "80 L STR; 2 L=0.59, 10 L=0.67",
+      "source": "Gimenez 2013 BMC Proc",
+      "source_ref": "doi:10.1186/1753-6561-7-S6-P49",
+      "source_type": "public_literature",
+      "evidence_class": "literature_measured",
+      "confidence": "medium",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "working_volume",
+      "category": "mass_transfer_mixing_shear",
+      "name": "300 L train working volume",
+      "value": 300.0,
+      "unit": "L",
+      "plausible_range": [
+        250.0,
+        300.0
+      ],
+      "conditions": "production/seed bioreactor scale",
+      "source": "user directive 300 L; control scaled from 50L/1000L specs",
+      "source_ref": "control/bioreactor_digital_twin_spec.json",
+      "source_type": "repo_spec_model",
+      "evidence_class": "design_target",
+      "confidence": "high",
+      "used_by": [
+        "twin_300l",
+        "scenarios"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "vessel_volume",
+      "category": "mass_transfer_mixing_shear",
+      "name": "Vessel volume (300 L working)",
+      "value": 350.0,
+      "unit": "L",
+      "plausible_range": [
+        340.0,
+        400.0
+      ],
+      "conditions": "working/vessel ratio ~0.86",
+      "source": "assumption:GEOM-01 (fill 80-90% typical)",
+      "source_ref": "assumption:GEOM-01",
+      "source_type": "assumption",
+      "evidence_class": "model_assumption",
+      "confidence": "medium",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "aspect_ratio",
+      "category": "mass_transfer_mixing_shear",
+      "name": "Tank height/diameter ratio",
+      "value": 2.0,
+      "unit": "-",
+      "plausible_range": [
+        1.5,
+        2.5
+      ],
+      "conditions": "stirred tank",
+      "source": "assumption:GEOM-02 typical STR",
+      "source_ref": "assumption:GEOM-02",
+      "source_type": "assumption",
+      "evidence_class": "model_assumption",
+      "confidence": "medium",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "impeller_d_ratio",
+      "category": "mass_transfer_mixing_shear",
+      "name": "Impeller/tank diameter ratio",
+      "value": 0.3333333333333333,
+      "unit": "-",
+      "plausible_range": [
+        0.25,
+        0.4
+      ],
+      "conditions": "elephant ear low-shear axial impeller",
+      "source": "assumption:GEOM-03",
+      "source_ref": "assumption:GEOM-03",
+      "source_type": "assumption",
+      "evidence_class": "model_assumption",
+      "confidence": "low",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "impeller_power_number",
+      "category": "mass_transfer_mixing_shear",
+      "name": "Impeller power number Np",
+      "value": 0.5,
+      "unit": "-",
+      "plausible_range": [
+        0.3,
+        1.0
+      ],
+      "conditions": "axial elephant-ear type impeller",
+      "source": "assumption:GEOM-04 (axial impellers typically 0.3-0.6)",
+      "source_ref": "assumption:GEOM-04",
+      "source_type": "assumption",
+      "evidence_class": "model_assumption",
+      "confidence": "low",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "mixing_number",
+      "category": "mass_transfer_mixing_shear",
+      "name": "Mixing number N*t_mix",
+      "value": 30.0,
+      "unit": "-",
+      "plausible_range": [
+        20.0,
+        60.0
+      ],
+      "conditions": "turbulent STR, decolourization mixing time",
+      "source": "assumption:MIX-01 standard STR range 20-60",
+      "source_ref": "assumption:MIX-01",
+      "source_type": "assumption",
+      "evidence_class": "model_assumption",
+      "confidence": "medium",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "gas_flow_vvm",
+      "category": "mass_transfer_mixing_shear",
+      "name": "Sparge gas flow rate",
+      "value": 0.08,
+      "unit": "vvm",
+      "plausible_range": [
+        0.02,
+        0.15
+      ],
+      "conditions": "300 L STR; Sartorius characterization at 0.1 vvm",
+      "source": "Sartorius 2013; assumption for 300 L",
+      "source_ref": "doi:10.1186/1753-6561-7-S6-P55",
+      "source_type": "public_literature",
+      "evidence_class": "design_target",
+      "confidence": "medium",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "power_density_baseline",
+      "category": "mass_transfer_mixing_shear",
+      "name": "Baseline agitation P/V",
+      "value": 15.0,
+      "unit": "W/m3",
+      "plausible_range": [
+        10.0,
+        35.0
+      ],
+      "conditions": "low-shear elephant ear STR design window",
+      "source": "Sartorius 2013 design space P/V 10-250 W/m3; pilot spec max 35 W/m3",
+      "source_ref": "doi:10.1186/1753-6561-7-S6-P55",
+      "source_type": "public_literature",
+      "evidence_class": "design_target",
+      "confidence": "medium",
+      "used_by": [
+        "twin_300l",
+        "scenarios"
+      ],
+      "notes": "Lower bound 10 W/m3 from design-space minimum; 15 chosen so tip speed <2 m/s"
+    },
+    {
+      "id": "pv_design_min",
+      "category": "mass_transfer_mixing_shear",
+      "name": "P/V design lower bound",
+      "value": 10.0,
+      "unit": "W/m3",
+      "plausible_range": [
+        5.0,
+        15.0
+      ],
+      "conditions": "mammalian STR design space",
+      "source": "Sartorius 2013",
+      "source_ref": "doi:10.1186/1753-6561-7-S6-P55",
+      "source_type": "public_literature",
+      "evidence_class": "design_target",
+      "confidence": "medium",
+      "used_by": [
+        "validation"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "pv_design_max",
+      "category": "mass_transfer_mixing_shear",
+      "name": "P/V design upper bound",
+      "value": 250.0,
+      "unit": "W/m3",
+      "plausible_range": [
+        100.0,
+        300.0
+      ],
+      "conditions": "mammalian STR design space",
+      "source": "Sartorius 2013",
+      "source_ref": "doi:10.1186/1753-6561-7-S6-P55",
+      "source_type": "public_literature",
+      "evidence_class": "design_target",
+      "confidence": "medium",
+      "used_by": [
+        "validation"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "tip_speed_max",
+      "category": "mass_transfer_mixing_shear",
+      "name": "Tip speed design maximum",
+      "value": 2.0,
+      "unit": "m/s",
+      "plausible_range": [
+        1.5,
+        2.5
+      ],
+      "conditions": "moderate shear design space",
+      "source": "Sartorius 2013",
+      "source_ref": "doi:10.1186/1753-6561-7-S6-P55",
+      "source_type": "public_literature",
+      "evidence_class": "design_target",
+      "confidence": "high",
+      "used_by": [
+        "validation"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "mixing_time_max",
+      "category": "mass_transfer_mixing_shear",
+      "name": "Mixing time design maximum",
+      "value": 60.0,
+      "unit": "s",
+      "plausible_range": [
+        30.0,
+        120.0
+      ],
+      "conditions": "homogeneity design space",
+      "source": "Sartorius 2013",
+      "source_ref": "doi:10.1186/1753-6561-7-S6-P55",
+      "source_type": "public_literature",
+      "evidence_class": "design_target",
+      "confidence": "high",
+      "used_by": [
+        "validation"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "kolmogorov_target",
+      "category": "mass_transfer_mixing_shear",
+      "name": "Kolmogorov eddy target",
+      "value": 300.0,
+      "unit": "µm",
+      "plausible_range": [
+        200.0,
+        300.0
+      ],
+      "conditions": "pilot blueprint target (carrier 150-200 um)",
+      "source": "control/cultivated_meat_pilot_spec.json",
+      "source_ref": "inputs/cultivated_meat_pilot_spec.json",
+      "source_type": "repo_spec_model",
+      "evidence_class": "design_target",
+      "confidence": "medium",
+      "used_by": [
+        "validation"
+      ],
+      "notes": "Strict target implies P/V <= ~0.12 W/m3; conflicts with mixing/aeration; resolved by macroporous carrier shielding criterion"
+    },
+    {
+      "id": "kinematic_viscosity",
+      "category": "mass_transfer_mixing_shear",
+      "name": "Kinematic viscosity of medium",
+      "value": 1e-06,
+      "unit": "m2/s",
+      "plausible_range": [
+        7e-07,
+        1.3e-06
+      ],
+      "conditions": "37 C aqueous medium",
+      "source": "assumption:FLUID-01 (water at 37 C ~0.7e-6)",
+      "source_ref": "assumption:FLUID-01",
+      "source_type": "assumption",
+      "evidence_class": "model_assumption",
+      "confidence": "medium",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "density_kg_m3",
+      "category": "mass_transfer_mixing_shear",
+      "name": "Medium density",
+      "value": 1000.0,
+      "unit": "kg/m3",
+      "plausible_range": [
+        990.0,
+        1030.0
+      ],
+      "conditions": "37 C aqueous medium",
+      "source": "assumption:FLUID-02",
+      "source_ref": "assumption:FLUID-02",
+      "source_type": "assumption",
+      "evidence_class": "model_assumption",
+      "confidence": "medium",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "carrier_diameter",
+      "category": "mass_transfer_mixing_shear",
+      "name": "Microcarrier diameter",
+      "value": [
+        150.0,
+        200.0
+      ],
+      "unit": "µm",
+      "plausible_range": [
+        150.0,
+        200.0
+      ],
+      "conditions": "macroporous gelatin microcarrier",
+      "source": "control/cultivated_meat_pilot_spec.json; scaffold library",
+      "source_ref": "inputs/cultivated_meat_pilot_spec.json",
+      "source_type": "repo_spec_model",
+      "evidence_class": "design_target",
+      "confidence": "medium",
+      "used_by": [
+        "validation"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "carrier_shield",
+      "category": "mass_transfer_mixing_shear",
+      "name": "Macroporous shear shielding factor",
+      "value": 0.85,
+      "unit": "-",
+      "plausible_range": [
+        0.7,
+        0.95
+      ],
+      "conditions": "macroporous microcarrier",
+      "source": "drylab_bioreactor_digital_twin.py SCAFFOLD_LIBRARY",
+      "source_ref": "shared-services/libs/drylab_bioreactor_digital_twin.py",
+      "source_type": "repo_spec_model",
+      "evidence_class": "model_assumption",
+      "confidence": "medium",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "critical_shear",
+      "category": "mass_transfer_mixing_shear",
+      "name": "Carrier critical shear stress",
+      "value": 1.5,
+      "unit": "Pa",
+      "plausible_range": [
+        0.8,
+        2.5
+      ],
+      "conditions": "macroporous microcarrier",
+      "source": "drylab_bioreactor_digital_twin.py SCAFFOLD_LIBRARY",
+      "source_ref": "shared-services/libs/drylab_bioreactor_digital_twin.py",
+      "source_type": "repo_spec_model",
+      "evidence_class": "model_assumption",
+      "confidence": "medium",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "scaffold_loading",
+      "category": "mass_transfer_mixing_shear",
+      "name": "Microcarrier loading",
+      "value": 12.0,
+      "unit": "g/L",
+      "plausible_range": [
+        5.0,
+        25.0
+      ],
+      "conditions": "macroporous carrier 12,000 cm2/g",
+      "source": "drylab_bioreactor_digital_twin.py default; 125-pt sweep range",
+      "source_ref": "shared-services/libs/drylab_bioreactor_digital_twin.py",
+      "source_type": "repo_spec_model",
+      "evidence_class": "design_target",
+      "confidence": "medium",
+      "used_by": [
+        "twin_300l",
+        "sweep"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "carrier_ssa",
+      "category": "mass_transfer_mixing_shear",
+      "name": "Carrier specific surface area",
+      "value": 12000.0,
+      "unit": "cm2/g",
+      "plausible_range": [
+        8000.0,
+        16000.0
+      ],
+      "conditions": "macroporous microcarrier",
+      "source": "drylab_bioreactor_digital_twin.py SCAFFOLD_LIBRARY",
+      "source_ref": "shared-services/libs/drylab_bioreactor_digital_twin.py",
+      "source_type": "repo_spec_model",
+      "evidence_class": "model_assumption",
+      "confidence": "medium",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "cell_capacity",
+      "category": "mass_transfer_mixing_shear",
+      "name": "Cell capacity per carrier area",
+      "value": 250000.0,
+      "unit": "cells/cm2",
+      "plausible_range": [
+        150000.0,
+        300000.0
+      ],
+      "conditions": "macroporous carrier confluence",
+      "source": "drylab_bioreactor_digital_twin.py SCAFFOLD_LIBRARY",
+      "source_ref": "shared-services/libs/drylab_bioreactor_digital_twin.py",
+      "source_type": "repo_spec_model",
+      "evidence_class": "model_assumption",
+      "confidence": "medium",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "cp_water",
+      "category": "heat_transfer",
+      "name": "Medium specific heat",
+      "value": 4180.0,
+      "unit": "J/kg/K",
+      "plausible_range": [
+        3800.0,
+        4200.0
+      ],
+      "conditions": "aqueous medium ~ water",
+      "source": "assumption:HEAT-01",
+      "source_ref": "assumption:HEAT-01",
+      "source_type": "assumption",
+      "evidence_class": "model_assumption",
+      "confidence": "medium",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "jacket_U",
+      "category": "heat_transfer",
+      "name": "Jacket overall heat transfer coefficient",
+      "value": 500.0,
+      "unit": "W/m2/K",
+      "plausible_range": [
+        300.0,
+        800.0
+      ],
+      "conditions": "stainless steel jacket, water coolant",
+      "source": "assumption:HEAT-02 typical mammalian bioreactor jacket",
+      "source_ref": "assumption:HEAT-02",
+      "source_type": "assumption",
+      "evidence_class": "model_assumption",
+      "confidence": "low",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "coolant_temp",
+      "category": "heat_transfer",
+      "name": "Coolant temperature",
+      "value": 25.0,
+      "unit": "C",
+      "plausible_range": [
+        15.0,
+        30.0
+      ],
+      "conditions": "chilled water loop",
+      "source": "assumption:HEAT-03",
+      "source_ref": "assumption:HEAT-03",
+      "source_type": "assumption",
+      "evidence_class": "model_assumption",
+      "confidence": "medium",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "heat_per_mol_o2",
+      "category": "heat_transfer",
+      "name": "Metabolic heat per mol O2 consumed",
+      "value": 460000.0,
+      "unit": "J/mol",
+      "plausible_range": [
+        420000.0,
+        480000.0
+      ],
+      "conditions": "aerobic respiration enthalpy",
+      "source": "literature thermodynamic value ~460 kJ/mol O2 (assumption:HEAT-04)",
+      "source_ref": "assumption:HEAT-04",
+      "source_type": "assumption",
+      "evidence_class": "model_assumption",
+      "confidence": "medium",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "temperature",
+      "category": "heat_transfer",
+      "name": "Culture temperature",
+      "value": 37.0,
+      "unit": "C",
+      "plausible_range": [
+        37.0,
+        37.0
+      ],
+      "conditions": "mammalian cell culture standard",
+      "source": "Frontiers 2026 process model Table; bioreactor specs",
+      "source_ref": "https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2026.1844185/full",
+      "source_type": "public_literature",
+      "evidence_class": "design_target",
+      "confidence": "high",
+      "used_by": [
+        "twin_300l",
+        "validation"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "cooling_bottleneck_scale",
+      "category": "heat_transfer",
+      "name": "Cooling duty at large scale",
+      "value": 80.79,
+      "unit": "kW",
+      "plausible_range": [
+        30.0,
+        130.0
+      ],
+      "conditions": "20,000 L media preparation cooling; agitation heat scales with P/V",
+      "source": "Frontiers 2026 process model results (30.86-80.79 kW cooling)",
+      "source_ref": "https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2026.1844185/full",
+      "source_type": "public_literature",
+      "evidence_class": "literature_model",
+      "confidence": "medium",
+      "used_by": [
+        "validation"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "media_cost_beefy_r",
+      "category": "media_supply_cost",
+      "name": "Beefy-R medium cost",
+      "value": 12.5,
+      "unit": "USD/L",
+      "plausible_range": [
+        8.0,
+        20.0
+      ],
+      "conditions": "serum-free Beefy-R",
+      "source": "repo evidence EXP-CULTIVATED-MEAT-MEDIA-OPTIMIZATION-01",
+      "source_ref": "inputs/EXP-CULTIVATED-MEAT-MEDIA-OPTIMIZATION-01.json",
+      "source_type": "repo_evidence",
+      "evidence_class": "literature_derived",
+      "confidence": "medium",
+      "used_by": [
+        "twin_300l",
+        "scenarios"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "media_cost_beefy_eco",
+      "category": "media_supply_cost",
+      "name": "Beefy-Eco candidate medium cost",
+      "value": 2.8,
+      "unit": "USD/L",
+      "plausible_range": [
+        2.0,
+        8.0
+      ],
+      "conditions": "candidate low-cost SFM",
+      "source": "repo evidence EXP-CULTIVATED-MEAT-MEDIA-OPTIMIZATION-01",
+      "source_ref": "inputs/EXP-CULTIVATED-MEAT-MEDIA-OPTIMIZATION-01.json",
+      "source_type": "repo_evidence",
+      "evidence_class": "model_assumption",
+      "confidence": "low",
+      "used_by": [
+        "scenarios"
+      ],
+      "notes": "Internal candidate; not validated"
+    },
+    {
+      "id": "media_cost_autocrine",
+      "category": "media_supply_cost",
+      "name": "Autocrine medium cost",
+      "value": 8.0,
+      "unit": "USD/L",
+      "plausible_range": [
+        5.0,
+        12.5
+      ],
+      "conditions": "autocrine FGF2/Ras medium",
+      "source": "repo evidence EXP-CULTIVATED-MEAT-MEDIA-OPTIMIZATION-01",
+      "source_ref": "inputs/EXP-CULTIVATED-MEAT-MEDIA-OPTIMIZATION-01.json",
+      "source_type": "repo_evidence",
+      "evidence_class": "literature_derived",
+      "confidence": "medium",
+      "used_by": [
+        "scenarios"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "media_cost_fbs",
+      "category": "media_supply_cost",
+      "name": "20% FBS medium cost",
+      "value": 120.0,
+      "unit": "USD/L",
+      "plausible_range": [
+        80.0,
+        377.0
+      ],
+      "conditions": "serum-containing medium; TEA base case $377/L",
+      "source": "repo evidence; Negulescu 2023 TEA",
+      "source_ref": "inputs/EXP-CULTIVATED-MEAT-MEDIA-OPTIMIZATION-01.json",
+      "source_type": "repo_evidence",
+      "evidence_class": "literature_derived",
+      "confidence": "medium",
+      "used_by": [
+        "scenarios"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "media_cost_optimistic",
+      "category": "media_supply_cost",
+      "name": "Optimistic large-scale medium cost",
+      "value": 0.24,
+      "unit": "USD/L",
+      "plausible_range": [
+        0.24,
+        2.8
+      ],
+      "conditions": "TEA best case 20,000 L; Nature Food demo $0.63/L",
+      "source": "Negulescu 2023; Nature Food 2024",
+      "source_ref": "https://www.nature.com/articles/s43016-024-01022-w",
+      "source_type": "public_literature",
+      "evidence_class": "literature_derived",
+      "confidence": "medium",
+      "used_by": [
+        "validation"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "media_cost_blend",
+      "category": "media_supply_cost",
+      "name": "Blended media cost from prior feature 4",
+      "value": 10.025,
+      "unit": "USD/L",
+      "plausible_range": [
+        8.0,
+        12.5
+      ],
+      "conditions": "35% autocrine + 20% component reduction",
+      "source": "business_plan_gaps_20261217 media_cost_scenarios.json",
+      "source_ref": "inputs/media_cost_scenarios.json",
+      "source_type": "repo_evidence",
+      "evidence_class": "literature_derived",
+      "confidence": "medium",
+      "used_by": [
+        "scenarios"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "media_recycling",
+      "category": "media_supply_cost",
+      "name": "Media recycling ratio (literature range)",
+      "value": 0.5,
+      "unit": "-",
+      "plausible_range": [
+        0.5,
+        0.9
+      ],
+      "conditions": "TFF/perfusion recycling (literature explored 50-90%)",
+      "source": "Frontiers 2026; pilot spec media_recycling_ratio 0.50",
+      "source_ref": "https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2026.1844185/full",
+      "source_type": "public_literature",
+      "evidence_class": "literature_derived",
+      "confidence": "medium",
+      "used_by": [
+        "scenarios"
+      ],
+      "notes": "Baseline uses 0% recycling (conservative); alternative/recycling potential recorded"
+    },
+    {
+      "id": "perfusion_rate",
+      "category": "media_supply_cost",
+      "name": "Perfusion exchange rate",
+      "value": 1.5,
+      "unit": "VVD",
+      "plausible_range": [
+        0.5,
+        3.0
+      ],
+      "conditions": "ATF/TFF perfusion",
+      "source": "drylab_bioreactor_digital_twin.py default; 125-pt sweep range",
+      "source_ref": "shared-services/libs/drylab_bioreactor_digital_twin.py",
+      "source_type": "repo_spec_model",
+      "evidence_class": "design_target",
+      "confidence": "medium",
+      "used_by": [
+        "twin_300l",
+        "scenarios"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "feed_glucose",
+      "category": "media_supply_cost",
+      "name": "Perfusion feed glucose concentration",
+      "value": 4.5,
+      "unit": "g/L",
+      "plausible_range": [
+        2.0,
+        10.0
+      ],
+      "conditions": "standard high-glucose DMEM (4.5 g/L); concentrated feeds listed separately",
+      "source": "assumption:MEDIA-01; DMEM high glucose 4.5 g/L (legacy twin used 40 g/L)",
+      "source_ref": "assumption:MEDIA-01",
+      "source_type": "public_literature",
+      "evidence_class": "literature_derived",
+      "confidence": "medium",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "initial_glucose",
+      "category": "media_supply_cost",
+      "name": "Initial glucose",
+      "value": 4.5,
+      "unit": "g/L",
+      "plausible_range": [
+        1.0,
+        6.0
+      ],
+      "conditions": "batch medium start",
+      "source": "DMEM high-glucose standard 4.5 g/L (legacy 6.0)",
+      "source_ref": "assumption:MEDIA-01",
+      "source_type": "public_literature",
+      "evidence_class": "literature_derived",
+      "confidence": "medium",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "initial_aa",
+      "category": "media_supply_cost",
+      "name": "Initial lumped amino acids",
+      "value": 1.0,
+      "unit": "g/L",
+      "plausible_range": [
+        0.5,
+        2.0
+      ],
+      "conditions": "medium total free amino acid proxy",
+      "source": "assumption:MEDIA-02",
+      "source_ref": "assumption:MEDIA-02",
+      "source_type": "assumption",
+      "evidence_class": "model_assumption",
+      "confidence": "low",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "feed_aa",
+      "category": "media_supply_cost",
+      "name": "Feed lumped amino acids",
+      "value": 4.0,
+      "unit": "g/L",
+      "plausible_range": [
+        1.0,
+        8.0
+      ],
+      "conditions": "concentrated feed stream",
+      "source": "assumption:MEDIA-03",
+      "source_ref": "assumption:MEDIA-03",
+      "source_type": "assumption",
+      "evidence_class": "model_assumption",
+      "confidence": "low",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "fed_batch_feed_vvd",
+      "category": "media_supply_cost",
+      "name": "Fed-batch feed rate",
+      "value": 0.03,
+      "unit": "V/day",
+      "plausible_range": [
+        0.015,
+        0.1
+      ],
+      "conditions": "concentrated feed trigger glucose <2 g/L",
+      "source": "assumption:MEDIA-04; base twin 0.015 V/day",
+      "source_ref": "assumption:MEDIA-04",
+      "source_type": "assumption",
+      "evidence_class": "model_assumption",
+      "confidence": "low",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "fed_batch_feed_glucose",
+      "category": "media_supply_cost",
+      "name": "Fed-batch feed glucose concentration",
+      "value": 400.0,
+      "unit": "g/L",
+      "plausible_range": [
+        200.0,
+        500.0
+      ],
+      "conditions": "concentrated feed stream",
+      "source": "assumption:MEDIA-05",
+      "source_ref": "assumption:MEDIA-05",
+      "source_type": "assumption",
+      "evidence_class": "model_assumption",
+      "confidence": "low",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "media_recycle_cost_ratio",
+      "category": "media_supply_cost",
+      "name": "Effective media cost with 50% recycling",
+      "value": 6.25,
+      "unit": "USD/L",
+      "plausible_range": [
+        4.0,
+        12.5
+      ],
+      "conditions": "50% recycling of Beefy-R ($12.5/L)",
+      "source": "Frontiers 2026 recycling 50-90%; pilot spec 50%",
+      "source_ref": "https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2026.1844185/full",
+      "source_type": "public_literature",
+      "evidence_class": "literature_derived",
+      "confidence": "low",
+      "used_by": [
+        "sensitivity"
+      ],
+      "notes": "Only permeate/recovered fraction cost credit; not used in baseline"
+    },
+    {
+      "id": "target_cell_density_pilot",
+      "category": "scaleup_design",
+      "name": "Pilot target cell density",
+      "value": 80000000.0,
+      "unit": "cells/mL",
+      "plausible_range": [
+        10000000.0,
+        130000000.0
+      ],
+      "conditions": "ATF/TFF perfusion target",
+      "source": "control/cultivated_meat_pilot_spec.json; Nature Food 2024 (1.3e8)",
+      "source_ref": "inputs/cultivated_meat_pilot_spec.json",
+      "source_type": "repo_spec_model",
+      "evidence_class": "design_target",
+      "confidence": "medium",
+      "used_by": [
+        "validation"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "max_cell_density_literature",
+      "category": "scaleup_design",
+      "name": "Literature max cell density",
+      "value": 50000000.0,
+      "unit": "cells/mL",
+      "plausible_range": [
+        35000000.0,
+        130000000.0
+      ],
+      "conditions": "mammalian culture high density",
+      "source": "Frontiers 2026 baseline 5e7; Nature Food 2024 1.3e8",
+      "source_ref": "https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2026.1844185/full",
+      "source_type": "public_literature",
+      "evidence_class": "literature_derived",
+      "confidence": "medium",
+      "used_by": [
+        "validation"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "expansion_ratio_pilot",
+      "category": "scaleup_design",
+      "name": "Bead-to-bead expansion ratio",
+      "value": 10.0,
+      "unit": "-",
+      "plausible_range": [
+        8.0,
+        12.0
+      ],
+      "conditions": "microcarrier bead-to-bead",
+      "source": "Bodiou 2025; pilot spec",
+      "source_ref": "inputs/cultivated_meat_pilot_spec.json",
+      "source_type": "repo_evidence",
+      "evidence_class": "literature_derived",
+      "confidence": "medium",
+      "used_by": [
+        "validation"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "footprint_reduction_target",
+      "category": "scaleup_design",
+      "name": "Perfusion footprint reduction target",
+      "value": 0.85,
+      "unit": "-",
+      "plausible_range": [
+        0.8,
+        0.9
+      ],
+      "conditions": "vs fed-batch benchmark",
+      "source": "pilot spec",
+      "source_ref": "inputs/cultivated_meat_pilot_spec.json",
+      "source_type": "repo_spec_model",
+      "evidence_class": "design_target",
+      "confidence": "medium",
+      "used_by": [
+        "validation"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "media_cost_reduction_target",
+      "category": "scaleup_design",
+      "name": "Media cost reduction target",
+      "value": 0.35,
+      "unit": "-",
+      "plausible_range": [
+        0.15,
+        0.5
+      ],
+      "conditions": "vs conventional serum medium",
+      "source": "pilot spec",
+      "source_ref": "inputs/cultivated_meat_pilot_spec.json",
+      "source_type": "repo_spec_model",
+      "evidence_class": "design_target",
+      "confidence": "medium",
+      "used_by": [
+        "validation"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "duration_baseline",
+      "category": "scaleup_design",
+      "name": "Baseline batch duration",
+      "value": 240.0,
+      "unit": "h",
+      "plausible_range": [
+        120.0,
+        336.0
+      ],
+      "conditions": "7-14 day perfusion production",
+      "source": "Nature Food 2024 >20 days; previous 50L used 240 h",
+      "source_ref": "https://www.nature.com/articles/s43016-024-01022-w",
+      "source_type": "public_literature",
+      "evidence_class": "design_target",
+      "confidence": "medium",
+      "used_by": [
+        "twin_300l",
+        "scenarios"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "initial_cell_density",
+      "category": "scaleup_design",
+      "name": "Seed cell density",
+      "value": 500000.0,
+      "unit": "cells/mL",
+      "plausible_range": [
+        200000.0,
+        10000000.0
+      ],
+      "conditions": "seed train to production transfer",
+      "source": "base twin 5e5; Frontiers transfer 1e7",
+      "source_ref": "experiments/business_plan_gaps_20261217/scripts/ph_extended_twin.py",
+      "source_type": "repo_spec_model",
+      "evidence_class": "design_target",
+      "confidence": "medium",
+      "used_by": [
+        "twin_300l"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "legacy_sweep_optimal_loading",
+      "category": "scaleup_design",
+      "name": "Prior 125-pt sweep optimal carrier loading",
+      "value": 25.0,
+      "unit": "g/L",
+      "plausible_range": [
+        5.0,
+        25.0
+      ],
+      "conditions": "50-1000L default twin, 120 h, base model",
+      "source": "digital_twin_gpu_20261217 scaleup sweep CPU",
+      "source_ref": "inputs/scaleup_sweep_125_cpu.json",
+      "source_type": "repo_evidence",
+      "evidence_class": "literature_derived",
+      "confidence": "medium",
+      "used_by": [
+        "validation"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "legacy_sweep_optimal_perfusion",
+      "category": "scaleup_design",
+      "name": "Prior 125-pt sweep optimal perfusion",
+      "value": 3.0,
+      "unit": "VVD",
+      "plausible_range": [
+        0.5,
+        3.0
+      ],
+      "conditions": "50-1000L default twin, 120 h",
+      "source": "digital_twin_gpu_20261217 scaleup sweep CPU",
+      "source_ref": "inputs/scaleup_sweep_125_cpu.json",
+      "source_type": "repo_evidence",
+      "evidence_class": "literature_derived",
+      "confidence": "medium",
+      "used_by": [
+        "validation"
+      ],
+      "notes": ""
+    }
+  ]
+}

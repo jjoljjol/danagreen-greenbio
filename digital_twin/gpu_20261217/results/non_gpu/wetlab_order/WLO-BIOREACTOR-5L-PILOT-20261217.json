@@ -1,0 +1,53 @@
+{
+  "wlo_id": "WLO-BIOREACTOR-5L-PILOT-20261217",
+  "program": "FBS-FedBatch-5L-Pilot",
+  "template": "bioreactor_operation_sop",
+  "working_volume_l": 5.0,
+  "vessel_type": "7L STR vessel (5L working volume), ATF perfusion",
+  "fedbatch_feed_hours": [
+    72,
+    120,
+    168
+  ],
+  "fedbatch_schedule_text": "| 시점 | 작업 | 비고 |\n|---|---|---|\n| 72h | 농축 급액 1차 + 포도당 보충 | 포도당 1.0 g/L 하한 유지 |\n| 120h | 농축 급액 2차 + ATF 관류 점검 | 관류 1.5 VVD 연속 |\n| 168h | 농축 급액 3차 + 막산소공급기 점검 | 산소공급 8.0 VVD 병행 |\n| 240h | 수확 및 QC 샘플링 | 세포밀도·생존율·바이오매스 계측 |",
+  "domain_parameters": {
+    "cultivated_meat_expansion_fold": 105.01,
+    "cultivated_meat_peak_cells_ml": 52507449.3,
+    "min_dissolved_oxygen_pct": 95.0,
+    "perfusion_rate_vvd": 1.5,
+    "membrane_oxygenator_q_vvd": 8.0
+  },
+  "evidence_refs": "EXP-FBS-FEDBATCH-SIMULATION-01.json@EXP-FBS-FEDBATCH-SIMULATION-01, fbs_fedbatch_bioreactor_twin_spec.json@spec",
+  "created_by": "BioreactorWorkOrderGenerator (Zero-Re-design Handoff)",
+  "fail_closed_verified": true,
+  "enterprise_bioprocess_spec_v2": {
+    "schema_version": "2.0-enterprise-bioprocess",
+    "cdmo_transmittal": {
+      "process_director": "Dr. Sovereign Bioprocess Lead Director (CDMO Tech-Transfer Oversight)",
+      "gmp_grade": "ISO 22000 / HACCP Certified, Food-Grade cGMP (21 CFR Part 117 Subpart B Compliant)",
+      "bsl1_antibiotic_free": true
+    },
+    "hydrodynamics": {
+      "kolmogorov_eddy_min_um": 120.0,
+      "power_per_volume_W_m3": [
+        15.0,
+        35.0
+      ],
+      "tip_speed_max_m_s": 0.8,
+      "kla_min_h_inv": 8.5,
+      "pluronic_f68_pct_w_v": 0.1
+    },
+    "pat": {
+      "dielectric_capacitance_probe": true,
+      "inline_raman_feedback": [
+        "glucose",
+        "lactate"
+      ]
+    },
+    "sterility_release_gate": {
+      "usp71_sterile": true,
+      "usp63_mycoplasma_qpcr": "negative",
+      "endotoxin_max_eu_ml": 0.25
+    }
+  }
+}

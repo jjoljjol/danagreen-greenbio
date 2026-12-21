@@ -1,0 +1,14 @@
+[package]
+name = "candidate-gate"
+version = "0.1.0"
+edition = "2021"
+description = "Lightweight deterministic virtual-cell candidate separation gate"
+license = "MIT"
+
+[[bin]]
+name = "candidate-gate"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 2
+strip = true

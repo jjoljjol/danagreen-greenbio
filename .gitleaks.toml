@@ -1,0 +1,11 @@
+# gitleaks allowlist for verified false positives in the evidence JSON.
+# `config_key` is a model parameter key (e.g. kinematic viscosity), not an API key.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "assumptions registry model parameter keys are not secrets"
+regexTarget = "line"
+regexes = [
+  '''"config_key":\s*"(kinematic_viscosity_m2_s|medium_density_kg_m3)"''',
+]

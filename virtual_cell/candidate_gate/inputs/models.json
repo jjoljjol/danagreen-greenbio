@@ -1,0 +1,97 @@
+{
+  "schema": "drylab.candidate_gate.models.v1",
+  "models": [
+    {
+      "id": "cellgemma-e4b",
+      "name": "CellGemma E4B",
+      "repo_id": "google/cellgemma-e4b",
+      "license": "Apache-2.0",
+      "license_evidence": "shared-services/science-workers/model-store/cellgemma/README.md:3 (license: apache-2.0) and :28 (License: Apache 2.0)",
+      "upstream_models": [],
+      "local_files": 51,
+      "notes": "Perturbation residual prediction model; local model card carries explicit Apache-2.0 declaration."
+    },
+    {
+      "id": "chemdfm-v1.5-8b",
+      "name": "ChemDFM v1.5 8B",
+      "repo_id": "OpenDFM/ChemDFM-v1.5-8B",
+      "license": "AGPL-3.0",
+      "license_evidence": "shared-services/science-workers/model-store/chemdfm-v1.5-8b/README.md:2 (license: agpl-3.0)",
+      "upstream_models": [],
+      "local_files": 12,
+      "notes": "AGPL-3.0 is treated as restricted for public release under this gate's policy."
+    },
+    {
+      "id": "txgemma-2b-predict",
+      "name": "TxGemma 2B Predict",
+      "repo_id": "google/txgemma-2b-predict",
+      "license": "Health AI Developer Foundations",
+      "license_evidence": "shared-services/science-workers/model-store/txgemma-2b-predict/README.md:2-4 (license: other; license_name: health-ai-developer-foundations; gated terms) and :257-260",
+      "upstream_models": [],
+      "local_files": 13,
+      "notes": "Gated Health AI Developer Foundations terms; public release excluded, personal research allowed per rule."
+    },
+    {
+      "id": "geneformer-v1-10m",
+      "name": "Geneformer V1 10M",
+      "repo_id": "ctheodoris/Geneformer",
+      "license": "unknown",
+      "license_evidence": "shared-services/science-workers/model-store/MANIFEST.json has no license field; geneformer/README_WORKTREE.md has no license statement",
+      "upstream_models": [],
+      "local_files": 2,
+      "notes": "Local license metadata absent; gate fails closed for public release and flags legal review."
+    },
+    {
+      "id": "geneformer-v2-104m",
+      "name": "Geneformer V2 104M",
+      "repo_id": "ctheodoris/Geneformer",
+      "license": "unknown",
+      "license_evidence": "shared-services/science-workers/model-store/MANIFEST.json has no license field; geneformer/README_WORKTREE.md has no license statement",
+      "upstream_models": [],
+      "local_files": 2,
+      "notes": "Local license metadata absent; gate fails closed for public release and flags legal review."
+    },
+    {
+      "id": "catfish-cellflow-surrogate-v1",
+      "name": "Catfish CellFlow surrogate v1",
+      "repo_id": "local://model-store/virtual_cell/catfish_cellflow_surrogate_v1.pt",
+      "license": "internal-derived-unknown-upstream",
+      "license_evidence": "shared-services/science-workers/model-store/virtual_cell/catfish_cellflow_surrogate_v1.meta.json records Geneformer-V1-10M prior; no separate license file",
+      "upstream_models": [
+        "geneformer-v1-10m"
+      ],
+      "local_files": 2,
+      "notes": "Internal trained surrogate; upstream Geneformer license is unresolved locally, so public release is fail-closed."
+    },
+    {
+      "id": "virtual-cell-transcriptome-diffusion",
+      "name": "virtual_cell transcriptome diffusion kernel",
+      "repo_id": "local://shared-services/libs/virtual_cell/domains/transcriptome_diffusion.py",
+      "license": "internal-no-license-file",
+      "license_evidence": "No LICENSE file found near shared-services/libs/virtual_cell; internal research code",
+      "upstream_models": [],
+      "local_files": 1,
+      "notes": "Internal virtual-cell perturbation cascade/NB kernel; license file absent so public release is fail-closed."
+    },
+    {
+      "id": "ohara-rudy-cipa-v1-2017",
+      "name": "O'Hara-Rudy-CiPA v1.2017",
+      "repo_id": "https://models.cellml.org/workspace/4e4",
+      "license": "unspecified in the workspace (no license statement) -> do not redistribute; gitignored",
+      "license_evidence": "shared-services/science-workers/model-store/MANIFEST.json license field for models.cellml.org/4e4 ohara_rudy_cipa_v1_2017",
+      "upstream_models": [],
+      "local_files": 2,
+      "notes": "Workspace has no license statement; no redistribution."
+    },
+    {
+      "id": "cardiac-electrophysiology",
+      "name": "esqLABS Cardiac Electrophysiology reference",
+      "repo_id": "https://github.com/esqLABS/Cardiac_Electrophysiology",
+      "license": "GPL-3.0 -> verification/reference only, never redistributed (gitignored)",
+      "license_evidence": "shared-services/science-workers/model-store/MANIFEST.json license field for github.com/esqLABS/Cardiac_Electrophysiology",
+      "upstream_models": [],
+      "local_files": 48,
+      "notes": "GPL-3.0 reference only; never redistributed."
+    }
+  ]
+}

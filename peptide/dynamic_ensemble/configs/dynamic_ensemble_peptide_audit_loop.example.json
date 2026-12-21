@@ -1,0 +1,31 @@
+{
+  "stage_dir": "evidence/EXP-DYNAMIC-ENSEMBLE-PEPTIDE-20261218-runs/screen_top5",
+  "output_dir": "evidence/EXP-DYNAMIC-ENSEMBLE-PEPTIDE-20261218-runs/screen_top5/audit_loop",
+  "max_retries": 2,
+  "use_local_ai": true,
+  "local_ai_model": "qwen2.5:7b",
+  "local_ai_url": "http://127.0.0.1:11434/api/chat",
+  "ai_timeout_s": 60.0,
+  "ai_num_predict": 120,
+  "ai_pre_cool_target_c": 75.0,
+  "ai_pre_cool_max_wait_s": 120.0,
+  "ai_pre_call_max_tctl_c": 80.0,
+  "fallback_choice": "A",
+  "replicates": 3,
+  "start_poses": 3,
+  "prod_ps": 1.0,
+  "seed_motif": "YYVGR",
+  "cluster_cutoff_cap_A": 0.5,
+  "vina_na_ratio_max": 0.2,
+  "positive_mmgbsa_ratio_max": 0.2,
+  "large_positive_mmgbsa_kcal": 50.0,
+  "large_positive_g1_kcal": 50.0,
+  "cv_max": 0.5,
+  "min_cluster_weight_within_replicate": 0.2,
+  "consensus_weights": {
+    "vina_score_kcal_mol": 0.30,
+    "g1_lj_coulomb_kcal_mol": 0.15,
+    "delta_g_net_kcal_mol": 0.25,
+    "mmgbsa_delta_g_kcal_mol": 0.30
+  }
+}

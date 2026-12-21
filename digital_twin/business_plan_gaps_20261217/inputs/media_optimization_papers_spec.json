@@ -1,0 +1,77 @@
+{
+  "spec_id": "SPEC-MEDIA-OPTIMIZATION-01",
+  "title": "Cultivated Meat Serum-Free Media (SFM) Transition, Doubling-Time Recovery & Cost Reduction Benchmark Specification",
+  "version": "1.0.0",
+  "created_at": "2026-09-20T18:40:00+09:00",
+  "author": "Antigravity (Lead Architect) in collaboration with OpenCode & OMP",
+  "benchmark_papers": [
+    {
+      "id": "PAPER-SFM-01-STOUT-2024",
+      "title": "Engineered bovine satellite cells for autocrine growth factor signaling in cultivated meat",
+      "authors": ["Stout et al."],
+      "journal": "Cell Reports Sustainability",
+      "year": 2024,
+      "institution": "Tufts University (David Kaplan Lab)",
+      "strategy": "Autocrine FGF2 and mutant Ras-G12V inducible expression circuit",
+      "key_mechanisms": {
+        "fgf2_autocrine": "Eliminates requirement for exogenous recombinant FGF2 (>90% cost of B8/Beefy-9)",
+        "ras_activation": "Constitutive Ras-G12V drives downstream MAPK/ERK without receptor tyrosine kinase binding",
+        "tradeoff": "Partial reduction in myotube fusion index; initial metabolic lag upon serum removal"
+      },
+      "cost_impact": "Growth factor procurement cost reduced by >90%"
+    },
+    {
+      "id": "PAPER-SFM-02-STOUT-2023",
+      "title": "Beefy-R: An affordable serum-free media formulation using agricultural protein isolates for bovine satellite cell expansion",
+      "authors": ["Stout et al."],
+      "journal": "Biomaterials",
+      "year": 2023,
+      "strategy": "Beefy-R formulation replacing recombinant albumin (rAlbumin) with rapeseed protein powder",
+      "key_mechanisms": {
+        "rapeseed_isolate": "Food-grade rapeseed protein powder buffers lipids and shear stress without human rAlbumin",
+        "doubling_time_recovery": "Reduces doubling time from 39.0h (Beefy-9) to 26.6h (near FBS levels)",
+        "delayed_albumin_effect": "Bypasses vitronectin/integrin attachment masking by delaying lipid-albumin addition"
+      },
+      "cost_impact": "Albumin component cost reduced by >95%"
+    },
+    {
+      "id": "PAPER-SFM-03-BI-2025",
+      "title": "Evaluation of soybean protein hydrolysates (SPH) as serum substitutes in muscle cell expansion and differentiation",
+      "authors": ["Bi et al."],
+      "journal": "PLoS ONE",
+      "year": 2025,
+      "strategy": "Soy Protein Hydrolysate (SPH PU041) fraction for serum-reduced / serum-free proliferation",
+      "key_mechanisms": {
+        "hydrophobic_peptides": "Oligopeptides enhance membrane lipid fluidity and stimulate PI3K/Akt survival pathway",
+        "differentiation_maintenance": "Preserves MyoD and Myogenin expression when used at optimized <3 kDa cut-off concentrations"
+      },
+      "cost_impact": "Media cost reduced by 40-50% vs conventional FBS-based formulations"
+    },
+    {
+      "id": "PAPER-SFM-04-CAIRNS-2024",
+      "title": "Metabolomic profiling and lot-to-lot consistency of plant and yeast hydrolysates for cellular agriculture media",
+      "authors": ["Cairns et al."],
+      "journal": "Current Research in Food Science",
+      "year": 2024,
+      "strategy": "1H-NMR metabolomic characterization of 9 commercial plant/yeast hydrolysates",
+      "key_mechanisms": {
+        "yeast_extract": "Rich in free amino acids (43%), B-vitamins, nucleotides, and glutathione antioxidant buffer",
+        "fractionation_standard": "Ultrafiltration (<3 kDa) eliminates turbidity and non-specific receptor aggregation"
+      },
+      "cost_impact": "Provides chemical-defined quality at food-grade bulk prices"
+    },
+    {
+      "id": "PAPER-SFM-05-GAFFOOR-2025",
+      "title": "Techno-economic analysis and cost reduction roadmap for cultivated meat serum-free media scaling",
+      "authors": ["Gaffoor et al."],
+      "journal": "Applied Biochemistry and Biotechnology",
+      "year": 2025,
+      "strategy": "Techno-Economic Analysis (TEA) comparing Chemical-Defined Media (CDM) vs Food-Grade Hydrolysates",
+      "key_mechanisms": {
+        "small_molecules_replacement": "LPA/CHIR99021 for FGF2, FAC+Ascorbate-2P for Transferrin, A83-01 for TGF-beta inhibition",
+        "target_cost_benchmark": "Achieves <$0.50/L commercial media benchmark at scale"
+      },
+      "cost_impact": "OpEx reduced to viable commercial parity with industrial livestock meat"
+    }
+  ]
+}

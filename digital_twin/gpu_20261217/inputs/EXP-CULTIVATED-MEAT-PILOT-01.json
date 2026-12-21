@@ -1,0 +1,31 @@
+{
+  "id": "EXP-CULTIVATED-MEAT-PILOT-01",
+  "timestamp_utc": "2026-09-18T00:38:30.000000+00:00",
+  "task": "Cultivated meat bioprocess pilot blueprint verification",
+  "spec": "control/cultivated_meat_pilot_spec.json",
+  "report": "papers/reviewed/VERIFICATION-CULTIVATED-MEAT-PILOT-01.md",
+  "report_sha256": "af728991cb1bad3e6d885c1ee203855efd42517af426bf99a3dbf88fe463602e",
+  "grade": "B",
+  "pass_rate": 0.714,
+  "passed_checks": 5,
+  "total_checks": 7,
+  "verifier": "shared-services/libs/drylab_cultivated_meat_pilot_verifier.py",
+  "test_suite": "tests/test_cultivated_meat_pilot_verifier.py",
+  "scorecard": {
+    "upstream_seed_train": {
+      "yield_advantage": "PASS (1.10x >= 1.05x)",
+      "continuous_transfer": "PASS (True)"
+    },
+    "midstream_production_str": {
+      "kolmogorov_eddy_size": "FAIL (73.11 um < 300.0 um)",
+      "shear_damage_risk": "FAIL (True, not allowed)",
+      "no_hypoxia_dead_zones": "PASS (t_mix 25s < tau 144s)"
+    },
+    "downstream_perfusion_recycling": {
+      "footprint_reduction": "PASS (87.5% >= 85%)",
+      "media_cost_reduction": "PASS (79.2% >= 35%)"
+    }
+  },
+  "load_bearing_finding": "Midstream STR P/V 35 W/m3 produces Kolmogorov eddy scale eta ~ 73.1 um, violating safe threshold relative to carrier size (150-200 um). Physical mitigation blueprint proposed (macroporous beads, N_js agitation with perfusion-loop oxygenation).",
+  "status": "COMPLETED"
+}

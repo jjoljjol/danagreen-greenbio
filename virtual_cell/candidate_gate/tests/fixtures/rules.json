@@ -1,0 +1,50 @@
+{
+  "schema": "drylab.candidate_gate.rules.v1",
+  "license_policy": {
+    "public_allowed_licenses": [
+      "Apache-2.0",
+      "MIT"
+    ],
+    "restricted_license_patterns": [
+      "AGPL",
+      "GPL",
+      "unknown",
+      "unspecified",
+      "internal"
+    ],
+    "restricted_models": {
+      "personal_research_allowed": true,
+      "public_release_allowed": false
+    },
+    "unknown_license": {
+      "personal_research_allowed": true,
+      "public_release_allowed": false
+    },
+    "check_upstream_models": true,
+    "public_attribution_required": true
+  },
+  "data_policy": {
+    "public_allowed_data_licenses": [
+      "CC0-1.0"
+    ],
+    "require_data_license_for_public": true,
+    "public_attribution_required": true
+  },
+  "perturbation_gates": {
+    "x": {
+      "required_fields": [
+        "score"
+      ],
+      "min": {
+        "score": 0.0
+      },
+      "max": {
+        "score": 10.0
+      },
+      "top_k": 10,
+      "rank_by": "score",
+      "rank_order": "desc",
+      "public_require_data_license_allowed": true
+    }
+  }
+}

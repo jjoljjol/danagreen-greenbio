@@ -1,0 +1,21 @@
+{
+  "schema": "ai-drylab.uq_mc_input_manifest.v1",
+  "created_utc": "2026-12-17T09:36:42+00:00",
+  "generated": {
+    "uq_inputs.json": "77440bd7d7d2b1e694a1d5b24b800ea221b7f4f7385b67d48a133ed7e425a771"
+  },
+  "candidates": [
+    "BKN-VIAGA-V1",
+    "BKN-VIAGA-C8",
+    "BKN-IGF-M",
+    "BKN-FGF-M"
+  ],
+  "sensitivities": {
+    "PS_s_L_h_kg": 2.63896766981792e-10,
+    "sigma_s": 6.916458880951448e-12,
+    "Jv_L_h_kg": -1.3031085911699495e-10
+  },
+  "existing_e2e_n": 10000,
+  "existing_e2e_status": "PASS",
+  "uq_evidence_count": 8
+}

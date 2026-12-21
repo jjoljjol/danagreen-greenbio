@@ -1,0 +1,86 @@
+{
+  "source_files": [
+    {
+      "path": "shared-services/libs/virtual_cell/data/tahoe_94_drug_features.json",
+      "sha256": "c19bffecb498b6681af31fd4118fbd0513a76141bcc1ab733c719f355bf18423",
+      "bytes": 140986
+    },
+    {
+      "path": "experiments/virtual_cell_gpu_20261217/inputs/context_A_diffusion_inputs.npz",
+      "sha256": "2aab47e78ab14d9fa2eeac5b3f8c5e37cb1cdb310127c9bea01414720393bf58",
+      "bytes": 755878
+    },
+    {
+      "path": "experiments/vcc2026/data_final/pert_counts.csv",
+      "sha256": "6a472047d58ddb2a59b2345f962dabaf4120276c381a5e97ec19ea03f640b118",
+      "bytes": 1913
+    },
+    {
+      "path": "experiments/vcc2026/data_final/manifest.json",
+      "sha256": "7fd5a2ea490c40b6d156dd189db2c8cbddedabab13dec1c27b69089a04b34e28",
+      "bytes": 717
+    },
+    {
+      "path": "shared-services/science-workers/model-store/MANIFEST.json",
+      "sha256": "3aa83085e05391cb32a43fb9419836e0e183d3e746044aa78ccdf9d3d7223995",
+      "bytes": 27549
+    },
+    {
+      "path": "shared-services/science-workers/model-store/cellgemma/README.md",
+      "sha256": "e78ea820377cfb6546257212ff3fbdad346fdb17fe35ede575d5e2573e489663",
+      "bytes": 28148
+    },
+    {
+      "path": "shared-services/science-workers/model-store/chemdfm-v1.5-8b/README.md",
+      "sha256": "32ae74637740535cabfe3d68a4de40f03fd6cd3d0b796e6da97136437e13243a",
+      "bytes": 5523
+    },
+    {
+      "path": "shared-services/science-workers/model-store/txgemma-2b-predict/README.md",
+      "sha256": "379e01f65e231225d9c40b60111f947bc160d2934dbc450baa6fdce8951b2bd2",
+      "bytes": 12393
+    },
+    {
+      "path": "shared-services/science-workers/model-store/geneformer/README_WORKTREE.md",
+      "sha256": "ea29982c9c11c15fdcb769cd50b7d33763ece2cf9671cec9027d1e11ccdd4a80",
+      "bytes": 1424
+    },
+    {
+      "path": "shared-services/science-workers/model-store/virtual_cell/catfish_cellflow_surrogate_v1.meta.json",
+      "sha256": "83bf278937c1f68a56e148692a39318258ac5466f586916817c55df74a69ab02",
+      "bytes": 6416
+    }
+  ],
+  "exported_files": {
+    "inputs/candidates.json": "4341c1767bf5ccba0f65c876e441831ecdf48f5cb7304a3ee436c22258474a58",
+    "inputs/models.json": "6130ea33f45e86497e38d2840929aa4369ac9bb27e4e09489e68140d744963b2"
+  },
+  "candidate_counts": {
+    "total": 394,
+    "drug": 94,
+    "gene": 300
+  },
+  "duplicate_pubchem_cids_disambiguated_in_ids": [
+    370,
+    1054,
+    9926791
+  ],
+  "model_counts": {
+    "total": 9
+  },
+  "license_sources": {
+    "cellgemma-e4b": "local model-store README frontmatter (Apache-2.0)",
+    "chemdfm-v1.5-8b": "local model-store README frontmatter (agpl-3.0)",
+    "txgemma-2b-predict": "local model-store README frontmatter (health-ai-developer-foundations)",
+    "geneformer-v1-10m/v2-104m": "no local license field -> unknown (fail-closed public)",
+    "catfish-cellflow-surrogate-v1": "internal derived; upstream Geneformer unknown -> fail-closed public",
+    "virtual-cell-transcriptome-diffusion": "no LICENSE file near virtual_cell -> unknown (fail-closed public)",
+    "ohara-rudy-cipa-v1-2017": "MANIFEST license field: unspecified (do not redistribute)",
+    "cardiac-electrophysiology": "MANIFEST license field: GPL-3.0 (verification only, never redistributed)"
+  },
+  "notes": [
+    "Tahoe drug names/features come from PubChem (Public Domain) and ChEMBL (CC BY-SA 3.0/4.0 Attributed); attribution and share-alike obligations are recorded in gate output.",
+    "VCC2026 gene candidates use only real context_A control mean/variance; no synthetic scores are added.",
+    "Policy thresholds and top_k are transparent screening rules, not biological efficacy claims."
+  ]
+}

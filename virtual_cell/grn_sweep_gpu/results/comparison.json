@@ -1,0 +1,527 @@
+{
+  "schema": "ai-drylab.grn_sweep_gpu.comparison.v1",
+  "workloads": {
+    "full_edge": {
+      "workload": "full_edge",
+      "cpu_complete": true,
+      "gpu_complete": true,
+      "n_profiles": 64,
+      "n_edges": 14807,
+      "cpu_sec": 6.938745,
+      "gpu_sec": 0.004565,
+      "cpu_wall_sec": 15.517299,
+      "gpu_wall_sec": 3.161419,
+      "cpu_rss_peak_mb": 798.11,
+      "gpu_rss_peak_mb": 1011.53,
+      "gpu_peak_mb": 14.292,
+      "cpu_thermal": {
+        "enabled": true,
+        "thresholds_c": {
+          "pause": 80.0,
+          "resume": 75.0,
+          "abort": 95.0
+        },
+        "sensor_paths": {
+          "tctl": "/sys/class/hwmon/hwmon5/temp1_input",
+          "gpu_edge": "/sys/class/drm/card1/device/hwmon/hwmon4/temp1_input"
+        },
+        "initial": {
+          "tctl_c": 65.375,
+          "gpu_edge_c": 49.0
+        },
+        "final": {
+          "tctl_c": 94.25,
+          "gpu_edge_c": 51.0
+        },
+        "peak_tctl_c": 95.0,
+        "peak_gpu_edge_c": 51.0,
+        "samples": 61,
+        "pause_events": [
+          {
+            "ts": 1797499814.8796957,
+            "event": "pause_80c",
+            "tctl_c": 82.125,
+            "gpu_edge_c": 49.0
+          },
+          {
+            "ts": 1797499818.1998582,
+            "event": "resume",
+            "paused_sec": 3.32,
+            "tctl_c": 73.875,
+            "gpu_edge_c": 49.0
+          },
+          {
+            "ts": 1797499818.7227702,
+            "event": "pause_80c",
+            "tctl_c": 83.25,
+            "gpu_edge_c": 50.0
+          },
+          {
+            "ts": 1797499823.281923,
+            "event": "resume",
+            "paused_sec": 4.559,
+            "tctl_c": 74.625,
+            "gpu_edge_c": 50.0
+          },
+          {
+            "ts": 1797499823.7960658,
+            "event": "pause_80c",
+            "tctl_c": 82.5,
+            "gpu_edge_c": 50.0
+          },
+          {
+            "ts": 1797499827.1122189,
+            "event": "resume",
+            "paused_sec": 3.316,
+            "tctl_c": 74.25,
+            "gpu_edge_c": 50.0
+          },
+          {
+            "ts": 1797499827.6262724,
+            "event": "pause_80c",
+            "tctl_c": 81.625,
+            "gpu_edge_c": 50.0
+          }
+        ],
+        "abort_triggered": false
+      },
+      "gpu_thermal": {
+        "enabled": true,
+        "thresholds_c": {
+          "pause": 80.0,
+          "resume": 75.0,
+          "abort": 95.0
+        },
+        "sensor_paths": {
+          "tctl": "/sys/class/hwmon/hwmon5/temp1_input",
+          "gpu_edge": "/sys/class/drm/card1/device/hwmon/hwmon4/temp1_input"
+        },
+        "initial": {
+          "tctl_c": 82.375,
+          "gpu_edge_c": 51.0
+        },
+        "final": {
+          "tctl_c": 76.0,
+          "gpu_edge_c": 52.0
+        },
+        "peak_tctl_c": 86.125,
+        "peak_gpu_edge_c": 54.0,
+        "samples": 13,
+        "pause_events": [
+          {
+            "ts": 1797499900.7696707,
+            "event": "pause_80c",
+            "tctl_c": 82.375,
+            "gpu_edge_c": 51.0
+          },
+          {
+            "ts": 1797499903.5826893,
+            "event": "resume",
+            "paused_sec": 2.813,
+            "tctl_c": 74.0,
+            "gpu_edge_c": 51.0
+          }
+        ],
+        "abort_triggered": false
+      },
+      "cpu_edge_order_sha256": "9ec313ade6bfbffabeec07f21afaf7bab5c750c573f730cf0455331a5d633a42",
+      "gpu_edge_order_sha256": "9ec313ade6bfbffabeec07f21afaf7bab5c750c573f730cf0455331a5d633a42",
+      "cpu_output_digest": "faef26486319d514ce040bd73ba7d853369bae940b7fdb3a1d6c26c10d147157",
+      "gpu_output_digest": "faef26486319d514ce040bd73ba7d853369bae940b7fdb3a1d6c26c10d147157",
+      "cpu_cpu0_only": true,
+      "gpu_cpu0_only": true,
+      "speedup_cpu_over_gpu": 1519.988,
+      "gpu_slower_than_cpu": false,
+      "wall_speedup_cpu_over_gpu": 4.908,
+      "cpu_thermal_pause_count": 4,
+      "cpu_thermal_resume_count": 3,
+      "cpu_thermal_abort": false,
+      "gpu_thermal_pause_count": 1,
+      "gpu_thermal_resume_count": 1,
+      "gpu_thermal_abort": false,
+      "weights_shape": [
+        64,
+        14807
+      ],
+      "same_shape": true,
+      "mismatch_count": 0,
+      "max_abs_diff": 0.0,
+      "exact_equal": true,
+      "same_edge_order": true,
+      "same_directions": true,
+      "same_profiles": true,
+      "PASS": true
+    },
+    "gate_target": {
+      "workload": "gate_target",
+      "cpu_complete": true,
+      "gpu_complete": true,
+      "n_profiles": 64,
+      "n_edges": 69,
+      "cpu_sec": 1.268938,
+      "gpu_sec": 0.003176,
+      "cpu_wall_sec": 9.443004,
+      "gpu_wall_sec": 2.224504,
+      "cpu_rss_peak_mb": 783.94,
+      "gpu_rss_peak_mb": 1004.2,
+      "gpu_peak_mb": 5.08,
+      "cpu_thermal": {
+        "enabled": true,
+        "thresholds_c": {
+          "pause": 80.0,
+          "resume": 75.0,
+          "abort": 95.0
+        },
+        "sensor_paths": {
+          "tctl": "/sys/class/hwmon/hwmon5/temp1_input",
+          "gpu_edge": "/sys/class/drm/card1/device/hwmon/hwmon4/temp1_input"
+        },
+        "initial": {
+          "tctl_c": 74.125,
+          "gpu_edge_c": 50.0
+        },
+        "final": {
+          "tctl_c": 86.375,
+          "gpu_edge_c": 51.0
+        },
+        "peak_tctl_c": 85.0,
+        "peak_gpu_edge_c": 51.0,
+        "samples": 37,
+        "pause_events": [
+          {
+            "ts": 1797499889.5490215,
+            "event": "pause_80c",
+            "tctl_c": 80.0,
+            "gpu_edge_c": 50.0
+          },
+          {
+            "ts": 1797499894.9135585,
+            "event": "resume",
+            "paused_sec": 5.365,
+            "tctl_c": 74.625,
+            "gpu_edge_c": 50.0
+          },
+          {
+            "ts": 1797499895.426384,
+            "event": "pause_80c",
+            "tctl_c": 84.0,
+            "gpu_edge_c": 50.0
+          },
+          {
+            "ts": 1797499897.9725025,
+            "event": "resume",
+            "paused_sec": 2.546,
+            "tctl_c": 75.0,
+            "gpu_edge_c": 51.0
+          },
+          {
+            "ts": 1797499898.496406,
+            "event": "pause_80c",
+            "tctl_c": 83.25,
+            "gpu_edge_c": 51.0
+          }
+        ],
+        "abort_triggered": false
+      },
+      "gpu_thermal": {
+        "enabled": true,
+        "thresholds_c": {
+          "pause": 80.0,
+          "resume": 75.0,
+          "abort": 95.0
+        },
+        "sensor_paths": {
+          "tctl": "/sys/class/hwmon/hwmon5/temp1_input",
+          "gpu_edge": "/sys/class/drm/card1/device/hwmon/hwmon4/temp1_input"
+        },
+        "initial": {
+          "tctl_c": 82.25,
+          "gpu_edge_c": 52.0
+        },
+        "final": {
+          "tctl_c": 72.125,
+          "gpu_edge_c": 51.0
+        },
+        "peak_tctl_c": 85.0,
+        "peak_gpu_edge_c": 52.0,
+        "samples": 9,
+        "pause_events": [
+          {
+            "ts": 1797499905.5208123,
+            "event": "pause_80c",
+            "tctl_c": 82.25,
+            "gpu_edge_c": 52.0
+          },
+          {
+            "ts": 1797499907.559903,
+            "event": "resume",
+            "paused_sec": 2.039,
+            "tctl_c": 73.5,
+            "gpu_edge_c": 51.0
+          }
+        ],
+        "abort_triggered": false
+      },
+      "cpu_edge_order_sha256": "e97cbe88c1f7a1e67a33aa8c947ec656b3802abfffee9f2bbe21373884bc0bde",
+      "gpu_edge_order_sha256": "e97cbe88c1f7a1e67a33aa8c947ec656b3802abfffee9f2bbe21373884bc0bde",
+      "cpu_output_digest": "0ef33b61eed4d2f5949f9c6424d1873e78a3028229f7c1b2768a25dbed17d169",
+      "gpu_output_digest": "0ef33b61eed4d2f5949f9c6424d1873e78a3028229f7c1b2768a25dbed17d169",
+      "cpu_cpu0_only": true,
+      "gpu_cpu0_only": true,
+      "speedup_cpu_over_gpu": 399.54,
+      "gpu_slower_than_cpu": false,
+      "wall_speedup_cpu_over_gpu": 4.245,
+      "cpu_thermal_pause_count": 3,
+      "cpu_thermal_resume_count": 2,
+      "cpu_thermal_abort": false,
+      "gpu_thermal_pause_count": 1,
+      "gpu_thermal_resume_count": 1,
+      "gpu_thermal_abort": false,
+      "weights_shape": [
+        64,
+        69
+      ],
+      "same_shape": true,
+      "mismatch_count": 0,
+      "max_abs_diff": 0.0,
+      "exact_equal": true,
+      "same_edge_order": true,
+      "same_directions": true,
+      "same_profiles": true,
+      "PASS": true
+    }
+  },
+  "resume_check": {
+    "fresh_complete": true,
+    "resumed_complete": true,
+    "fresh_digest": "faef26486319d514ce040bd73ba7d853369bae940b7fdb3a1d6c26c10d147157",
+    "resumed_digest": "faef26486319d514ce040bd73ba7d853369bae940b7fdb3a1d6c26c10d147157",
+    "digest_equal": true,
+    "weights_exact_equal": true,
+    "resumed_flag": true,
+    "PASS": true
+  },
+  "gate_filter_check": {
+    "selected_gene_targets": 50,
+    "public_gene_targets": 0,
+    "private_only_gene_targets": 50,
+    "rejected_gene_candidates": 250,
+    "gate_target_edges": 69,
+    "gate_target_genes_with_edges": 21,
+    "gate_target_genes_without_edges": 29,
+    "all_gate_target_edges_in_selected": true,
+    "public_release_allowed": false,
+    "PASS": true
+  },
+  "thermal_unit_test_PASS": true,
+  "thermal_unit_test": {
+    "pause_at_81c": true,
+    "resume_at_74c": true,
+    "pause_at_80c": true,
+    "abort_after_two_95c_samples": true,
+    "events": [
+      {
+        "ts": 1797499804.5603993,
+        "event": "pause_80c",
+        "tctl_c": 81.0,
+        "gpu_edge_c": 81.0
+      },
+      {
+        "ts": 1797499804.5604115,
+        "event": "resume",
+        "paused_sec": 0.0,
+        "tctl_c": 74.0,
+        "gpu_edge_c": 74.0
+      },
+      {
+        "ts": 1797499804.5604262,
+        "event": "pause_80c",
+        "tctl_c": 80.0,
+        "gpu_edge_c": 80.0
+      },
+      {
+        "ts": 1797499804.5604298,
+        "event": "abort",
+        "tctl_c": 96.0,
+        "gpu_edge_c": 96.0
+      }
+    ],
+    "PASS": true
+  },
+  "reference_dose_sweep_baseline": {
+    "source": "experiments/vcc_reanalysis_20261201/results/reference_grn_dose_sweep/dose_sweep.json",
+    "note": "Existing VCC2025 co-expression damping dose sweep; read-only baseline context, not rerun here.",
+    "points": [
+      {
+        "label": "published_hops0",
+        "graph": "coexpr",
+        "on_curve": true,
+        "damping": 0.0,
+        "post_mass": 0.0,
+        "mae": 0.08624606800646113,
+        "overlap_at_N": 0.13414838324675643
+      },
+      {
+        "label": "coexpr_dose005",
+        "graph": "coexpr",
+        "on_curve": true,
+        "damping": 0.0038553795422363287,
+        "post_mass": 0.04999976232647896,
+        "mae": 0.08538285855661856,
+        "overlap_at_N": 0.13202827341141524
+      },
+      {
+        "label": "coexpr_dose015",
+        "graph": "coexpr",
+        "on_curve": true,
+        "damping": 0.010773458784179686,
+        "post_mass": 0.14999985694885254,
+        "mae": 0.0834356271276741,
+        "overlap_at_N": 0.1248224492806797
+      },
+      {
+        "label": "refdb degree-matched null (N)",
+        "graph": "refdb_null",
+        "on_curve": false,
+        "damping": 0.5,
+        "post_mass": 0.28340357542037964,
+        "mae": 0.08910801068049112,
+        "overlap_at_N": 0.1131270197344331
+      },
+      {
+        "label": "refdb (B)",
+        "graph": "refdb",
+        "on_curve": false,
+        "damping": 0.5,
+        "post_mass": 0.29215821623802185,
+        "mae": 0.0899297405670454,
+        "overlap_at_N": 0.11349366094427539
+      },
+      {
+        "label": "coexpr_dose030",
+        "graph": "coexpr",
+        "on_curve": true,
+        "damping": 0.02045654898696899,
+        "post_mass": 0.2999999523162842,
+        "mae": 0.0808007567545737,
+        "overlap_at_N": 0.11501795858478069
+      },
+      {
+        "label": "coexpr_dose060",
+        "graph": "coexpr",
+        "on_curve": true,
+        "damping": 0.039067838725128166,
+        "post_mass": 0.5999999046325684,
+        "mae": 0.07795214754432428,
+        "overlap_at_N": 0.1087607034098937
+      },
+      {
+        "label": "coexpr_dose090",
+        "graph": "coexpr",
+        "on_curve": true,
+        "damping": 0.05703010885307311,
+        "post_mass": 0.9000003337860107,
+        "mae": 0.07804343415546927,
+        "overlap_at_N": 0.10867831617119304
+      },
+      {
+        "label": "coexpr_dose150",
+        "graph": "coexpr",
+        "on_curve": true,
+        "damping": 0.09130074867881775,
+        "post_mass": 1.5000001192092896,
+        "mae": 0.0841682835765321,
+        "overlap_at_N": 0.11146239197362343
+      },
+      {
+        "label": "coexpr_dose400",
+        "graph": "coexpr",
+        "on_curve": true,
+        "damping": 0.21518573658140178,
+        "post_mass": 4.000002384185791,
+        "mae": 0.14000540108135448,
+        "overlap_at_N": 0.12485794139906158
+      },
+      {
+        "label": "coexpr@0.5 (기존 A)",
+        "graph": "coexpr",
+        "on_curve": true,
+        "damping": 0.5,
+        "post_mass": 11.846855163574219,
+        "mae": 0.31522997647786904,
+        "overlap_at_N": 0.15275270069638738
+      }
+    ],
+    "highlights": {
+      "mae_min": {
+        "label": "coexpr_dose060",
+        "post_mass": 0.5999999046325684,
+        "value": 0.07795214754432428,
+        "plateau_has_multiple_points": true,
+        "note": "점 추정 — 구간은 mae_plateau 를 쓴다"
+      },
+      "mae_max": {
+        "label": "coexpr@0.5 (기존 A)",
+        "post_mass": 11.846855163574219,
+        "value": 0.31522997647786904
+      },
+      "de_overlap_min": {
+        "label": "coexpr_dose090",
+        "post_mass": 0.9000003337860107,
+        "value": 0.10867831617119304,
+        "plateau_has_multiple_points": true,
+        "note": "점 추정 — 구간은 de_overlap_plateau 를 쓴다"
+      },
+      "mae_plateau": {
+        "metric": "mae",
+        "label": "expr_mae",
+        "argmin_label": "coexpr_dose060",
+        "argmin_post_mass": 0.5999999046325684,
+        "argmin_value": 0.07795214754432428,
+        "from_label": "coexpr_dose060",
+        "from_post_mass": 0.5999999046325684,
+        "to_label": "coexpr_dose090",
+        "to_post_mass": 0.9000003337860107,
+        "member_labels": [
+          "coexpr_dose060",
+          "coexpr_dose090"
+        ],
+        "value_low": 0.07795214754432428,
+        "value_high": 0.07804343415546927,
+        "n_points": 2,
+        "flat_pairs": [
+          "coexpr_dose060→coexpr_dose090"
+        ],
+        "rule": "각 지표의 최소값 점에서 시작해(mae 는 작을수록 좋고, de_overlap 은 작을수록 나쁘다), 인접 쌍의 95% paired bootstrap CI가 0을 포함하는 동안 양쪽으로 확장한다. 구간 안의 점은 이 표본에서 서로 구분되지 않으므로 최소/최악을 한 점으로 특정하지 않는다."
+      },
+      "de_overlap_plateau": {
+        "metric": "overlap_at_N",
+        "label": "de_overlap",
+        "argmin_label": "coexpr_dose090",
+        "argmin_post_mass": 0.9000003337860107,
+        "argmin_value": 0.10867831617119304,
+        "from_label": "coexpr_dose060",
+        "from_post_mass": 0.5999999046325684,
+        "to_label": "coexpr_dose090",
+        "to_post_mass": 0.9000003337860107,
+        "member_labels": [
+          "coexpr_dose060",
+          "coexpr_dose090"
+        ],
+        "value_low": 0.10867831617119304,
+        "value_high": 0.1087607034098937,
+        "n_points": 2,
+        "flat_pairs": [
+          "coexpr_dose060→coexpr_dose090"
+        ],
+        "rule": "각 지표의 최소값 점에서 시작해(mae 는 작을수록 좋고, de_overlap 은 작을수록 나쁘다), 인접 쌍의 95% paired bootstrap CI가 0을 포함하는 동안 양쪽으로 확장한다. 구간 안의 점은 이 표본에서 서로 구분되지 않으므로 최소/최악을 한 점으로 특정하지 않는다."
+      },
+      "published": {
+        "mae": 0.08624606800646113,
+        "overlap_at_N": 0.13414838324675643,
+        "pds_l1": 0.5316000000000001
+      }
+    }
+  },
+  "all_PASS": true
+}

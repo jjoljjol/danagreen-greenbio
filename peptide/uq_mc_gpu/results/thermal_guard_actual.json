@@ -1,0 +1,52 @@
+{
+  "schema": "ai-drylab.uq_mc_gpu.thermal_actual.v1",
+  "note": "Actual thermal-guard observations during this session. The first CPU abort log was overwritten by the final completed CPU log; the second abort is preserved in logs/cpu_e2e_mc_resume1.log.",
+  "synthetic_state_machine_test": {
+    "path": "logs/thermal_test.json",
+    "PASS": true
+  },
+  "cpu_abort_attempts": [
+    {
+      "chunk_size": 2500,
+      "completed_chunks": 1,
+      "n_chunks": 16,
+      "peak_tctl_c": 98.875,
+      "peak_gpu_edge_c": 50.0,
+      "abort_triggered": true,
+      "error": "thermal abort: Tctl/GPU >= 95.0 C (peak Tctl=98.875, GPU=50.0)"
+    },
+    {
+      "chunk_size": 2500,
+      "resume": true,
+      "completed_chunks": 2,
+      "n_chunks": 16,
+      "peak_tctl_c": 98.75,
+      "peak_gpu_edge_c": 49.0,
+      "abort_triggered": true,
+      "error": "thermal abort: Tctl/GPU >= 95.0 C (peak Tctl=98.75, GPU=49.0)",
+      "log": "logs/cpu_e2e_mc_resume1.log"
+    }
+  ],
+  "cpu_completed_run": {
+    "chunk_size": 500,
+    "completed_chunks": 80,
+    "n_chunks": 80,
+    "peak_tctl_c": 88.125,
+    "peak_gpu_edge_c": 51.0,
+    "pause_count": 80,
+    "resume_count": 79,
+    "abort_triggered": false,
+    "log": "logs/cpu_e2e_mc.log"
+  },
+  "gpu_completed_run": {
+    "chunk_size": 2500,
+    "completed_chunks": 16,
+    "n_chunks": 16,
+    "peak_tctl_c": 81.0,
+    "peak_gpu_edge_c": 56.0,
+    "pause_count": 2,
+    "resume_count": 2,
+    "abort_triggered": false,
+    "log": "logs/gpu_e2e_mc.log"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "EXP-CULTIVATED-MEAT-SCALEUP-01",
+  "timestamp_utc": "2026-09-20T04:45:10.406617+00:00",
+  "task": "Cultivated meat bioprocess scale-up 5 papers cross-debate review",
+  "report": "papers/reviewed/REVIEW-CULTIVATED-MEAT-SCALEUP-01.md",
+  "report_sha256": "1f022ffb6742e19c2ef3589855aa618c25f20379ecfcd338525888dc502d8c6c",
+  "grade": "A",
+  "skills_used": [
+    "bkn-drylab-brorens-bioreactor-scaleup",
+    "bkn-drylab-wang-cfd-kolmogorov",
+    "bkn-drylab-bodiou-bead-transfer",
+    "bkn-drylab-bernfeld-perfusion-pipeline",
+    "bkn-drylab-pasitka-highdensity-atf"
+  ],
+  "simulator": "shared-services/libs/drylab_cultivated_meat_sim.py",
+  "metrics": {
+    "kolmogorov_safe_threshold_w_m3": 50.0,
+    "bead_to_bead_yield_advantage": 1.1,
+    "perfusion_footprint_reduction": 0.9,
+    "kolmogorov_eta_um_at_threshold": 66.874,
+    "kolmogorov_shear_damage_risk_at_threshold": true
+  },
+  "republished": {
+    "republished_at": "2026-09-20T04:45:10.406617+00:00",
+    "republished_by": "Freebuff (reissue_scaleup_evidence.py)",
+    "reason": "report legitimately regenerated; simulator metrics recomputed and matched frozen values",
+    "sim_args": {
+      "bead": {
+        "initial_cells": 100000000.0,
+        "carrier_area_cm2_ml": 25.0
+      },
+      "perfusion": {
+        "target_cells": 1000000000000.0
+      },
+      "kolmogorov_power_w_m3": 50.0
+    },
+    "previous_report_sha256": "1f022ffb6742e19c2ef3589855aa618c25f20379ecfcd338525888dc502d8c6c"
+  }
+}

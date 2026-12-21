@@ -1,0 +1,116 @@
+{
+  "domain_results": {
+    "cell_therapy_msc": {
+      "digital_twin": {
+        "effective_shear_stress_pa": 0.0608,
+        "final_viability_pct": 98.0,
+        "hypoxia_occurred": false,
+        "kolmogorov_microscale_um": 211.47,
+        "peak_vcd_cells_ml": 7816422.8,
+        "shear_damage_occurred": false,
+        "space_time_yield": 1563284560.0,
+        "total_cells_harvested": 781642280000.0,
+        "verdict": "OPTIMAL"
+      },
+      "fixes_applied": [],
+      "grade": "A",
+      "pass_rate": 1.0,
+      "passed_checks": 7,
+      "self_healed": false,
+      "total_checks": 7
+    },
+    "cho_biologics": {
+      "digital_twin": {
+        "effective_shear_stress_pa": 0.35,
+        "final_viability_pct": 98.0,
+        "hypoxia_occurred": false,
+        "kolmogorov_microscale_um": 169.9,
+        "peak_vcd_cells_ml": 28131086.7,
+        "shear_damage_occurred": false,
+        "space_time_yield": 5626217340.0,
+        "total_cells_harvested": 56262173400000.0,
+        "verdict": "OPTIMAL"
+      },
+      "fixes_applied": [],
+      "grade": "A",
+      "pass_rate": 1.0,
+      "passed_checks": 7,
+      "self_healed": false,
+      "total_checks": 7
+    },
+    "cultivated_meat": {
+      "digital_twin": {
+        "effective_shear_stress_pa": 0.0608,
+        "final_viability_pct": 98.0,
+        "hypoxia_occurred": false,
+        "kolmogorov_microscale_um": 177.83,
+        "peak_vcd_cells_ml": 14050418.2,
+        "shear_damage_occurred": false,
+        "space_time_yield": 2810083640.0,
+        "total_cells_harvested": 14050418200000.0,
+        "verdict": "OPTIMAL"
+      },
+      "fixes_applied": [],
+      "grade": "A",
+      "pass_rate": 1.0,
+      "passed_checks": 7,
+      "self_healed": false,
+      "total_checks": 7
+    },
+    "hiPSC_organoid": {
+      "digital_twin": {
+        "effective_shear_stress_pa": 0.0608,
+        "final_viability_pct": 98.0,
+        "hypoxia_occurred": false,
+        "kolmogorov_microscale_um": 265.91,
+        "peak_vcd_cells_ml": 4328227.5,
+        "shear_damage_occurred": false,
+        "space_time_yield": 865645500.0,
+        "total_cells_harvested": 216411375000.0,
+        "verdict": "OPTIMAL"
+      },
+      "fixes_applied": [],
+      "grade": "A",
+      "pass_rate": 1.0,
+      "passed_checks": 7,
+      "self_healed": false,
+      "total_checks": 7
+    }
+  },
+  "id": "EXP-CELL-BIOMANUFACTURING-E2E",
+  "overall_grade": "A",
+  "pipeline": "UniversalCellBiomanufacturingE2E",
+  "sandbox_provenance": {
+    "artifacts_sha256": {},
+    "command": [
+      "bash",
+      "-c",
+      "python3 -c \"import json; d=json.load(open('/sandbox/inputs/cell_biomanufacturing_spec.json')); print('domains:', len(d.get('domain_profiles', {})))\""
+    ],
+    "docker_image": "drylab-sandbox:latest",
+    "duration_s": 1.403348730000289,
+    "egress_whitelist": null,
+    "engine": "docker",
+    "exit_code": 0,
+    "isolation_contract": {
+      "ephemeral": true,
+      "inputs_mount": "read_only",
+      "zero_host_contamination": true
+    },
+    "job_id": "job-20261008-034329-ed25bdb8",
+    "network": "none",
+    "pipeline": "UniversalCellBiomanufacturingE2E",
+    "stage": "reproduction",
+    "stderr_tail": "",
+    "stdout_tail": "[drylab-sandbox] Starting ephemeral execution 2026-10-08T03:43:29Z\n[drylab-sandbox] Working directory: /sandbox/workspace\n[drylab-sandbox] Inputs (read-only):\ntotal 8\ndrwxr-xr-x 2 1000 1000   60 Oct  8 03:43 .\ndrwxr-xr-x 1 root root   26 Sep 17 13:40 ..\n-rw-r--r-- 1 1000 1000 6422 Sep 18 05:46 cell_biomanufacturing_spec.json\n[drylab-sandbox] Executing: bash -c python3 -c \"import json; d=json.load(open('/sandbox/inputs/cell_biomanufacturing_spec.json')); print('domains:', len(d.get('domain_profiles', {})))\"\ndomains: 4\n",
+    "success": true
+  },
+  "spec_file": "control/cell_biomanufacturing_spec.json",
+  "target_domains": [
+    "cultivated_meat",
+    "cell_therapy_msc",
+    "cho_biologics",
+    "hiPSC_organoid"
+  ],
+  "timestamp_utc": "2026-10-08T03:43:29.389492+00:00"
+}

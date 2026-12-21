@@ -1,0 +1,127 @@
+{
+  "id": "EXP-FBS-FEDBATCH-SIMULATION-01",
+  "pipeline": "FBSFedBatchBioreactorSimulation",
+  "timestamp_utc": "2026-10-13T05:39:33.349007+00:00",
+  "execution_mode": "mechanistic_digital_twin_240h_full_cycle",
+  "worker_origin": "Antigravity-LeadArchitect",
+  "simulation_parameters": {
+    "duration_hours": 240.0,
+    "target_domains": [
+      "cultivated_meat",
+      "cell_therapy_msc",
+      "cho_biologics"
+    ],
+    "vessel_volume_l": 7.0,
+    "working_volume_l": 5.0,
+    "perfusion_rate_vvd": 1.5,
+    "membrane_oxygenator_q_vvd": 8.0
+  },
+  "thermal_readiness_c": [
+    51.62,
+    51.25,
+    51.0
+  ],
+  "overall_grade": "A",
+  "passed": true,
+  "domain_summaries": {
+    "cell_therapy_msc": {
+      "core_shell_necrosis": {
+        "anoxic_core_fraction": 0.0,
+        "anoxic_core_radius_um": 0.0,
+        "attenuation_floor": 0.0,
+        "critical_scaffold_radius_um": 818.8325,
+        "duplicate_terms_applied": false,
+        "dynamic_pore_size_um": 25.1342,
+        "eta_contact": 0.1172,
+        "eta_core_shell": 1.0,
+        "eta_curvature": 0.8803,
+        "eta_diff": 0.9929,
+        "eta_stiff": 0.9814,
+        "eta_total": 0.8639,
+        "pore_occlusion_applied": false,
+        "pore_open_fraction": 0.71812,
+        "thiele_modulus": 0.2991
+      },
+      "culture_type": "adherent_microcarrier",
+      "expansion_fold": 73.75,
+      "final_cell_density_cells_ml": 36874953.8,
+      "harvestable_biomass_kg": 0.553,
+      "hypoxia_observed": false,
+      "min_dissolved_oxygen_pct": 95.0,
+      "overall_grade": "A",
+      "pass_rate": 1.0,
+      "peak_cell_density_cells_ml": 36874953.8,
+      "scaffold_type": "microcarrier_macroporous"
+    },
+    "cho_biologics": {
+      "core_shell_necrosis": {
+        "anoxic_core_fraction": null,
+        "anoxic_core_radius_um": null,
+        "attenuation_floor": 0.0,
+        "critical_scaffold_radius_um": null,
+        "duplicate_terms_applied": false,
+        "dynamic_pore_size_um": 0.0,
+        "eta_contact": 1.0,
+        "eta_core_shell": null,
+        "eta_curvature": 1.0,
+        "eta_diff": 1.0,
+        "eta_stiff": 1.0,
+        "eta_total": 1.0,
+        "pore_occlusion_applied": false,
+        "pore_open_fraction": 1.0,
+        "thiele_modulus": null
+      },
+      "culture_type": "suspension",
+      "expansion_fold": 290.15,
+      "final_cell_density_cells_ml": 145072531.3,
+      "harvestable_biomass_kg": 2.176,
+      "hypoxia_observed": false,
+      "min_dissolved_oxygen_pct": 85.9,
+      "overall_grade": "A",
+      "pass_rate": 1.0,
+      "peak_cell_density_cells_ml": 145072531.3,
+      "scaffold_type": "none"
+    },
+    "cultivated_meat": {
+      "core_shell_necrosis": {
+        "anoxic_core_fraction": 0.0,
+        "anoxic_core_radius_um": 0.0,
+        "attenuation_floor": 0.0,
+        "critical_scaffold_radius_um": 777.7206,
+        "duplicate_terms_applied": false,
+        "dynamic_pore_size_um": 24.486,
+        "eta_contact": 0.1878,
+        "eta_core_shell": 1.0,
+        "eta_curvature": 0.8428,
+        "eta_diff": 0.9805,
+        "eta_stiff": 0.9063,
+        "eta_total": 0.7637,
+        "pore_occlusion_applied": false,
+        "pore_open_fraction": 0.6996,
+        "thiele_modulus": 0.315
+      },
+      "culture_type": "adherent_microcarrier",
+      "expansion_fold": 105.01,
+      "final_cell_density_cells_ml": 52507449.3,
+      "harvestable_biomass_kg": 0.788,
+      "hypoxia_observed": false,
+      "min_dissolved_oxygen_pct": 95.0,
+      "overall_grade": "A",
+      "pass_rate": 1.0,
+      "peak_cell_density_cells_ml": 52507449.3,
+      "scaffold_type": "microcarrier_macroporous"
+    }
+  },
+  "source_spec": {
+    "path": "control/fbs_fedbatch_bioreactor_twin_spec.json",
+    "sha256": "49ade736566c55c571bdcfcd769bb386de35f3b0536883af85fdc904d6231bd6"
+  },
+  "report": "papers/reviewed/VERIFICATION-FBS-FEDBATCH-SIMULATION-01.md",
+  "report_sha256": "b4bf50cef0e4476b9d7e10464efb25311768997e883caa3ac5e7f5e836919d10",
+  "scientific_interpretation": "In 240h (10-day) fed-batch culture with 1.5 VVD continuous perfusion, cultivated meat bSC achieved 105.0x expansion (>50M cells/mL), hMSC reached 73.8x, and CHO reached 290.1x with 0 hypoxia and DO >= 85.9%, confirming that the 120h Grade F was an artifact of incomplete culture duration rather than biological stagnation.",
+  "disclaimer_3part": {
+    "empirical_measurement": "Zero wet-lab measurements claimed; purely in-silico kinetic estimates.",
+    "mechanistic_model": "Monod ODE with mass transfer, oxygenation, and porous microcarrier attenuation.",
+    "operational_uncertainty": "Actual wet-lab expansion depends on cellular batch quality and shear sensitivity."
+  }
+}

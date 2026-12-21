@@ -1,0 +1,28 @@
+{
+  "id": "EXP-CELL-BIOMANUFACTURING-V11",
+  "timestamp_utc": "2026-09-18T03:23:30.000000+00:00",
+  "pipeline": "UniversalCellBiomanufacturing",
+  "task": "Universal cell mass-production bioprocess verification with subdomain 1 cultivated meat",
+  "spec": "control/cell_biomanufacturing_spec.json",
+  "report": "papers/reviewed/VERIFICATION-CELL-BIOMANUFACTURING-V11.md",
+  "grade": "A",
+  "total_checks": 7,
+  "passed_checks": 7,
+  "pass_rate": 1.0,
+  "metrics": {
+    "operating_power_density_w_m3": 1.0,
+    "kolmogorov_eddy_um": 177.8,
+    "pore_size_um": 35.0,
+    "shear_sheltering_factor": 0.85,
+    "effective_shear_damage_risk": false,
+    "oxygen_satisfaction_ratio": 1.0,
+    "hypoxia_risk": false,
+    "yield_advantage": 1.1,
+    "footprint_reduction": 0.875,
+    "media_cost_reduction": 0.391
+  },
+  "subdomains_validated": [
+    "cultivated_meat",
+    "cell_therapy_msc"
+  ]
+}

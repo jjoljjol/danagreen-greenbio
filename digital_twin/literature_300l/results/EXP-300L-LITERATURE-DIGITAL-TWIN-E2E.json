@@ -1,0 +1,294 @@
+{
+  "schema": "greenbio-300l-literature-digital-twin-e2e.v1",
+  "experiment_id": "EXP-300L-LITERATURE-DIGITAL-TWIN-E2E",
+  "generated_utc": "2026-12-21T00:06:33.658706+00:00",
+  "status": "PASS",
+  "evidence_status_label": "in_silico_literature_based",
+  "compute_backend": "torch_rocm_hip_300l_kernel",
+  "scope": {
+    "system": "300 L literature-based cultivated-meat bioreactor digital twin (11-state ODE)",
+    "stress_axes": [
+      "cell_growth",
+      "dissolved_oxygen",
+      "shear",
+      "temperature",
+      "salinity/osmolality-related medium factors",
+      "oxygen limitation"
+    ],
+    "wet_lab_measured": false,
+    "note": "Wet-lab absence is recorded as an evidence-status label, not a failure or grade penalty."
+  },
+  "inputs_summary": {
+    "parameter_db_count": 92,
+    "assumption_count": 39,
+    "literature_sourced_share": 0.435,
+    "evidence_file": "digital_twin/literature_300l/results/insilico_validation.json"
+  },
+  "in_silico_rubric": {
+    "name": "In-silico literature digital-twin evaluation rubric (wet-lab independent)",
+    "criteria": {
+      "C1_parameter_provenance": {
+        "pass": true,
+        "criterion": "literature-sourced parameter share >= 0.35, every parameter has unit/source/confidence/range, assumptions registered"
+      },
+      "C2_literature_design_targets": {
+        "pass": true,
+        "criterion": "all geometry/operating literature targets pass, except explicit conflict flags documented with mitigation"
+      },
+      "C3_model_consistency": {
+        "pass": true,
+        "criterion": "CPU vs GPU base twin <1e-3 relative (rounded equal); 50L vs 300L concentration dynamics <1e-3; prior sweep direction consistent"
+      },
+      "C4_conservation": {
+        "pass": true,
+        "criterion": "all mass/energy balance closures <1e-6 relative; stoichiometric ratios consistent"
+      },
+      "C5_numerical_convergence": {
+        "pass": true,
+        "criterion": "dt 1.0 vs 0.5 and substep 0.05 vs 0.25 differ <2% in yield and <0.5% in pH; determinism exact"
+      },
+      "C6_uncertainty_propagation": {
+        "pass": true,
+        "criterion": "OAT sensitivity and Monte Carlo P5/P50/P95 reported; assumption contribution ranked"
+      }
+    },
+    "passed": 6,
+    "total": 6,
+    "pass_rate": 1.0,
+    "verdict_rule": "pass_rate == 1.0 -> A; pass_rate >= 0.75 -> B; pass_rate < 0.75 -> F",
+    "grade": "A"
+  },
+  "checks": {
+    "literature_design_core_pass": true,
+    "gpu_cpu_equivalence_pass": true,
+    "automated_tests": {
+      "total": 19,
+      "passed": 19,
+      "failed": 0,
+      "all_passed": true
+    }
+  },
+  "key_results": {
+    "baseline_final_vcd_cells_ml": 26633057.48573313,
+    "baseline_space_time_yield_cells_l_day": 2663305748.5733128,
+    "baseline_media_cost_per_batch_usd": 54376.953125,
+    "baseline_min_do_pct": 95.0,
+    "baseline_ph_range": [
+      7.179475233712891,
+      7.229564388209563
+    ],
+    "baseline_temperature_range_c": [
+      36.75360540182566,
+      37.011114328166464
+    ],
+    "monte_carlo_distributions": {
+      "final_vcd_cells_ml": {
+        "p5": 2503730.9915915052,
+        "p50": 8404941.807224225,
+        "p95": 25755903.578336358,
+        "mean": 11450934.973916017,
+        "std": 9054392.365969526,
+        "min": 2269576.2852039062,
+        "max": 51427370.84829909
+      },
+      "space_time_yield_cells_l_day": {
+        "p5": 250373099.1591505,
+        "p50": 840494180.7224226,
+        "p95": 2575590357.833636,
+        "mean": 1145093497.3916016,
+        "std": 905439236.5969526,
+        "min": 226957628.5203906,
+        "max": 5142737084.829909
+      },
+      "min_do_pct": {
+        "p5": 0.045454545454545456,
+        "p50": 1.4955864627042805,
+        "p95": 95.0,
+        "mean": 22.107135332730095,
+        "std": 36.110957940291534,
+        "min": 0.045454545454545456,
+        "max": 95.0
+      },
+      "ph_min": {
+        "p5": 7.171219524332048,
+        "p50": 7.17901674735327,
+        "p95": 7.180116012826751,
+        "mean": 7.177709958010583,
+        "std": 0.0029745184064657584,
+        "min": 7.165141310545606,
+        "max": 7.180391511661551
+      },
+      "ph_max": {
+        "p5": 7.2287589858485655,
+        "p50": 7.258996919656094,
+        "p95": 7.302121803410861,
+        "mean": 7.260832208980725,
+        "std": 0.02474870096771532,
+        "min": 7.221535995685913,
+        "max": 7.30475926380273
+      },
+      "max_lactate_g_l": {
+        "p5": 0.13320618840126117,
+        "p50": 0.5584379975534312,
+        "p95": 1.5229022170646505,
+        "mean": 0.685245698308911,
+        "std": 0.5072454459374885,
+        "min": 0.12530119052683783,
+        "max": 2.4061673173716094
+      },
+      "max_ammonia_g_l": {
+        "p5": 0.021130875684703294,
+        "p50": 0.025375164976465345,
+        "p95": 0.07322001109498197,
+        "mean": 0.03613313937996507,
+        "std": 0.019830229642919372,
+        "min": 0.02079821025063935,
+        "max": 0.11018905599154262
+      },
+      "peak_heat_load_w": {
+        "p5": 31.667821159175517,
+        "p50": 189.29372195848424,
+        "p95": 406.15516275945794,
+        "mean": 198.75269037177378,
+        "std": 124.63583713346964,
+        "min": 27.442302071183278,
+        "max": 442.8930846632848
+      },
+      "media_cost_per_batch_usd": {
+        "p5": 54375.0,
+        "p50": 54375.0,
+        "p95": 54375.0,
+        "mean": 54375.0,
+        "std": 0.0,
+        "min": 54375.0,
+        "max": 54375.0
+      },
+      "media_cost_per_1e9_cells_usd": {
+        "p5": 7.053535041403207,
+        "p50": 21.56470063085938,
+        "p95": 72.49651044364302,
+        "mean": 27.846274576672293,
+        "std": 20.61181200405469,
+        "min": 3.5243878310375387,
+        "max": 79.86072166052612
+      }
+    },
+    "top_assumptions_by_yield_span": [
+      {
+        "param_id": "mu_max_beefy_r",
+        "config_key": "mu_max_h1",
+        "low": 0.017773004629742187,
+        "high": 0.03381205758829001,
+        "yield_low_cells_ml": 10379611.56717345,
+        "yield_high_cells_ml": 39146491.45001571,
+        "yield_relative_change_low_pct": -61.02,
+        "yield_relative_change_high_pct": 47.014,
+        "yield_span_pct_of_baseline": 108.033,
+        "cost_per_1e9_span_usd": 12.8321,
+        "ph_min_low": 7.179629147797651,
+        "ph_max_high": 7.229371753208833,
+        "min_do_pct_low": 95.0,
+        "min_do_pct_high": 33.94870455292669,
+        "hypoxia_low": false,
+        "hypoxia_high": false
+      },
+      {
+        "param_id": "y_xs_cells_g",
+        "config_key": "y_xs_cells_g",
+        "low": 1600000000.0,
+        "high": 2400000000.0,
+        "yield_low_cells_ml": 24244476.66261203,
+        "yield_high_cells_ml": 28500446.9364336,
+        "yield_relative_change_low_pct": -8.95,
+        "yield_relative_change_high_pct": 7.033,
+        "yield_span_pct_of_baseline": 15.983,
+        "cost_per_1e9_span_usd": 1.1164,
+        "ph_min_low": 7.177065793555982,
+        "ph_max_high": 7.229591638085125,
+        "min_do_pct_low": 95.0,
+        "min_do_pct_high": 95.0,
+        "hypoxia_low": false,
+        "hypoxia_high": false
+      },
+      {
+        "param_id": "y_ls_lactate_g",
+        "config_key": "y_ls_lactate_g",
+        "low": 0.64,
+        "high": 0.96,
+        "yield_low_cells_ml": 27618330.908080917,
+        "yield_high_cells_ml": 25633674.3929755,
+        "yield_relative_change_low_pct": 3.72,
+        "yield_relative_change_high_pct": -3.733,
+        "yield_span_pct_of_baseline": 7.453,
+        "cost_per_1e9_span_usd": 0.5081,
+        "ph_min_low": 7.177537144714001,
+        "ph_max_high": 7.228750121168803,
+        "min_do_pct_low": 95.0,
+        "min_do_pct_high": 95.0,
+        "hypoxia_low": false,
+        "hypoxia_high": false
+      },
+      {
+        "param_id": "y_as_ammonia_g",
+        "config_key": "y_as_ammonia_g",
+        "low": 0.02,
+        "high": 0.03,
+        "yield_low_cells_ml": 27368203.89919936,
+        "yield_high_cells_ml": 25937363.75110628,
+        "yield_relative_change_low_pct": 2.781,
+        "yield_relative_change_high_pct": -2.593,
+        "yield_span_pct_of_baseline": 5.373,
+        "cost_per_1e9_span_usd": 0.3653,
+        "ph_min_low": 7.176536032621571,
+        "ph_max_high": 7.229133030064858,
+        "min_do_pct_low": 95.0,
+        "min_do_pct_high": 95.0,
+        "hypoxia_low": false,
+        "hypoxia_high": false
+      },
+      {
+        "param_id": "scaffold_loading",
+        "config_key": "scaffold_loading_g_l",
+        "low": 9.6,
+        "high": 14.4,
+        "yield_low_cells_ml": 25761974.174380843,
+        "yield_high_cells_ml": 27124130.813778773,
+        "yield_relative_change_low_pct": -3.251,
+        "yield_relative_change_high_pct": 1.864,
+        "yield_span_pct_of_baseline": 5.116,
+        "cost_per_1e9_span_usd": 0.3533,
+        "ph_min_low": 7.177338560779613,
+        "ph_max_high": 7.229592315304952,
+        "min_do_pct_low": 95.0,
+        "min_do_pct_high": 95.0,
+        "hypoxia_low": false,
+        "hypoxia_high": false
+      },
+      {
+        "param_id": "qo2",
+        "config_key": "cell_specific_our_mol_cell_s",
+        "low": 5.092592592592592e-17,
+        "high": 7.63888888888889e-17,
+        "yield_low_cells_ml": 26919121.3017613,
+        "yield_high_cells_ml": 26242357.10740258,
+        "yield_relative_change_low_pct": 1.094,
+        "yield_relative_change_high_pct": -1.447,
+        "yield_span_pct_of_baseline": 2.542,
+        "cost_per_1e9_span_usd": 0.1736,
+        "ph_min_low": 7.176636102402143,
+        "ph_max_high": 7.2295989225329285,
+        "min_do_pct_low": 95.0,
+        "min_do_pct_high": 95.0,
+        "hypoxia_low": false,
+        "hypoxia_high": false
+      }
+    ]
+  },
+  "source_evidence_sha256": {
+    "results/insilico_validation.json": "2c7f29ed1e26701d62734893fd06bbefe240a8a405fa249fbe5365a94d8cc37a",
+    "results/test_report.json": "721496194d8133469220dad50a6e194a168dbbe0d42116f9ba47d699ace8a428",
+    "results/assumptions_registry.json": "0b34be5936c3f9ef94fe908e84e857fb350c7a4850345230150995e204b969d8",
+    "results/parameter_db.json": "129d2bf57bb91b6a1a1c7d563122bdc110e5a97ee066c20ef20463dd24e4c8f0",
+    "results/scenarios_300l.json": "1f5fee72c535f8195413fb27044d8e52d1241181aa877e4936707602320de3f1"
+  }
+}

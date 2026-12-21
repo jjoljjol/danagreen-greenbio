@@ -1,0 +1,372 @@
+{
+  "script": "tests/test_twin.py",
+  "timestamp_utc": "2026-12-17T12:57:08Z",
+  "total": 16,
+  "passed": 16,
+  "failed": 0,
+  "all_passed": true,
+  "tests": [
+    {
+      "name": "parameter_db_schema_and_counts",
+      "suite": "parameter_db",
+      "status": "PASS",
+      "elapsed_s": 0.0008,
+      "metrics": {
+        "parameter_count": 92,
+        "categories": [
+          "growth_metabolism",
+          "heat_transfer",
+          "mass_transfer_mixing_shear",
+          "media_supply_cost",
+          "oxygen_co2",
+          "ph_control",
+          "scaleup_design"
+        ],
+        "evidence_classes": {
+          "literature_measured": 8,
+          "literature_derived": 18,
+          "model_assumption": 39,
+          "design_target": 26,
+          "literature_model": 1
+        },
+        "source_types": {
+          "repo_literature": 2,
+          "public_literature": 24,
+          "repo_evidence": 14,
+          "repo_spec_model": 27,
+          "assumption": 25
+        },
+        "source_count": 2
+      }
+    },
+    {
+      "name": "parameter_provenance_share_and_sources",
+      "suite": "parameter_db",
+      "status": "PASS",
+      "elapsed_s": 0.0004,
+      "metrics": {
+        "literature_sourced_share": 0.435,
+        "public_literature_sources": 13,
+        "source_type_counts": {
+          "repo_literature": 2,
+          "public_literature": 24,
+          "repo_evidence": 14,
+          "repo_spec_model": 27,
+          "assumption": 25
+        },
+        "evidence_class_counts": {
+          "literature_measured": 8,
+          "literature_derived": 18,
+          "model_assumption": 39,
+          "design_target": 26,
+          "literature_model": 1
+        },
+        "key_qo2_pmol_cell_day": 5.5
+      }
+    },
+    {
+      "name": "assumptions_registry_complete_with_sensitivity",
+      "suite": "assumptions",
+      "status": "PASS",
+      "elapsed_s": 0.0003,
+      "metrics": {
+        "assumption_count": 39,
+        "numeric_sensitivity_count": 33,
+        "top_assumption": {
+          "parameter": "Beefy-Eco candidate doubling time",
+          "yield_span_pct_of_baseline": 108.017
+        },
+        "batch2_chunks": 14,
+        "thermal": "pause=1, resume=1, abort=False"
+      }
+    },
+    {
+      "name": "baseline_config_and_analytical_geometry",
+      "suite": "simulator",
+      "status": "PASS",
+      "elapsed_s": 0.0001,
+      "metrics": {
+        "d_tank_m": 0.6062,
+        "rpm": 179.34,
+        "tip_speed_m_s": 1.8976,
+        "mixing_time_s": 10.04,
+        "kla_air_h1": 8.808,
+        "kolmogorov_um": 90.36,
+        "carrier_local_shear_pa": 0.021283,
+        "jacket_capacity_w": 11876.35
+      }
+    },
+    {
+      "name": "fresh_short_simulation_finiteness_and_growth",
+      "suite": "simulator",
+      "status": "PASS",
+      "elapsed_s": 0.096,
+      "metrics": {
+        "duration_h": 24.0,
+        "final_vcd_cells_ml": 760503.7466475742,
+        "ph_min": 7.182377709999223,
+        "ph_max": 7.2,
+        "min_do_pct": 95.0
+      }
+    },
+    {
+      "name": "determinism_repeat_exact",
+      "suite": "simulator",
+      "status": "PASS",
+      "elapsed_s": 0.0469,
+      "metrics": {
+        "repeat_exact": true,
+        "final_vcd_cells_ml": 611458.7888257375
+      }
+    },
+    {
+      "name": "scenarios_count_and_baseline_targets",
+      "suite": "scenarios",
+      "status": "PASS",
+      "elapsed_s": 0.0049,
+      "metrics": {
+        "final_vcd_cells_ml": 26633057.48573313,
+        "space_time_yield_cells_l_day": 2663305748.5733128,
+        "ph_min_max": [
+          7.179475233712891,
+          7.229564388209563
+        ],
+        "min_do_pct": 95.0,
+        "max_lactate_g_l": 1.702101904782899,
+        "max_ammonia_g_l": 0.053190707647350684,
+        "media_cost_per_batch_usd": 54376.953125,
+        "media_cost_per_1e9_cells_usd": 6.80569666151784,
+        "media_cost_formula_ok": true,
+        "thermal": "pause=3, resume=2, abort=False"
+      }
+    },
+    {
+      "name": "alternatives_compare_yield_cost_stability",
+      "suite": "scenarios",
+      "status": "PASS",
+      "elapsed_s": 0.0044,
+      "metrics": {
+        "alternative_count": 5,
+        "yield_ratio_vs_baseline": {
+          "alt_media_beefy_eco": 1.47,
+          "alt_media_blend_recycle50": 1.0639,
+          "alt_fed_batch": 0.3315,
+          "alt_no_ph_control": 0.5873,
+          "alt_wide_ph_deadband_0.10": 0.993
+        },
+        "cost_ratio_vs_baseline": {
+          "alt_media_beefy_eco": 0.1524,
+          "alt_media_blend_recycle50": 0.4029,
+          "alt_fed_batch": 0.208,
+          "alt_no_ph_control": 1.7027,
+          "alt_wide_ph_deadband_0.10": 1.007
+        },
+        "stable_operation": {
+          "alt_media_beefy_eco": true,
+          "alt_media_blend_recycle50": true,
+          "alt_fed_batch": true,
+          "alt_no_ph_control": false,
+          "alt_wide_ph_deadband_0.10": false
+        },
+        "ph_in_sop": {
+          "alt_media_beefy_eco": true,
+          "alt_media_blend_recycle50": true,
+          "alt_fed_batch": true,
+          "alt_no_ph_control": false,
+          "alt_wide_ph_deadband_0.10": false
+        }
+      }
+    },
+    {
+      "name": "gpu_sweep_125_points_and_resume",
+      "suite": "gpu_sweep",
+      "status": "PASS",
+      "elapsed_s": 0.001,
+      "metrics": {
+        "points": 125,
+        "safe_fraction": 1.0,
+        "kernel_sec_total": 1.105149,
+        "chunks": 25,
+        "resume_skipped": 125,
+        "optimal": {
+          "loading_g_l": 25.0,
+          "power_density_w_m3": 0.5,
+          "perfusion_rate_vvd": 2.0,
+          "final_vcd_cells_ml": 120958584.3,
+          "media_cost_per_1e9_cells_usd": 1.963481975044908
+        },
+        "thermal": "pause=1, resume=1, abort=False",
+        "prior_optimal_scaffold_loading": 25.0
+      }
+    },
+    {
+      "name": "literature_design_targets",
+      "suite": "validation",
+      "status": "PASS",
+      "elapsed_s": 0.0002,
+      "metrics": {
+        "checks_passed": 13,
+        "checks_total_core": 13,
+        "raw_kolmogorov_achieved_um": 90.36,
+        "raw_kolmogorov_target_um": 300.0,
+        "pv_for_300um_w_m3": 0.1235,
+        "core_pass": true
+      }
+    },
+    {
+      "name": "cross_model_and_scale_consistency",
+      "suite": "validation",
+      "status": "PASS",
+      "elapsed_s": 0.0002,
+      "metrics": {
+        "cpu_gpu_relative_diff": 0.0,
+        "cpu_gpu_vcd_cells_ml": 7111111.8,
+        "scale_50_300_relative_diff": 3.59450955309539e-05,
+        "media_cost_batch_ratio_300_vs_50": 6.0,
+        "media_cost_per_cell_ratio_300_vs_50": 1.0,
+        "prior_sweep_directions": {
+          "max_scaffold_loading_optimal": true,
+          "lowest_power_density_grid_optimal": true,
+          "high_perfusion_optimal": true
+        },
+        "design_window_feasible_points": 15
+      }
+    },
+    {
+      "name": "mass_energy_balance_closures",
+      "suite": "validation",
+      "status": "PASS",
+      "elapsed_s": 0.0002,
+      "metrics": {
+        "closures_relative_error": {
+          "glucose_mass_balance": 2.351079567393364e-14,
+          "lactate_mass_balance": 1.1826842119324254e-15,
+          "ammonia_mass_balance": 1.123913778029462e-14,
+          "amino_acid_lumped_balance": 3.46701571876316e-14,
+          "oxygen_mass_balance": 5.062870340744218e-12,
+          "co2_mass_balance": 2.5336563754299705e-13,
+          "energy_balance": 1.0504625795688821e-11
+        },
+        "max_closure_error": 1.0504625795688821e-11,
+        "stoichiometric_ratios": {
+          "lactate_per_glucose_g_g": 0.8000000000000016,
+          "expected_lactate_yield": 0.8,
+          "ammonia_per_glucose_g_g": 0.02500000000000005,
+          "expected_ammonia_yield": 0.025,
+          "aa_per_glucose_g_g": 0.1000000000000002,
+          "expected_aa_yield": 0.1,
+          "rq_co2_per_o2_mol_mol": 1.0,
+          "expected_rq": 1.0,
+          "heat_per_o2_j_mol": 459999.9999999991,
+          "expected_heat_per_o2_j_mol": 460000.0
+        },
+        "all_pass": true
+      }
+    },
+    {
+      "name": "numerical_convergence_and_determinism",
+      "suite": "validation",
+      "status": "PASS",
+      "elapsed_s": 0.0002,
+      "metrics": {
+        "substep_0.25_vcd_rel_diff": 0.0005038838199719308,
+        "dt_0.5_vcd_rel_diff": 0.0,
+        "substep_0.25_ph_rel_diff": 4.249158053062268e-06,
+        "dt_0.5_ph_rel_diff": 6.572294406745913e-05,
+        "determinism_repeat_exact": true
+      }
+    },
+    {
+      "name": "uncertainty_propagation_and_provenance_split",
+      "suite": "validation",
+      "status": "PASS",
+      "elapsed_s": 0.0006,
+      "metrics": {
+        "oat_count": 14,
+        "mc_samples": 64,
+        "yield_p5_p50_p95_M": [
+          2.503730991591506,
+          8.40494180722423,
+          25.75590357833637
+        ],
+        "cost_p5_p50_p95_usd": [
+          7.0535350414032045,
+          21.564700630859377,
+          72.496510443643
+        ],
+        "hypoxia_fraction_mc": 0.7188,
+        "ph_sop_compliance_fraction_mc": 0.4062,
+        "top_mc_driver": {
+          "parameter": "power_density_w_m3",
+          "spearman_r2_yield": 0.5366,
+          "spearman_r2_cost_per_cell": 0.5366,
+          "share_of_explained_yield_variance": 0.5282
+        },
+        "grouped_yield_sensitivity_keys": [
+          "assumption",
+          "literature_sourced",
+          "repo_model_parameter"
+        ]
+      }
+    },
+    {
+      "name": "proposed_in_silico_evaluation_criteria",
+      "suite": "validation",
+      "status": "PASS",
+      "elapsed_s": 0.0002,
+      "metrics": {
+        "score": {
+          "passed": 6,
+          "total": 6,
+          "rate": 1.0
+        },
+        "grade": "A",
+        "category_pass": {
+          "C1_parameter_provenance": true,
+          "C2_literature_design_targets": true,
+          "C3_model_consistency": true,
+          "C4_conservation": true,
+          "C5_numerical_convergence": true,
+          "C6_uncertainty_propagation": true
+        },
+        "literature_sourced_share": 0.435,
+        "max_closure_relative_error": 1.0504625795688821e-11,
+        "legacy_cps_proposal": "replace wet-lab gate with literature target consistency + carrier-protected shear criterion + model/conservation/convergence/uncertainty checks; report raw-target conflict as design flag"
+      }
+    },
+    {
+      "name": "thermal_guard_and_state_resume_evidence",
+      "suite": "thermal",
+      "status": "PASS",
+      "elapsed_s": 0.0052,
+      "metrics": {
+        "scenarios": {
+          "events": 5,
+          "pause": 3,
+          "resume": 2
+        },
+        "gpu_sweep": {
+          "events": 2,
+          "pause": 1,
+          "resume": 1
+        },
+        "assumption_ext": {
+          "events": 2,
+          "pause": 1,
+          "resume": 1
+        },
+        "sensitivity_initial_abort_events": 2,
+        "sensitivity_final_abort": false,
+        "sensitivity_oat_resume": 29,
+        "sensitivity_mc_resume": 64,
+        "scenarios_resume": 6,
+        "state_files": [
+          "montecarlo_state.json",
+          "oat_state.json",
+          "scenarios_state.json",
+          "sweep_300l_state.json"
+        ]
+      }
+    }
+  ]
+}

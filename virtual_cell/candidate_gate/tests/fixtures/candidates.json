@@ -1,0 +1,115 @@
+{
+  "schema": "drylab.candidate_gate.candidates.v1",
+  "candidates": [
+    {
+      "id": "c_public",
+      "kind": "x",
+      "name": "public",
+      "attributes": {
+        "score": 9.0
+      },
+      "model_refs": [
+        "m_apache"
+      ],
+      "data_licenses": [
+        "CC0-1.0"
+      ]
+    },
+    {
+      "id": "c_agpl",
+      "kind": "x",
+      "name": "agpl",
+      "attributes": {
+        "score": 8.0
+      },
+      "model_refs": [
+        "m_agpl"
+      ],
+      "data_licenses": [
+        "CC0-1.0"
+      ]
+    },
+    {
+      "id": "c_unknown",
+      "kind": "x",
+      "name": "unknown",
+      "attributes": {
+        "score": 7.0
+      },
+      "model_refs": [
+        "m_unknown"
+      ],
+      "data_licenses": [
+        "CC0-1.0"
+      ]
+    },
+    {
+      "id": "c_upstream",
+      "kind": "x",
+      "name": "upstream",
+      "attributes": {
+        "score": 6.0
+      },
+      "model_refs": [
+        "m_upstream"
+      ],
+      "data_licenses": [
+        "CC0-1.0"
+      ]
+    },
+    {
+      "id": "c_below_min",
+      "kind": "x",
+      "name": "below",
+      "attributes": {
+        "score": -1.0
+      },
+      "model_refs": [
+        "m_apache"
+      ],
+      "data_licenses": [
+        "CC0-1.0"
+      ]
+    },
+    {
+      "id": "c_bad_data_license",
+      "kind": "x",
+      "name": "bad-data",
+      "attributes": {
+        "score": 5.0
+      },
+      "model_refs": [
+        "m_apache"
+      ],
+      "data_licenses": [
+        "unknown-data-license"
+      ]
+    },
+    {
+      "id": "c_missing_attr",
+      "kind": "x",
+      "name": "missing-attr",
+      "attributes": {},
+      "model_refs": [
+        "m_apache"
+      ],
+      "data_licenses": [
+        "CC0-1.0"
+      ]
+    },
+    {
+      "id": "c_unknown_kind",
+      "kind": "no_such_kind",
+      "name": "unknown-kind",
+      "attributes": {
+        "score": 4.0
+      },
+      "model_refs": [
+        "m_apache"
+      ],
+      "data_licenses": [
+        "CC0-1.0"
+      ]
+    }
+  ]
+}

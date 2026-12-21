@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "pipeline": "CultivatedMeatPilotVerification_50L_Derived",
+  "version": "1.0.0",
+  "blueprint_title": "AI-DryLab Next-Gen Cultivated Meat Bioprocess Pilot Blueprint",
+  "stages": {
+    "upstream_seed_train": {
+      "strategy": "Bead-to-Bead Transfer (Bodiou et al. 2025)",
+      "cell_line": "Bovine Satellite Cells (bSC)",
+      "medium": "Serum-Free Medium",
+      "initial_carrier_area_cm2_ml": 80.0,
+      "confluence_trigger_cells_cm2": [
+        15000.0,
+        25000.0
+      ],
+      "expansion_ratio": 10.0,
+      "transfer_efficiency_min": 0.85,
+      "yield_advantage_min": 1.05
+    },
+    "midstream_production_bioreactor": {
+      "strategy": "Low-Shear Elephant Ear STR (Wang 2026 & Brorens 2026)",
+      "volume_m3": 0.05,
+      "max_power_density_w_m3": 35.0,
+      "carrier_diameter_range_um": [
+        150.0,
+        200.0
+      ],
+      "target_kolmogorov_eddy_um_min": 300.0,
+      "shear_damage_risk_allowed": false,
+      "hypoxia_risk_allowed": false
+    },
+    "downstream_perfusion_harvest": {
+      "strategy": "ATF/TFF Continuous Perfusion & Media Recycling (Pasitka 2025 & Bernfeld 2026)",
+      "target_cell_density_cells_ml_min": 80000000.0,
+      "benchmark_fed_batch_density": 10000000.0,
+      "target_footprint_reduction_min": 0.85,
+      "media_recycling_ratio": 0.5,
+      "media_cost_reduction_min": 0.35
+    }
+  },
+  "acceptance_criteria": {
+    "overall_grade": "A",
+    "pass_threshold": 1.0,
+    "tolerance": 0.03
+  },
+  "derived_from": "control/cultivated_meat_pilot_spec.json (copy in inputs/)",
+  "derived_notes": {
+    "volume_change": "midstream volume_m3 changed from 1.0 to 0.05 (50L working volume); all other thresholds kept",
+    "original_evidence_modified": false
+  }
+}

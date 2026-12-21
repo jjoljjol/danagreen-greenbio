@@ -1,0 +1,369 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "pipeline": "BioreactorDigitalTwin",
+  "version": "1.2.0",
+  "platform_title": "AI-DryLab Bioreactor Mechanistic Digital Twin Pipeline",
+  "lineage": "Direct lineage from workspace (bkn_bioreactor_ode, bkn_scaffold_cfd, bioreactor_multiverse)",
+  "architecture": {
+    "engine": "7-State Mass Balance ODE + Stiff Multi-Rate RK4 + Porous Media CFD Mechanics",
+    "states": [
+      "X_att",
+      "X_susp",
+      "S_glucose",
+      "DO_oxygen",
+      "L_lactate",
+      "A_ammonia",
+      "V_volume"
+    ],
+    "mechanisms": [
+      "Monod growth kinetics with substrate, oxygen, lactate, and ammonia inhibition",
+      "Surface confluence contact inhibition and pore clogging factor",
+      "Porous media effective diffusivity attenuation: D_eff = D0 * (epsilon / tau) * (1 - theta)^2",
+      "Deep pore shear stress shielding: tau_local = tau_bulk * exp(-alpha * (1 - epsilon) * z / d_pore)",
+      "Bead-to-bead expansion transfer kinetics",
+      "Continuous perfusion (ATF) and external membrane oxygenation loops",
+      "Core-shell necrosis: zero-order radial reaction-diffusion Thiele modulus with anoxic core radius r_c (eta = 1 - xi^3, (1-xi)^2 (1+2xi) = 6/phi^2)",
+      "Dynamic pore lumen narrowing: cell lining layer h(t) = f_layer * d_cell * confluence, open lumen d_open(t) = max(0.05*d0, d0 - 2h) (geometric lining model; diagnostic by default — the ODE confluence inhibition already limits proliferation)"
+    ]
+  },
+  "supported_domains": [
+    "cultivated_meat",
+    "cell_therapy_msc",
+    "cho_biologics",
+    "hiPSC_organoid"
+  ],
+  "revision_history": [
+    {
+      "version": "1.2.0",
+      "date": "2026-09-20",
+      "change": "4인자 감쇄 게이트 활성화 + 도메인별 물성 근거 캘리브레이션 (영률·최적 강성·기공경·세포 직경·확산 깊이)",
+      "notes": [
+        "각 도메인의 물성값은 calibration_basis 블록에 문헌 범위[lo, hi]와 출처를 함께 선언했고, 검증기가 ① 근거 블록 존재 ② 값이 선언 범위 내 ③ 출처 비어있지 않음을 강제한다 — 근거 없는 값으로 물리 채널을 켤 수 없다",
+        "감쇄 채널은 도메인 고유 물성만 곱한다: eta_total = eta_stiff(E vs E_opt, log-normal 창) * eta_curvature(초기 기공/세포 직경, Hill n=3). 구 eta_diff(심부 확산)는 ODE Monod O2 + 코어-쉘 내부 산소고갈과, eta_contact(표면 점유)는 ODE inhibition 과 중복이므로 기본 곱에서 제외하고 factors 에 기록만 한다(레거시 재현은 legacy_duplicate_attenuation 플래그)",
+        "동적 기공 내강 협착은 기하 모델(d_open = d0 - 2h, h = 0.35 * d_cell * confluence)로 교체하고 진단 지표로만 기록한다(penalize_pore_occlusion 기본 False — 점유율 기반 증식 제한은 ODE inhibition 과 중복). 구 alpha=0.70*confluence 스케일링과 코어-쉘 게이트 중첩, 그리고 동적 경로에만 남아있던 구 곡률 공식(0.45+0.55*(1-exp(-d/80)))을 제거했다",
+        "캘리브레이션 결과 cultivated_meat/cell_therapy_msc/hiPSC_organoid 모두 Grade A 를 유지한다(구 미보정 4인자 곱은 3개 도메인을 Grade F 로 붕괴시켰다). 문헌 범위 양 끝단 민감도 스윕도 A 를 유지한다",
+        "enable_scaffold_attenuation_model=true 로 전환 — 지지체 보유 3개 도메인이 E2E 증거 생성 경로에서 감쇄 채널을 실행한다",
+        "미해소: cho_biologics(부유 배양)는 지지체가 없어 감쇄 채널을 켜지 않으며, 그 core_shell_necrosis 물성 필드는 미사용(비활성)이다"
+      ]
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-09-20",
+      "change": "Phase 10 등록: 도메인별 core_shell_necrosis 블록 추가 — 코어-쉘 괴사 모델(영차 해석해)과 4인자 감쇄 게이트를 독립 제어",
+      "notes": [
+        "scaffold_radius_um 은 scaffold_catalog.<scaffold_type>.diameter_um / 2 (지지체 직경의 절반)에서 유도했고, 검증기가 이 기하 정합을 강제한다",
+        "enable_core_shell_necrosis_model=true 로 지지체 보유 3개 도메인이 E2E 경로에서 코어-쉘 모델을 실행한다 (부유 배양 cho_biologics 는 모델 비적용으로 false)",
+        "enable_scaffold_attenuation_model 은 false 유지: 4인자 모델까지 활성하면 cultivated_meat/cell_therapy_msc/hiPSC_organoid 가 Grade F 로 판정된다(2026-09-20 실측) — 도메인별 물성 캘리브레이션 후 별도 결정 사항",
+        "4인자 모델 파라미터(scaffold_elastic_modulus_kpa / scaffold_diffusion_depth_um / scaffold_pore_size_um)는 미보정 기본값이다",
+        "min_attenuation_eta 는 합성 감쇄 계수의 하한이며 0.0(인위적 하한 없음)으로 둔다 — 구 하드코딩 하한 0.05 는 후기 배양에서 결속되어 무산소 코어 등 실제 억제 차이를 지우고(2.17배 -> 1.00배) 성장률을 부풀렸다(2026-09-20 실측)"
+      ]
+    }
+  ],
+  "domain_profiles": {
+    "cultivated_meat": {
+      "target_organism": "Bovine Satellite Cells (bSC) for Muscle Biomass",
+      "culture_type": "adherent_microcarrier",
+      "scaffold_type": "microcarrier_macroporous",
+      "reactor_mode": "perfusion_atf",
+      "scale_parameters": {
+        "working_volume_l": 1000.0,
+        "vessel_volume_l": 1400.0,
+        "scaffold_loading_g_l": 12.0
+      },
+      "kinetics": {
+        "mu_max_h1": 0.038,
+        "kd_h1": 0.0015,
+        "ks_glucose_g_l": 0.50,
+        "ko_oxygen_mmol_l": 0.05,
+        "kl_lactate_g_l": 3.50,
+        "ka_ammonia_g_l": 0.25,
+        "y_xs_cells_g": 2.5e8,
+        "cell_specific_our_mol_cell_s": 2.0e-18
+      },
+      "transport": {
+        "power_density_w_m3": 1.0,
+        "kla_base_h1": 15.0,
+        "bulk_shear_stress_pa": 0.35,
+        "perfusion_rate_vvd": 1.5,
+        "membrane_oxygenator_q_vvd": 8.0,
+        "membrane_oxygenator_do_mg_l": 38.0
+      },
+      "acceptance_criteria": {
+        "min_peak_cell_density_cells_ml": 3.0e7,
+        "min_expansion_fold": 50.0,
+        "hypoxia_allowed": false,
+        "min_dissolved_oxygen_pct": 20.0,
+        "min_grade": "A"
+      },
+      "core_shell_necrosis": {
+        "enable_core_shell_necrosis_model": true,
+        "enable_scaffold_attenuation_model": true,
+        "min_attenuation_eta": 0.0,
+        "scaffold_radius_um": 100.0,
+        "scaffold_pore_size_um": 35.0,
+        "scaffold_qo2_max_pmol_cell_d": 0.2,
+        "scaffold_elastic_modulus_kpa": 20.0,
+        "scaffold_optimal_stiffness_kpa": 12.0,
+        "scaffold_diffusion_depth_um": 150.0,
+        "cell_diameter_um": 20.0,
+        "stiffness_window_decades": 0.5,
+        "monolayer_thickness_fraction": 0.35,
+        "calibration_basis": {
+          "elastic_modulus": {
+            "range": [5.0, 40.0],
+            "source": "교차결합 젤라틴 하이드로젤/거대기공 마이크로캐리어(CultiSpher-G 계열) 저장탄성률 문헌 보고 범위; 지지체는 scaffold_catalog.microcarrier_macroporous"
+          },
+          "optimal_stiffness": {
+            "range": [8.0, 17.0],
+            "source": "Engler et al. 2004 (Cell) — 근육 조직 탄성률 약 12 kPa, 근아세포 융합 최적. 증식 단독 최적은 더 높을 수 있어 조직 일치값을 보수적으로 채택"
+          },
+          "pore_size": {
+            "range": [10.0, 70.0],
+            "source": "거대기공 마이크로캐리어 내부 기공 직경 (Cytopore/CultiSpher 계열 보고 10~70 um); 중앙값 35 um 채택"
+          },
+          "cell_diameter": {
+            "range": [15.0, 25.0],
+            "source": "근아세포/위성세포(bSC, C2C12 계열) 세포체 직경 — 기공 스프레딩 판정의 기준 길이"
+          },
+          "diffusion_depth": {
+            "range": [100.0, 200.0],
+            "source": "Krogh 형 산소 침투 한계 — 포유류 조직 심부 산소 고갈 거리 100~200 um (지지체 내부 심부 확산 한계)"
+          }
+        }
+      }
+    },
+    "cell_therapy_msc": {
+      "target_organism": "Human Mesenchymal Stem Cells (hMSC)",
+      "culture_type": "adherent_microcarrier",
+      "scaffold_type": "microcarrier_macroporous",
+      "reactor_mode": "perfusion_atf",
+      "scale_parameters": {
+        "working_volume_l": 100.0,
+        "vessel_volume_l": 140.0,
+        "scaffold_loading_g_l": 8.0
+      },
+      "kinetics": {
+        "mu_max_h1": 0.032,
+        "kd_h1": 0.0012,
+        "ks_glucose_g_l": 0.50,
+        "ko_oxygen_mmol_l": 0.05,
+        "kl_lactate_g_l": 3.00,
+        "ka_ammonia_g_l": 0.20,
+        "y_xs_cells_g": 2.2e8,
+        "cell_specific_our_mol_cell_s": 1.8e-18
+      },
+      "transport": {
+        "power_density_w_m3": 0.5,
+        "kla_base_h1": 12.0,
+        "bulk_shear_stress_pa": 0.25,
+        "perfusion_rate_vvd": 1.0,
+        "membrane_oxygenator_q_vvd": 6.0,
+        "membrane_oxygenator_do_mg_l": 35.0
+      },
+      "acceptance_criteria": {
+        "min_peak_cell_density_cells_ml": 2.0e7,
+        "min_expansion_fold": 30.0,
+        "hypoxia_allowed": false,
+        "min_dissolved_oxygen_pct": 20.0,
+        "min_grade": "A"
+      },
+      "core_shell_necrosis": {
+        "enable_core_shell_necrosis_model": true,
+        "enable_scaffold_attenuation_model": true,
+        "min_attenuation_eta": 0.0,
+        "scaffold_radius_um": 100.0,
+        "scaffold_pore_size_um": 35.0,
+        "scaffold_qo2_max_pmol_cell_d": 0.2,
+        "scaffold_elastic_modulus_kpa": 20.0,
+        "scaffold_optimal_stiffness_kpa": 25.0,
+        "scaffold_diffusion_depth_um": 150.0,
+        "cell_diameter_um": 18.0,
+        "stiffness_window_decades": 0.5,
+        "monolayer_thickness_fraction": 0.35,
+        "calibration_basis": {
+          "elastic_modulus": {
+            "range": [5.0, 40.0],
+            "source": "교차결합 젤라틴 하이드로젤/거대기공 마이크로캐리어(CultiSpher-G 계열) 저장탄성률 문헌 보고 범위"
+          },
+          "optimal_stiffness": {
+            "range": [25.0, 80.0],
+            "source": "Engler et al. 2006 (Cell) 골성 분화 창 25~40 kPa; Rowlands et al. 2008 — 3~80 kPa 에서 MSC 증식은 강성에 단조 증가. 증식 채널이므로 강성 창의 하단(25 kPa)을 보수적으로 채택"
+          },
+          "pore_size": {
+            "range": [10.0, 70.0],
+            "source": "거대기공 마이크로캐리어 내부 기공 직경 (Cytopore/CultiSpher 계열 보고 10~70 um)"
+          },
+          "cell_diameter": {
+            "range": [15.0, 21.0],
+            "source": "hMSC 부착 세포 직경 문헌 보고 범위"
+          },
+          "diffusion_depth": {
+            "range": [100.0, 200.0],
+            "source": "Krogh 형 산소 침투 한계 — 포유류 조직 심부 산소 고갈 거리 100~200 um"
+          }
+        }
+      }
+    },
+    "cho_biologics": {
+      "target_organism": "Chinese Hamster Ovary (CHO-K1) Suspension",
+      "culture_type": "suspension",
+      "scaffold_type": "none",
+      "reactor_mode": "perfusion_atf",
+      "scale_parameters": {
+        "working_volume_l": 2000.0,
+        "vessel_volume_l": 2800.0,
+        "scaffold_loading_g_l": 0.0
+      },
+      "kinetics": {
+        "mu_max_h1": 0.045,
+        "kd_h1": 0.0018,
+        "ks_glucose_g_l": 0.40,
+        "ko_oxygen_mmol_l": 0.04,
+        "kl_lactate_g_l": 4.50,
+        "ka_ammonia_g_l": 0.35,
+        "y_xs_cells_g": 3.0e8,
+        "cell_specific_our_mol_cell_s": 2.2e-18
+      },
+      "transport": {
+        "power_density_w_m3": 1.2,
+        "kla_base_h1": 20.0,
+        "bulk_shear_stress_pa": 0.45,
+        "perfusion_rate_vvd": 2.0,
+        "membrane_oxygenator_q_vvd": 12.0,
+        "membrane_oxygenator_do_mg_l": 40.0
+      },
+      "acceptance_criteria": {
+        "min_peak_cell_density_cells_ml": 4.0e7,
+        "min_expansion_fold": 80.0,
+        "hypoxia_allowed": false,
+        "min_dissolved_oxygen_pct": 20.0,
+        "min_grade": "A"
+      },
+      "core_shell_necrosis": {
+        "enable_core_shell_necrosis_model": false,
+        "enable_scaffold_attenuation_model": false,
+        "min_attenuation_eta": 0.0,
+        "scaffold_radius_um": 0.0,
+        "scaffold_pore_size_um": 0.0,
+        "scaffold_qo2_max_pmol_cell_d": 0.2,
+        "scaffold_elastic_modulus_kpa": 25.0,
+        "scaffold_optimal_stiffness_kpa": 20.0,
+        "scaffold_diffusion_depth_um": 500.0
+      }
+    },
+    "hiPSC_organoid": {
+      "target_organism": "Human Induced Pluripotent Stem Cell (hiPSC) 3D Organoids",
+      "culture_type": "adherent_scaffold",
+      "scaffold_type": "porous_sponge",
+      "reactor_mode": "wave_rocking",
+      "scale_parameters": {
+        "working_volume_l": 50.0,
+        "vessel_volume_l": 100.0,
+        "scaffold_loading_g_l": 15.0
+      },
+      "kinetics": {
+        "mu_max_h1": 0.028,
+        "kd_h1": 0.0010,
+        "ks_glucose_g_l": 0.60,
+        "ko_oxygen_mmol_l": 0.06,
+        "kl_lactate_g_l": 2.80,
+        "ka_ammonia_g_l": 0.18,
+        "y_xs_cells_g": 1.8e8,
+        "cell_specific_our_mol_cell_s": 1.5e-18
+      },
+      "transport": {
+        "power_density_w_m3": 0.2,
+        "kla_base_h1": 8.0,
+        "bulk_shear_stress_pa": 0.15,
+        "perfusion_rate_vvd": 0.8,
+        "membrane_oxygenator_q_vvd": 8.0,
+        "membrane_oxygenator_do_mg_l": 35.0
+      },
+      "acceptance_criteria": {
+        "min_peak_cell_density_cells_ml": 4.0e6,
+        "min_expansion_fold": 8.0,
+        "hypoxia_allowed": false,
+        "min_dissolved_oxygen_pct": 20.0,
+        "min_grade": "A"
+      },
+      "core_shell_necrosis": {
+        "enable_core_shell_necrosis_model": true,
+        "enable_scaffold_attenuation_model": true,
+        "min_attenuation_eta": 0.0,
+        "scaffold_radius_um": 1000.0,
+        "scaffold_pore_size_um": 100.0,
+        "scaffold_qo2_max_pmol_cell_d": 0.2,
+        "scaffold_elastic_modulus_kpa": 3.0,
+        "scaffold_optimal_stiffness_kpa": 1.0,
+        "scaffold_diffusion_depth_um": 180.0,
+        "cell_diameter_um": 14.0,
+        "stiffness_window_decades": 0.5,
+        "monolayer_thickness_fraction": 0.35,
+        "calibration_basis": {
+          "elastic_modulus": {
+            "range": [1.0, 10.0],
+            "source": "콜라겐/키토산 개기공 스폰지 수화 상태 압축 탄성률 문헌 범위; 지지체는 scaffold_catalog.porous_sponge"
+          },
+          "optimal_stiffness": {
+            "range": [0.1, 7.0],
+            "source": "Chowdhury et al. 2010 (0.6 kPa 연질 기질에서 mESC 균일 자가재생); Leipzig & Shoichet 2009 (NSPC 자가재생 최적 <1~7 kPa); Matrigel ~0.4 kPa — hiPSC 미분화 유지 창"
+          },
+          "pore_size": {
+            "range": [100.0, 400.0],
+            "source": "조직공학 지지체 세포 침투 권장 기공 100~400 um — 콜라겐 스폰지 하한 100 um 채택"
+          },
+          "cell_diameter": {
+            "range": [10.0, 15.0],
+            "source": "hiPSC 세포 직경 문헌 보고 범위"
+          },
+          "diffusion_depth": {
+            "range": [100.0, 200.0],
+            "source": "Krogh 형 산소 침투 한계 — 다공도 0.9 스폰지 내부 심부 확산 한계 100~200 um"
+          }
+        }
+      }
+    }
+  },
+  "scaffold_catalog": {
+    "microcarrier_solid": {
+      "description": "Solid dextran/polystyrene spherical bead (e.g. Cytodex 1)",
+      "specific_surface_area_cm2_g": 400.0,
+      "diameter_um": 180.0,
+      "porosity": 0.05,
+      "tortuosity": 1.05,
+      "shear_shielding_factor": 0.05
+    },
+    "microcarrier_macroporous": {
+      "description": "Macroporous cross-linked gelatin bead (e.g. CultiSpher-G)",
+      "specific_surface_area_cm2_g": 12000.0,
+      "diameter_um": 200.0,
+      "porosity": 0.65,
+      "tortuosity": 1.40,
+      "shear_shielding_factor": 0.85
+    },
+    "porous_sponge": {
+      "description": "3D interconnected collagen/chitosan open-cell sponge",
+      "specific_surface_area_cm2_g": 8000.0,
+      "diameter_um": 2000.0,
+      "porosity": 0.90,
+      "tortuosity": 1.60,
+      "shear_shielding_factor": 0.92
+    },
+    "bioprinted_lattice": {
+      "description": "3D bioprinted hydrogel microchannel grid",
+      "specific_surface_area_cm2_g": 5000.0,
+      "diameter_um": 5000.0,
+      "porosity": 0.75,
+      "tortuosity": 1.20,
+      "shear_shielding_factor": 0.78
+    },
+    "fibrillar_sheet": {
+      "description": "Electrospun biodegradable nanofiber sheet",
+      "specific_surface_area_cm2_g": 6000.0,
+      "diameter_um": 500.0,
+      "porosity": 0.70,
+      "tortuosity": 1.80,
+      "shear_shielding_factor": 0.80
+    }
+  }
+}

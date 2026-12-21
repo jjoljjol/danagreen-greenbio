@@ -1,0 +1,15 @@
+{
+  "mode": "screen",
+  "stage_dir": "evidence/EXP-DYNAMIC-ENSEMBLE-PEPTIDE-20261218-runs/screen_top5",
+  "receptor_pdbqt": "experiments/immediate_gpu_6_20261217/inputs/rec_TbetaRII_only.pdbqt",
+  "peptide_pose_pdbqt": "experiments/immediate_gpu_6_20261217/results/b3/gpu_run1.pdbqt",
+  "pocket_center": [-44.699, -52.068, 3.857],
+  "box_size": [26.0, 26.0, 26.0],
+  "seed_motif": "YYVGR",
+  "top_n": 5,
+  "replicates": 3,
+  "start_poses": 3,
+  "prod_ps": 1.0,
+  "batch_ranks": null,
+  "candidate_id": "TGFB-3KFD-SCREEN-20261218"
+}

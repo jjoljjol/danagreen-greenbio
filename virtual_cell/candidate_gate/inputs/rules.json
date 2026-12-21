@@ -1,0 +1,82 @@
+{
+  "schema": "drylab.candidate_gate.rules.v1",
+  "license_policy": {
+    "public_allowed_licenses": [
+      "Apache-2.0",
+      "MIT",
+      "BSD-2-Clause",
+      "BSD-3-Clause",
+      "CC0-1.0"
+    ],
+    "restricted_license_patterns": [
+      "AGPL",
+      "GPL",
+      "Health AI Developer Foundations",
+      "unspecified",
+      "unknown",
+      "internal",
+      "non-commercial",
+      "cc-by-nc"
+    ],
+    "restricted_models": {
+      "personal_research_allowed": true,
+      "public_release_allowed": false
+    },
+    "unknown_license": {
+      "personal_research_allowed": true,
+      "public_release_allowed": false
+    },
+    "check_upstream_models": true,
+    "public_attribution_required": true
+  },
+  "data_policy": {
+    "public_allowed_data_licenses": [
+      "Public Domain (Open Data)",
+      "CC BY-SA 3.0 / 4.0 Attributed",
+      "CC0-1.0",
+      "CC-BY-4.0",
+      "MIT"
+    ],
+    "require_data_license_for_public": true,
+    "public_attribution_required": true
+  },
+  "perturbation_gates": {
+    "drug": {
+      "required_fields": ["status", "mw", "logp", "tpsa", "hbd", "hba"],
+      "allowed_values": {
+        "status": ["MAPPED"]
+      },
+      "min": {
+        "mw": 100.0,
+        "hbd": 0.0,
+        "hba": 0.0
+      },
+      "max": {
+        "mw": 500.0,
+        "logp": 5.0,
+        "tpsa": 140.0,
+        "hbd": 5.0,
+        "hba": 10.0,
+        "rotatable_bonds": 10.0
+      },
+      "top_k": 30,
+      "rank_by": "mw",
+      "rank_order": "asc",
+      "public_require_data_license_allowed": true
+    },
+    "gene": {
+      "required_fields": ["control_mean", "control_var"],
+      "min": {
+        "control_mean": 0.5,
+        "control_var": 0.0
+      },
+      "max": {
+        "control_mean": 10.0
+      },
+      "top_k": 50,
+      "rank_by": "control_mean",
+      "rank_order": "desc",
+      "public_require_data_license_allowed": true
+    }
+  }
+}
